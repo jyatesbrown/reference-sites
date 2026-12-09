@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reptile Enclosure Size Calculator — Keeper's Reference</title>
+<meta name="description" content="Calculate the correct minimum enclosure size for your reptile. Covers 20+ species including bearded dragons, ball pythons, leopard geckos, and tortoises. Sourced from peer-reviewed husbandry literature.">
+<link rel="canonical" href="https://keepersref.com/reptile-enclosure-calculator">
+<meta property="og:title" content="Reptile Enclosure Size Calculator — Keeper's Reference">
+<meta property="og:description" content="Species-specific minimum enclosure dimensions for 20+ reptiles. Sourced from peer-reviewed literature including Baines et al. (2016, JZAR).">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://keepersref.com/reptile-enclosure-calculator">
+<meta name="theme-color" content="#1C1610">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..900;1,8..60,300..900&family=Courier+Prime:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark: #1C1610;
+    --ink: #1C1610;
+    --ink-mid: #3D3020;
+    --ink-fade: #7E7468;
+    --ink-muted: #9E9488;
+    --rust: #B85C38;
+    --rust-mid: #9B4A2A;
+    --rust-light: #E8D4C8;
+    --sand: #D4C8B8;
+    --cream: #F6F1E7;
+    --paper: #EDE6D4;
+    --paper-dark: #E4DDD0;
+    --rule: #D4C8B8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  .site-header { background: var(--dark); }
+  .header-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 11px 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .site-wordmark {
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 1rem;
+    color: #EDE6D8;
+    text-decoration: none;
+  }
+  .site-wordmark span { font-style: italic; color: #7A6F5E; }
+  .nav-links { display: flex; gap: 1.25rem; align-items: baseline; flex-wrap: wrap; }
+  .nav-link {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #5A5040;
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .nav-link:hover { color: #EDE6D8; }
+  .nav-link.active { color: var(--rust); border-bottom: 1px solid var(--rust); padding-bottom: 1px; }
+  .nav-link.coming { color: #3A322A; cursor: default; font-style: italic; }
+
+  /* ── Page wrap ── */
+  .page-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  /* ── Page header ── */
+  .taxon-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 0.35rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .taxon-label::before {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 1px;
+    background: var(--ink-muted);
+  }
+  h1 {
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+  }
+  .subtitle {
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--ink-fade);
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+  }
+
+  /* ── Form card ── */
+  .form-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--rust);
+    border-radius: 2px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 2px 3px 0 rgba(28,22,16,0.04);
+  }
+  .section-num {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    color: var(--rust);
+    letter-spacing: 0.12em;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-num::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rust-light);
+  }
+  .field-group { margin-bottom: 1.25rem; }
+  label {
+    display: block;
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-mid);
+    margin-bottom: 0.5rem;
+  }
+  select, input[type="number"] {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-bottom: 2px solid var(--sand);
+    border-radius: 2px;
+    appearance: none;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  select:focus, input[type="number"]:focus {
+    border-color: var(--rust);
+    border-bottom-color: var(--rust);
+  }
+  .select-wrap { position: relative; }
+  .select-wrap::after {
+    content: '▾';
+    position: absolute;
+    right: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-fade);
+    pointer-events: none;
+    font-size: 0.8rem;
+  }
+  .unit-row {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+    width: fit-content;
+    margin-top: 0.5rem;
+  }
+  .unit-btn {
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    padding: 6px 16px;
+    border: none;
+    background: var(--cream);
+    color: var(--ink-fade);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .unit-btn.active { background: var(--rust); color: var(--cream); }
+  .calc-btn {
+    width: 100%;
+    padding: 0.85rem;
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    background: var(--rust);
+    color: var(--cream);
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 0.5rem;
+  }
+  .calc-btn:hover { background: var(--rust-mid); }
+  .calc-btn:active { transform: scale(0.99); }
+
+  /* ── Results ── */
+  .results-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--ink);
+    border-radius: 2px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 2px 3px 0 rgba(28,22,16,0.05);
+    display: none;
+  }
+  .results-card.visible { display: block; }
+  .results-header {
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 1.3rem;
+    color: var(--rust);
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .species-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .species-icon {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--rust-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .species-common {
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 1.05rem;
+    color: var(--rust);
+  }
+  .species-latin {
+    font-style: italic;
+    font-size: 0.78rem;
+    color: var(--ink-fade);
+  }
+  .dim-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 1.25rem;
+  }
+  .dim-box {
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 0.75rem;
+    text-align: center;
+  }
+  .dim-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-fade);
+    margin-bottom: 4px;
+  }
+  .dim-value {
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 1.4rem;
+    color: var(--rust);
+    line-height: 1;
+  }
+  .dim-unit {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    color: var(--ink-fade);
+    margin-top: 2px;
+  }
+  .vol-display {
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-top: 0.5rem;
+    letter-spacing: 0.06em;
+  }
+  .std-suggestion {
+    font-size: 0.875rem;
+    color: var(--ink-mid);
+    padding: 0.75rem;
+    background: var(--rust-light);
+    border-left: 2px solid var(--rust);
+    border-radius: 1px;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+    opacity: 0.9;
+  }
+  .std-suggestion strong { color: var(--rust); font-style: italic; }
+  .note-block {
+    font-style: italic;
+    font-size: 0.875rem;
+    color: var(--ink-mid);
+    line-height: 1.6;
+    padding: 0.85rem;
+    background: var(--rust-light);
+    border-left: 2px solid var(--rust);
+    border-radius: 1px;
+    margin-bottom: 1rem;
+    opacity: 0.9;
+  }
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+  }
+  .spec-table td {
+    padding: 7px 0;
+    border-bottom: 1px dashed var(--rule);
+    vertical-align: top;
+  }
+  .spec-table td:first-child {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-fade);
+    width: 42%;
+    padding-right: 12px;
+  }
+  .zone-badge {
+    display: inline-block;
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 3px 8px;
+    border-radius: 2px;
+    margin-top: 0.5rem;
+  }
+  .zone-1 { background: #E8E0D4; color: #5A4030; }
+  .zone-2 { background: #D4C8B8; color: #4A3828; }
+  .zone-3 { background: var(--rust); color: var(--cream); }
+  .zone-4 { background: var(--dark); color: #EDE6D8; }
+  .warn-block {
+    font-size: 0.8rem;
+    color: var(--ink-mid);
+    font-style: italic;
+    margin-top: 0.5rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px dashed var(--rule);
+    border-radius: 2px;
+  }
+
+  /* ── References ── */
+  .refs-section {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+  .refs-title {
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 1.1rem;
+    color: var(--ink-mid);
+    margin-bottom: 0.25rem;
+  }
+  .refs-intro {
+    font-style: italic;
+    font-size: 0.8rem;
+    color: var(--ink-fade);
+    margin-bottom: 1.1rem;
+    line-height: 1.5;
+  }
+  .ref-group { margin-bottom: 1.1rem; }
+  .ref-tier-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 2px;
+    display: inline-block;
+    margin-bottom: 0.5rem;
+  }
+  .tier-peer { background: var(--rust-light); color: var(--rust); }
+  .tier-inst { background: var(--paper-dark); color: var(--ink-mid); border: 1px solid var(--rule); }
+  .tier-spec { background: var(--paper); color: var(--ink-mid); border: 1px solid var(--rule); }
+  .ref-entry {
+    font-size: 0.8rem;
+    color: var(--ink-mid);
+    line-height: 1.65;
+    margin-bottom: 0.4rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--rule);
+  }
+  .ref-entry a { color: var(--rust); text-decoration: none; border-bottom: 1px solid var(--rust-light); }
+  .ref-entry a:hover { border-bottom-color: var(--rust); }
+  .ref-note {
+    font-style: italic;
+    font-size: 0.75rem;
+    color: var(--ink-fade);
+    margin-top: 0.25rem;
+    padding-left: 1rem;
+  }
+  .field-note {
+    font-style: italic;
+    font-size: 0.78rem;
+    color: var(--ink-fade);
+    line-height: 1.6;
+    margin-top: 1.5rem;
+    padding: 0.75rem;
+    border: 1px dashed var(--rule);
+    border-radius: 2px;
+  }
+
+  /* ── Tools nav ── */
+  .tools-nav {
+    margin-top: 2rem;
+    padding: 1rem 1.1rem;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+  }
+  .tools-nav-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 0.5rem;
+  }
+  .tools-nav-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .tools-nav-link {
+    font-size: 0.82rem;
+    color: var(--rust);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rust-light);
+  }
+  .tools-nav-link:hover { border-bottom-color: var(--rust); }
+
+  /* ── Footer ── */
+  .site-footer { background: var(--dark); }
+  .footer-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .footer-inner p {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    color: #4A4036;
+    letter-spacing: 0.06em;
+  }
+
+  @media (max-width: 480px) {
+    .dim-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="site-wordmark">Keeper<span>'s Reference</span></a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="/reptile-enclosure-calculator" class="nav-link active">Enclosure</a>
+      <a href="/reptile-feeding-calculator" class="nav-link">Feeding</a>
+      <a href="/reptile-substrate-calculator" class="nav-link">Substrate</a>
+      <a href="/reptile-electricity-calculator" class="nav-link">Electricity</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-wrap">
+
+    <div class="taxon-label">Reptile Tools · No. 1</div>
+    <h1>Enclosure Size<br>Calculator</h1>
+    <p class="subtitle">Minimum enclosure dimensions for 20+ reptile species,<br>based on adult body length, habitat type, and peer-reviewed husbandry standards.</p>
+
+    <div class="form-card">
+      <div class="section-num">§ 01 — Select your species</div>
+      <div class="field-group">
+        <label for="species-select">Species</label>
+        <div class="select-wrap">
+          <select id="species-select">
+            <option value="">— Choose a species —</option>
+            <optgroup label="Lizards">
+              <option value="bearded_dragon">Bearded Dragon (Pogona vitticeps)</option>
+              <option value="leopard_gecko">Leopard Gecko (Eublepharis macularius)</option>
+              <option value="crested_gecko">Crested Gecko (Correlophus ciliatus)</option>
+              <option value="blue_tongue_skink">Blue-Tongue Skink (Tiliqua spp.)</option>
+              <option value="uromastyx">Uromastyx (Uromastyx spp.)</option>
+              <option value="monitor_savannah">Savannah Monitor (Varanus exanthematicus)</option>
+              <option value="chameleon_veiled">Veiled Chameleon (Chamaeleo calyptratus)</option>
+              <option value="green_iguana">Green Iguana (Iguana iguana)</option>
+            </optgroup>
+            <optgroup label="Snakes">
+              <option value="ball_python">Ball Python (Python regius)</option>
+              <option value="corn_snake">Corn Snake (Pantherophis guttatus)</option>
+              <option value="king_snake">Kingsnake (Lampropeltis spp.)</option>
+              <option value="boa_constrictor">Boa Constrictor (Boa constrictor)</option>
+              <option value="hognose">Western Hognose (Heterodon nasicus)</option>
+              <option value="green_tree_python">Green Tree Python (Morelia viridis)</option>
+            </optgroup>
+            <optgroup label="Tortoises &amp; Turtles">
+              <option value="russian_tortoise">Russian Tortoise (Agrionemys horsfieldii)</option>
+              <option value="sulcata">Sulcata Tortoise (Centrochelys sulcata)</option>
+              <option value="red_eared_slider">Red-Eared Slider (Trachemys scripta)</option>
+              <option value="box_turtle">Box Turtle (Terrapene spp.)</option>
+            </optgroup>
+            <optgroup label="Custom">
+              <option value="custom_terrestrial">Custom / Other — Terrestrial</option>
+              <option value="custom_arboreal">Custom / Other — Arboreal</option>
+              <option value="custom_semi_aquatic">Custom / Other — Semi-Aquatic</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="animal-length">Adult body length</label>
+        <input type="number" id="animal-length" placeholder="e.g. 18" min="1" max="300" step="0.5">
+        <div class="unit-row" style="margin-top:0.5rem;">
+          <button class="unit-btn active" id="btn-in" onclick="setUnit('in')">Inches</button>
+          <button class="unit-btn" id="btn-cm" onclick="setUnit('cm')">CM</button>
+        </div>
+      </div>
+
+      <div class="field-group" id="custom-type-field" style="display:none;">
+        <label>Habitat type</label>
+        <div class="unit-row">
+          <button class="unit-btn active" id="btn-terr" onclick="setHabitat('terrestrial')">Terrestrial</button>
+          <button class="unit-btn" id="btn-arb" onclick="setHabitat('arboreal')">Arboreal</button>
+          <button class="unit-btn" id="btn-semi" onclick="setHabitat('semi-aquatic')">Semi-aquatic</button>
+        </div>
+      </div>
+
+      <button class="calc-btn" onclick="calculate()">Calculate Enclosure Size →</button>
+    </div>
+
+    <div class="results-card" id="results">
+      <div class="species-profile">
+        <div class="species-icon" id="result-icon">🦎</div>
+        <div>
+          <div class="species-common" id="result-common">Species Name</div>
+          <div class="species-latin" id="result-latin">Genus species</div>
+        </div>
+      </div>
+
+      <div class="results-header" id="results-header">Minimum Enclosure</div>
+
+      <div class="dim-grid">
+        <div class="dim-box">
+          <div class="dim-label">Length</div>
+          <div class="dim-value" id="res-L">—</div>
+          <div class="dim-unit" id="res-L-unit">in</div>
+        </div>
+        <div class="dim-box">
+          <div class="dim-label">Depth</div>
+          <div class="dim-value" id="res-D">—</div>
+          <div class="dim-unit" id="res-D-unit">in</div>
+        </div>
+        <div class="dim-box">
+          <div class="dim-label">Height</div>
+          <div class="dim-value" id="res-H">—</div>
+          <div class="dim-unit" id="res-H-unit">in</div>
+        </div>
+      </div>
+
+      <div class="vol-display" id="res-vol">Volume: — gallons minimum</div>
+      <div class="std-suggestion" id="std-suggestion"></div>
+
+      <div style="margin-top:1rem;">
+        <div class="taxon-label" style="margin-bottom:0.5rem;">Species Notes</div>
+        <table class="spec-table" id="spec-table">
+          <tbody id="spec-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="zone-badge" id="zone-badge"></div>
+      <div class="note-block" id="note-block"></div>
+
+      <div class="warn-block">
+        <strong>Important:</strong> These are minimum guidelines based on generally accepted husbandry standards. Many species benefit greatly from enclosures larger than the minimum. Always research your specific species with up-to-date sources such as ReptiFiles and the Reptile Medicine &amp; Surgery literature.
+      </div>
+    </div>
+
+    <div class="tools-nav">
+      <div class="tools-nav-label">More tools from Keeper's Reference</div>
+      <div class="tools-nav-links">
+        <a href="/reptile-feeding-calculator" class="tools-nav-link">Feeding Frequency Calculator →</a>
+      </div>
+    </div>
+
+    <div class="refs-section">
+      <div class="refs-title">Sources &amp; Methodology</div>
+      <p class="refs-intro">Claims on this page are sourced at three different levels of evidence. We distinguish between them explicitly — peer-reviewed research, institutional guidelines, and specialist practitioner references — so you can evaluate each recommendation on its own terms.</p>
+
+      <div class="ref-group">
+        <span class="ref-tier-label tier-peer">Peer-reviewed — open access</span>
+        <div class="ref-entry">
+          <strong>Ferguson zones (UVB classification system)</strong><br>
+          Ferguson, G.W., Jones, J.R., Gehrmann, W.H., Hammack, S.H., Talent, L.G., Hudson, R.D., Dierenfeld, E.S., Fitzpatrick, M.P., Frye, F.L., Holick, M.F., Chen, T.C., Lu, Z., Gross, T.S. &amp; Vogel, J.J. (2010). Do Panther Chameleons (<em>Furcifer pardalis</em>) Bask to Regulate Endogenous Vitamin D<sub>3</sub> Production? <em>Physiological and Biochemical Zoology</em>, 83(3), 418–432.
+          <div class="ref-note">Original field study establishing the four-zone UVB classification framework from measured UV indices on 15 wild reptile species.</div>
+        </div>
+        <div class="ref-entry">
+          <strong>UVB lamp selection &amp; species zone assignments</strong><br>
+          Baines, F.M., Chattell, J., Dale, J., Garrick, D., Gill, I., Goetz, M., Skelton, T. &amp; Swatman, M. (2016). How much UV-B does my reptile need? The UV-Tool, a guide to the selection of UV lighting for reptiles and amphibians in captivity. <em>Journal of Zoo and Aquarium Research</em>, 4(1), 42–63.<br>
+          DOI: <a href="https://doi.org/10.19227/jzar.v4i1.150" target="_blank" rel="noopener">10.19227/jzar.v4i1.150</a> · Full text freely available at <a href="https://jzar.org/jzar/article/view/150" target="_blank" rel="noopener">jzar.org</a>
+          <div class="ref-note">Peer-reviewed, open-access. Assigns Ferguson zones to 254 species based on field data and zoo keeper observations. Authored with contributions from Chester Zoo, Marwell Zoo, ZSL London Zoo, and Durrell Wildlife Conservation Trust. This is the source for all Ferguson zone assignments shown in this calculator.</div>
+        </div>
+        <div class="ref-entry">
+          <strong>UVB-LED safety concerns</strong><br>
+          Wunderlich, S., Griffiths, T. &amp; Baines, F. (2024). UVB-emitting LEDs for reptile lighting: Identifying the risks of nonsolar UV spectra. <em>Zoo Biology</em>, 43(1), 61–74.<br>
+          DOI: <a href="https://doi.org/10.1002/zoo.21806" target="_blank" rel="noopener">10.1002/zoo.21806</a> · Available via <a href="https://pubmed.ncbi.nlm.nih.gov/37870081/" target="_blank" rel="noopener">PubMed</a>
+          <div class="ref-note">2024 peer-reviewed study from Zoo Biology finding that all 18 UVB-LED lamps tested had spectra significantly unlike natural sunlight, with some emitting wavelengths linked to eye damage.</div>
+        </div>
+      </div>
+
+      <div class="ref-group">
+        <span class="ref-tier-label tier-inst">Institutional &amp; professional guidelines</span>
+        <div class="ref-entry">
+          <strong>Enclosure size formulas (terrestrial, arboreal, semi-aquatic)</strong><br>
+          British and Irish Association of Zoos and Aquaria (BIAZA) Reptile and Amphibian Working Group. (2015). <em>UV-Tool: Microhabitat Requirements Database</em>. BIAZA RAWG. Available at <a href="https://biaza.org.uk" target="_blank" rel="noopener">biaza.org.uk</a>
+          <div class="ref-note">The enclosure sizing formulas are professional husbandry consensus codified by zoo-sector bodies. These are widely used professional standards, not experimental findings.</div>
+        </div>
+        <div class="ref-entry">
+          <strong>Reptile enrichment and space requirements</strong><br>
+          American Association of Zoo Keepers (AAZK). (n.d.). <em>Suggested Guidelines for Reptile Enrichment</em>. AAZK. Available at <a href="https://www.aazk.org/wp-content/uploads/Suggested-Guidelines-for-Reptile-Enrichment.pdf" target="_blank" rel="noopener">aazk.org (PDF)</a>
+          <div class="ref-note">Professional guidelines on minimum space, enrichment, and husbandry standards from the zoo-keeping profession.</div>
+        </div>
+      </div>
+
+      <div class="ref-group">
+        <span class="ref-tier-label tier-spec">Specialist practitioner references</span>
+        <div class="ref-entry">
+          <strong>Species-specific temperature, humidity &amp; husbandry notes</strong><br>
+          Sommers, K. (2023–2025). <em>ReptiFiles Care Guides</em> (individual species). ReptiFiles.com. Available at <a href="https://reptifiles.com" target="_blank" rel="noopener">reptifiles.com</a>
+          <div class="ref-note">ReptiFiles is a practitioner-compiled care resource that cites primary literature and veterinary sources for each species guide. Temperature and humidity ranges shown in this calculator draw from these guides cross-referenced against zoo care sheets where available.</div>
+        </div>
+      </div>
+
+      <div class="field-note">
+        <strong>A note on honesty:</strong> No calculator can replace species-specific research or a reptile-specialist veterinarian. Enclosure size guidelines have evolved significantly over the past decade — older recommendations from many pet stores are often insufficient by modern standards. When in doubt, larger is always better.
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>&copy; 2025 Keeper's Reference &middot; keepersref.com</p>
+    <p>Independent &middot; No brand affiliations &middot; hello@keepersref.com</p>
+  </div>
+</footer>
+
+<script>
+  let currentUnit = 'in';
+  let currentHabitat = 'terrestrial';
+
+  const SPECIES = {
+    bearded_dragon: {
+      common: 'Bearded Dragon', latin: 'Pogona vitticeps', icon: '🦎', habitat: 'terrestrial',
+      adultLength: 18, lengthMultL: 2.4, lengthMultD: 1.2, lengthMultH: 0.9, fergusonZone: 3,
+      temps: '95–110°F basking · 80–85°F warm side · 70–75°F cool side', humidity: '30–40%',
+      substrate: 'Washed play sand, topsoil/sand mix, or tile',
+      notes: 'Bearded dragons need a long, wide floor footprint for proper thermoregulation. A 4×2×2 ft enclosure is the accepted minimum for adults, though 5×2×2 ft or larger is strongly preferred. Front-opening PVC enclosures retain heat far better than glass.',
+      stdSize: '4 × 2 × 2 ft (or 48" × 24" × 24")',
+    },
+    leopard_gecko: {
+      common: 'Leopard Gecko', latin: 'Eublepharis macularius', icon: '🦎', habitat: 'terrestrial',
+      adultLength: 9, lengthMultL: 2.2, lengthMultD: 1.1, lengthMultH: 0.7, fergusonZone: 1,
+      temps: '88–92°F warm hide · 70–75°F cool side', humidity: '20–40% (provide moist hide at 70–80%)',
+      substrate: 'Bioactive soil mix, or paper towel for juveniles',
+      notes: 'Leopard geckos are terrestrial and crepuscular. Floor space is the priority. A 36"×18" footprint is the modern minimum; 40-gallon breeder tanks or equivalent PVC boxes work well. Provide a warm hide, cool hide, and moist hide at minimum.',
+      stdSize: '36 × 18 × 18 in (or 40-gallon breeder)',
+    },
+    crested_gecko: {
+      common: 'Crested Gecko', latin: 'Correlophus ciliatus', icon: '🦎', habitat: 'arboreal',
+      adultLength: 8, lengthMultL: 1.5, lengthMultD: 1.0, lengthMultH: 2.2, fergusonZone: 1,
+      temps: '72–80°F ambient · no basking needed', humidity: '60–80% (with daily drops)',
+      substrate: 'Bioactive ABG mix or coconut coir/peat blend',
+      notes: 'Crested geckos are arboreal — height is the critical dimension. A 18"×18"×24" Exo Terra or equivalent is the minimum for a single adult. Cork bark tubes, live or artificial plants, and diagonal branches are essential for enrichment.',
+      stdSize: '18 × 18 × 24 in (Exo Terra Large Tall)',
+    },
+    blue_tongue_skink: {
+      common: 'Blue-Tongue Skink', latin: 'Tiliqua spp.', icon: '🦎', habitat: 'terrestrial',
+      adultLength: 20, lengthMultL: 2.5, lengthMultD: 1.2, lengthMultH: 0.8, fergusonZone: 3,
+      temps: '100–110°F basking · 75–85°F ambient · 65–70°F cool', humidity: '40–60% (60–80% for Indonesian species)',
+      substrate: 'Bioactive soil mix, cypress mulch, or coconut coir',
+      notes: 'Blue-tongues are active foragers and need significant floor space. A 4×2×2 ft enclosure is the minimum for adults. Deep substrate (6–8 inches) allows burrowing. Indonesian species need higher humidity than northern/eastern species.',
+      stdSize: '4 × 2 × 2 ft minimum',
+    },
+    uromastyx: {
+      common: 'Uromastyx', latin: 'Uromastyx spp.', icon: '🦎', habitat: 'terrestrial',
+      adultLength: 14, lengthMultL: 2.5, lengthMultD: 1.2, lengthMultH: 0.8, fergusonZone: 4,
+      temps: '120–135°F basking · 85–95°F warm side · 75–80°F cool', humidity: '10–25%',
+      substrate: 'Sand/soil mix, excavator clay, or DinoRanch mix',
+      notes: 'Uromastyx are desert-dwelling and need extremely high basking temperatures — one of the hottest of any commonly kept lizard. Deep substrate (6+ inches) for burrowing is important. Ferguson Zone 4 — they need very high UVB output.',
+      stdSize: '4 × 2 × 2 ft (larger for big species)',
+    },
+    monitor_savannah: {
+      common: 'Savannah Monitor', latin: 'Varanus exanthematicus', icon: '🦎', habitat: 'terrestrial',
+      adultLength: 36, lengthMultL: 2.0, lengthMultD: 1.2, lengthMultH: 0.8, fergusonZone: 4,
+      temps: '150–170°F basking surface · 80–90°F ambient · 70°F cool', humidity: '40–60%',
+      substrate: 'Deep (18–36 in) excavator clay and topsoil blend',
+      notes: 'Savannah monitors are not beginner animals. Adults need enormous enclosures — a minimum 8×4×4 ft is often cited, with 12+ ft length being ideal. Deep burrowing substrate (18 inches minimum) is essential.',
+      stdSize: '8 × 4 × 4 ft minimum (custom build likely required)',
+    },
+    chameleon_veiled: {
+      common: 'Veiled Chameleon', latin: 'Chamaeleo calyptratus', icon: '🦎', habitat: 'arboreal',
+      adultLength: 18, lengthMultL: 1.5, lengthMultD: 1.0, lengthMultH: 2.5, fergusonZone: 3,
+      temps: '85–90°F basking · 72–80°F ambient', humidity: '50–70% with daily misting spikes to 100%',
+      substrate: 'Drainage layer + bioactive soil (or none — screen sides)',
+      notes: 'Veiled chameleons require screen or hybrid enclosures for airflow — stagnant air causes respiratory infections. Males need a minimum 24"×24"×48" screen enclosure. They are highly stressed by handling.',
+      stdSize: '24 × 24 × 48 in screen enclosure (for adult males)',
+    },
+    green_iguana: {
+      common: 'Green Iguana', latin: 'Iguana iguana', icon: '🦎', habitat: 'arboreal',
+      adultLength: 60, lengthMultL: 1.5, lengthMultD: 1.0, lengthMultH: 1.5, fergusonZone: 4,
+      temps: '95–105°F basking · 80–88°F ambient · 75°F cool', humidity: '60–80%',
+      substrate: 'Reptile carpet, newspaper, or bioactive (advanced)',
+      notes: 'Green iguanas are a major commitment — adults reach 4–6 feet and live 15–20 years. They typically require a custom-built room enclosure or a large free-roaming space. High-output UVB lighting is essential.',
+      stdSize: 'Custom room build — minimum 6 × 6 × 6 ft for adults',
+    },
+    ball_python: {
+      common: 'Ball Python', latin: 'Python regius', icon: '🐍', habitat: 'terrestrial',
+      adultLength: 48, lengthMultL: 1.0, lengthMultD: 0.5, lengthMultH: 0.5, fergusonZone: 1,
+      temps: '88–92°F warm hide · 76–80°F ambient · 72–76°F cool', humidity: '60–80%',
+      substrate: 'Cypress mulch, coconut coir, or bioactive blend',
+      notes: 'Despite traditional advice of "smallest possible enclosure," modern husbandry recommends a 4×2×2 ft enclosure for adult ball pythons. Snug, opaque hides on both warm and cool ends are critical. PVC or ABS enclosures outperform glass for humidity retention.',
+      stdSize: '4 × 2 × 2 ft (48 × 24 × 24 in)',
+    },
+    corn_snake: {
+      common: 'Corn Snake', latin: 'Pantherophis guttatus', icon: '🐍', habitat: 'terrestrial',
+      adultLength: 48, lengthMultL: 1.0, lengthMultD: 0.5, lengthMultH: 0.5, fergusonZone: 1,
+      temps: '85–88°F warm side · 70–75°F cool side', humidity: '40–60%',
+      substrate: 'Aspen shavings, cypress mulch, or bioactive',
+      notes: 'Corn snakes are one of the best beginner snakes — hardy, forgiving, and manageable. A 4×2×2 ft enclosure suits adults. They are escape artists; ensure all gaps are fully sealed. Being semi-arboreal, they will use branches and elevated platforms.',
+      stdSize: '4 × 2 × 2 ft or 40-gallon equivalent',
+    },
+    king_snake: {
+      common: 'Kingsnake', latin: 'Lampropeltis spp.', icon: '🐍', habitat: 'terrestrial',
+      adultLength: 48, lengthMultL: 1.0, lengthMultD: 0.5, lengthMultH: 0.5, fergusonZone: 2,
+      temps: '85–90°F warm side · 70–75°F cool side', humidity: '40–60%',
+      substrate: 'Aspen, cypress mulch, coconut coir',
+      notes: 'Kingsnakes are ophiophagous (eat other snakes) and must always be housed individually. They are active, curious snakes that do well in naturalistic setups.',
+      stdSize: '4 × 2 × 2 ft for adults',
+    },
+    boa_constrictor: {
+      common: 'Boa Constrictor', latin: 'Boa constrictor', icon: '🐍', habitat: 'terrestrial',
+      adultLength: 96, lengthMultL: 0.75, lengthMultD: 0.4, lengthMultH: 0.5, fergusonZone: 2,
+      temps: '88–95°F warm hide · 78–82°F ambient · 75°F cool', humidity: '60–70%',
+      substrate: 'Cypress mulch, coconut coir, orchid bark blend',
+      notes: 'Boa constrictors are large, long-lived snakes (20+ years, 6–10 ft depending on locale). They need substantial enclosures and a responsible keeper. They do not tolerate low humidity well.',
+      stdSize: '6 × 2 × 2 ft minimum for common boas',
+    },
+    hognose: {
+      common: 'Western Hognose', latin: 'Heterodon nasicus', icon: '🐍', habitat: 'terrestrial',
+      adultLength: 24, lengthMultL: 1.5, lengthMultD: 0.75, lengthMultH: 0.5, fergusonZone: 2,
+      temps: '85–90°F warm side · 72–76°F cool side', humidity: '30–50%',
+      substrate: 'Aspen shavings (allows burrowing), or sand/soil mix',
+      notes: 'Western hognose snakes are rear-fanged with a mild venom — harmless to most people. They are obligate burrowers; provide 3–4 inches of loose substrate. Adults are generally 20–28 inches; females grow noticeably larger than males.',
+      stdSize: '36 × 18 × 12 in or larger',
+    },
+    green_tree_python: {
+      common: 'Green Tree Python', latin: 'Morelia viridis', icon: '🐍', habitat: 'arboreal',
+      adultLength: 60, lengthMultL: 1.0, lengthMultD: 0.8, lengthMultH: 1.8, fergusonZone: 2,
+      temps: '85–88°F basking · 78–82°F ambient · 72–75°F cool', humidity: '70–90%',
+      substrate: 'Drainage layer; orchid bark and sphagnum moss',
+      notes: 'Green tree pythons are arboreal ambush predators. They spend almost all time perched on horizontal branches. Enclosures must be taller than they are wide. Not a handling-oriented species — an intermediate to advanced keeper species.',
+      stdSize: '36 × 24 × 48 in minimum for adults',
+    },
+    russian_tortoise: {
+      common: 'Russian Tortoise', latin: 'Agrionemys horsfieldii', icon: '🐢', habitat: 'terrestrial',
+      adultLength: 8, lengthMultL: 5.0, lengthMultD: 3.0, lengthMultH: 0.8, fergusonZone: 4,
+      temps: '95–100°F basking · 75–85°F ambient', humidity: '30–50%',
+      substrate: 'Deep (8–12 in) excavator clay and topsoil blend',
+      notes: 'Russian tortoises are burrowing animals and need deep substrate. Outdoor enclosures (in warm climates) are strongly recommended. They are prolific burrowers — enclosures must be escape-proof with buried walls. They can live 40+ years.',
+      stdSize: '8–10 sq ft minimum floor space; outdoor pen preferred',
+    },
+    sulcata: {
+      common: 'Sulcata Tortoise', latin: 'Centrochelys sulcata', icon: '🐢', habitat: 'terrestrial',
+      adultLength: 30, lengthMultL: 4.0, lengthMultD: 3.0, lengthMultH: 0.8, fergusonZone: 4,
+      temps: '100–110°F basking · 80–90°F ambient', humidity: '40–60%',
+      substrate: 'Deep soil/clay blend — 12+ inches for adults',
+      notes: 'Sulcata tortoises are the third-largest tortoise species and require outdoor enclosures as adults. They routinely exceed 100 lbs and can live 70+ years. This is a lifetime commitment.',
+      stdSize: 'Large outdoor enclosure required — minimum 100 sq ft for adults',
+    },
+    red_eared_slider: {
+      common: 'Red-Eared Slider', latin: 'Trachemys scripta elegans', icon: '🐢', habitat: 'semi-aquatic',
+      adultLength: 12, lengthMultL: 3.5, lengthMultD: 2.0, lengthMultH: 1.0, fergusonZone: 3,
+      temps: '78–82°F water · 90–95°F basking platform', humidity: 'N/A (aquatic)',
+      substrate: 'River rocks or smooth gravel; bare bottom also fine',
+      notes: 'Red-eared sliders need both a substantial water area for swimming and a dry basking platform. A powerful external canister filter is essential; these turtles are heavy waste producers.',
+      stdSize: '75–120 gallon tank for adults (or large outdoor pond)',
+    },
+    box_turtle: {
+      common: 'Box Turtle', latin: 'Terrapene spp.', icon: '🐢', habitat: 'terrestrial',
+      adultLength: 7, lengthMultL: 5.0, lengthMultD: 3.5, lengthMultH: 0.8, fergusonZone: 3,
+      temps: '85–90°F basking · 70–80°F ambient', humidity: '60–80%',
+      substrate: 'Bioactive soil mix, topsoil/sphagnum moss blend, 4–6 in deep',
+      notes: 'Box turtles are increasingly threatened and collection from the wild is illegal in most states. Captive-bred specimens are strongly preferred. Outdoor enclosures mimic their natural conditions best.',
+      stdSize: 'Outdoor enclosure strongly recommended — 4 × 8 ft minimum',
+    },
+    custom_terrestrial: {
+      common: 'Custom Terrestrial Species', latin: 'Species not listed', icon: '🦎', habitat: 'terrestrial',
+      adultLength: null, lengthMultL: 2.0, lengthMultD: 1.0, lengthMultH: 0.75, fergusonZone: null,
+      temps: 'Consult species-specific care sheets', humidity: 'Consult species-specific care sheets',
+      substrate: 'Consult species-specific care sheets',
+      notes: 'Using general terrestrial reptile sizing guidelines. These are baseline minimums — always research your specific species thoroughly.',
+      stdSize: 'Varies by species',
+    },
+    custom_arboreal: {
+      common: 'Custom Arboreal Species', latin: 'Species not listed', icon: '🦎', habitat: 'arboreal',
+      adultLength: null, lengthMultL: 1.5, lengthMultD: 1.0, lengthMultH: 2.0, fergusonZone: null,
+      temps: 'Consult species-specific care sheets', humidity: 'Consult species-specific care sheets',
+      substrate: 'Consult species-specific care sheets',
+      notes: 'Using general arboreal reptile sizing guidelines. Height is prioritized for climbing species. Always provide horizontal perches at multiple levels.',
+      stdSize: 'Varies by species',
+    },
+    custom_semi_aquatic: {
+      common: 'Custom Semi-Aquatic Species', latin: 'Species not listed', icon: '🐢', habitat: 'semi-aquatic',
+      adultLength: null, lengthMultL: 3.0, lengthMultD: 1.5, lengthMultH: 1.0, fergusonZone: null,
+      temps: 'Consult species-specific care sheets', humidity: 'N/A (aquatic)',
+      substrate: 'Consult species-specific care sheets',
+      notes: 'Using general semi-aquatic reptile sizing guidelines. Water volume and filtration are equally important to tank dimensions.',
+      stdSize: 'Varies by species',
+    },
+  };
+
+  const ZONE_LABELS = {
+    1: 'Ferguson Zone 1 — Shade dweller / crepuscular',
+    2: 'Ferguson Zone 2 — Partial sun basker',
+    3: 'Ferguson Zone 3 — Open sun basker',
+    4: 'Ferguson Zone 4 — Extreme sun basker',
+  };
+  const ZONE_CLASSES = { 1: 'zone-1', 2: 'zone-2', 3: 'zone-3', 4: 'zone-4' };
+
+  function setUnit(u) {
+    currentUnit = u;
+    document.getElementById('btn-in').classList.toggle('active', u === 'in');
+    document.getElementById('btn-cm').classList.toggle('active', u === 'cm');
+    document.getElementById('animal-length').placeholder = u === 'in' ? 'e.g. 18' : 'e.g. 45';
+  }
+
+  function setHabitat(h) {
+    currentHabitat = h;
+    ['terr','arb','semi'].forEach(id => document.getElementById('btn-'+id).classList.remove('active'));
+    const map = { terrestrial:'terr', arboreal:'arb', 'semi-aquatic':'semi' };
+    document.getElementById('btn-'+map[h]).classList.add('active');
+  }
+
+  document.getElementById('species-select').addEventListener('change', function() {
+    const isCustom = this.value.startsWith('custom_');
+    document.getElementById('custom-type-field').style.display = isCustom ? 'block' : 'none';
+    if (this.value === 'custom_arboreal') { currentHabitat = 'arboreal'; setHabitat('arboreal'); }
+    else if (this.value === 'custom_semi_aquatic') { currentHabitat = 'semi-aquatic'; setHabitat('semi-aquatic'); }
+    else { currentHabitat = 'terrestrial'; setHabitat('terrestrial'); }
+  });
+
+  function round1(n) { return Math.round(n * 10) / 10; }
+
+  function calculate() {
+    const speciesKey = document.getElementById('species-select').value;
+    const rawLength = parseFloat(document.getElementById('animal-length').value);
+    if (!speciesKey) { alert('Please select a species first.'); return; }
+    if (!rawLength || rawLength <= 0) { alert('Please enter the animal\'s adult body length.'); return; }
+
+    const sp = SPECIES[speciesKey];
+    const lengthIn = currentUnit === 'cm' ? rawLength / 2.54 : rawLength;
+    let L, D, H;
+    if (speciesKey.startsWith('custom_')) {
+      const hab = currentHabitat;
+      if (hab === 'arboreal') { L = round1(lengthIn * 1.5); D = round1(lengthIn * 1.0); H = round1(lengthIn * 2.0); }
+      else if (hab === 'semi-aquatic') { L = round1(lengthIn * 3.0); D = round1(lengthIn * 1.5); H = round1(lengthIn * 1.0); }
+      else { L = round1(lengthIn * 2.0); D = round1(lengthIn * 1.0); H = round1(lengthIn * 0.75); }
+    } else {
+      L = round1(lengthIn * sp.lengthMultL);
+      D = round1(lengthIn * sp.lengthMultD);
+      H = round1(lengthIn * sp.lengthMultH);
+    }
+
+    const volGal = Math.round((L * D * H) / 231);
+    let dispL, dispD, dispH, unitLabel;
+    if (currentUnit === 'cm') {
+      dispL = round1(L * 2.54); dispD = round1(D * 2.54); dispH = round1(H * 2.54); unitLabel = 'cm';
+    } else {
+      dispL = L; dispD = D; dispH = H; unitLabel = 'in';
+    }
+
+    document.getElementById('result-icon').textContent = sp.icon;
+    document.getElementById('result-common').textContent = sp.common;
+    document.getElementById('result-latin').textContent = sp.latin;
+    document.getElementById('results-header').textContent = 'Minimum Enclosure — ' + sp.common;
+    document.getElementById('res-L').textContent = dispL;
+    document.getElementById('res-D').textContent = dispD;
+    document.getElementById('res-H').textContent = dispH;
+    ['res-L-unit','res-D-unit','res-H-unit'].forEach(id => document.getElementById(id).textContent = unitLabel);
+    document.getElementById('res-vol').textContent = 'Estimated volume: ~' + volGal + ' gallons minimum';
+
+    const stdSugg = sp.stdSize && !sp.stdSize.startsWith('Varies')
+      ? `<strong>Suggested standard size:</strong> ${sp.stdSize}`
+      : 'Custom build or large enclosure likely required — see notes below.';
+    document.getElementById('std-suggestion').innerHTML = stdSugg;
+
+    const tbody = document.getElementById('spec-tbody');
+    tbody.innerHTML = [
+      ['Habitat type', sp.habitat.charAt(0).toUpperCase() + sp.habitat.slice(1)],
+      ['Temperatures', sp.temps],
+      ['Humidity', sp.humidity],
+      ['Substrate', sp.substrate],
+    ].map(([k,v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+
+    const zb = document.getElementById('zone-badge');
+    if (sp.fergusonZone) {
+      zb.textContent = ZONE_LABELS[sp.fergusonZone];
+      zb.className = 'zone-badge ' + ZONE_CLASSES[sp.fergusonZone];
+      zb.style.display = 'inline-block';
+      zb.style.marginBottom = '1rem';
+    } else {
+      zb.style.display = 'none';
+    }
+
+    document.getElementById('note-block').textContent = sp.notes;
+    document.getElementById('results').classList.add('visible');
+    document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+</script>
+</body>
+</html>

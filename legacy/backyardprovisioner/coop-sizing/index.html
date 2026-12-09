@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free chicken coop sizing calculator. Get minimum coop square footage, outdoor run size, nesting boxes, and roost bar length for your flock — based on university extension service guidelines.">
+  <title>Coop Sizing Calculator — Backyard Provisioner</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .climate-note {
+      background: var(--straw);
+      border: 1px solid var(--sage-light);
+      border-left: 3px solid var(--sage-mid);
+      border-radius: var(--radius);
+      padding: var(--sp-sm) var(--sp-md);
+      font-size: 0.82rem;
+      color: var(--ink-mid);
+      display: none;
+    }
+    .climate-note.visible { display: block; }
+    .dim-row {
+      display: flex;
+      gap: var(--sp-sm);
+      flex-wrap: wrap;
+    }
+    .dim-option {
+      background: var(--straw);
+      border: 1px solid var(--sage-light);
+      border-radius: var(--radius);
+      padding: var(--sp-sm) var(--sp-md);
+      font-size: 0.85rem;
+      color: var(--ink-mid);
+      flex: 1;
+      min-width: 120px;
+      text-align: center;
+    }
+    .dim-option strong { display: block; font-size: 1rem; color: var(--umber-mid); }
+    .dim-option span { font-size: 0.72rem; letter-spacing: var(--track-wide); text-transform: uppercase; color: var(--ink-faint); }
+  </style>
+</head>
+<body>
+
+  <div class="accent-bar"></div>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="index.html" class="site-logo">
+        <span class="site-logo__name">Backyard Provisioner</span>
+        <span class="site-logo__tagline">Small-Scale Food Production Reference</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Tools</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-content">
+
+    <div class="page-hero">
+      <p class="page-hero__label">Flock Reference Tool</p>
+      <h1 class="page-hero__title">Coop Sizing Calculator</h1>
+      <p class="page-hero__desc">Get minimum indoor coop space, outdoor run size, nesting box count, and roost bar length for your flock — based on university extension service guidelines and published poultry welfare standards.</p>
+    </div>
+
+    <div class="calc-layout">
+
+      <section class="calc-section" aria-labelledby="s1-head">
+        <div class="calc-section__head" id="s1-head">Step 1 — Flock</div>
+        <div class="calc-section__body">
+
+          <div class="field-group">
+            <label for="flock-size">Number of Birds</label>
+            <input type="number" id="flock-size" min="1" max="500" step="1" placeholder="e.g. 6">
+          </div>
+
+          <div class="field-group">
+            <label>Bird Type</label>
+            <div class="radio-group" role="radiogroup" aria-label="Bird type">
+              <div class="radio-option">
+                <input type="radio" name="bird-type" id="bt-standard" value="standard" checked>
+                <label for="bt-standard">Standard / Large Fowl<br><small style="font-size:0.62em;letter-spacing:0">Leghorn, RIR, Orpington, etc.</small></label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="bird-type" id="bt-bantam" value="bantam">
+                <label for="bt-bantam">Bantam<br><small style="font-size:0.62em;letter-spacing:0">Silkie, Dutch, Sebright, etc.</small></label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="bird-type" id="bt-heavy" value="heavy">
+                <label for="bt-heavy">Heavy Breed<br><small style="font-size:0.62em;letter-spacing:0">Jersey Giant, Brahma, etc.</small></label>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="calc-section" aria-labelledby="s2-head">
+        <div class="calc-section__head" id="s2-head">Step 2 — Climate & Management</div>
+        <div class="calc-section__body">
+
+          <div class="field-group">
+            <label>Climate</label>
+            <p class="section-hint" style="margin-bottom: var(--sp-sm);">Cold climates require more indoor space since birds spend more time confined during winter.</p>
+            <div class="radio-group" role="radiogroup" aria-label="Climate">
+              <div class="radio-option">
+                <input type="radio" name="climate" id="cl-cold" value="cold">
+                <label for="cl-cold">Cold<br><small style="font-size:0.62em;letter-spacing:0">Extended winters, snow</small></label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="climate" id="cl-moderate" value="moderate" checked>
+                <label for="cl-moderate">Moderate<br><small style="font-size:0.62em;letter-spacing:0">4 seasons, some confinement</small></label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="climate" id="cl-warm" value="warm">
+                <label for="cl-warm">Warm<br><small style="font-size:0.62em;letter-spacing:0">Year-round outdoor access</small></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Run Access</label>
+            <div class="radio-group" role="radiogroup" aria-label="Run access">
+              <div class="radio-option">
+                <input type="radio" name="run-access" id="ra-confined" value="confined" checked>
+                <label for="ra-confined">Confined to run<br><small style="font-size:0.62em;letter-spacing:0">No free ranging</small></label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="run-access" id="ra-partial" value="partial">
+                <label for="ra-partial">Partial free range<br><small style="font-size:0.62em;letter-spacing:0">Run + supervised ranging</small></label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="run-access" id="ra-freerange" value="freerange">
+                <label for="ra-freerange">Full free range<br><small style="font-size:0.62em;letter-spacing:0">Open property access</small></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="climate-note" id="climate-note"></div>
+
+        </div>
+      </section>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-calculate" type="button">Calculate Coop Size</button>
+        <button class="btn btn-secondary" id="btn-reset" type="button">Reset</button>
+      </div>
+
+      <section class="results-panel hidden" id="results-panel" aria-live="polite">
+        <div class="results-panel__head">Results — Recommended Coop Specifications</div>
+        <div class="results-panel__body">
+
+          <div class="metric-primary">
+            <div>
+              <span class="metric-primary__value" id="res-coop-sqft">—</span>
+              <span class="metric-primary__unit">sq ft</span>
+            </div>
+            <div class="metric-primary__label">Minimum Indoor Coop Floor Space</div>
+          </div>
+
+          <div>
+            <div class="result-row">
+              <span class="result-row__label">Outdoor run (minimum)</span>
+              <span class="result-row__value" id="res-run-sqft">—</span>
+            </div>
+            <div class="result-row">
+              <span class="result-row__label">Nesting boxes</span>
+              <span class="result-row__value" id="res-nesting">—</span>
+            </div>
+            <div class="result-row">
+              <span class="result-row__label">Roost bar length</span>
+              <span class="result-row__value" id="res-roost">—</span>
+            </div>
+            <div class="result-row">
+              <span class="result-row__label">Sq ft per bird (indoor)</span>
+              <span class="result-row__value" id="res-per-bird">—</span>
+            </div>
+          </div>
+
+          <div>
+            <p class="section-hint" style="margin-bottom: var(--sp-sm);">Example coop footprints that meet this requirement:</p>
+            <div class="dim-row" id="dim-row"></div>
+          </div>
+
+          <div class="info-card" id="run-note"></div>
+
+          <div class="method-note">
+            <strong>Methodology:</strong> Indoor space minimums: Standard/Large Fowl = 4 sq ft/bird (cold climate: 6 sq ft), Bantam = 2 sq ft/bird, Heavy breed = 5 sq ft/bird. Outdoor run minimums: 10 sq ft/bird standard, 6 sq ft/bird bantam, 12 sq ft/bird heavy (reduced by 50% for partial free range, omitted for full free range). Nesting boxes: 1 per 4 hens (minimum 1). Roost bar: 10 inches per standard bird, 6 inches per bantam, 12 inches per heavy breed. Sources: University of Kentucky Extension (ASC-187), Penn State Extension, Mississippi State University Poultry Science.
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__name">Backyard Provisioner</div>
+      <div class="site-footer__attribution">
+        A <a href="https://stratavitae.com" target="_blank" rel="noopener">Strata Vitae</a> Reference Site
+      </div>
+      <p class="site-footer__disclaimer">
+        All calculations are based on published university extension service guidelines, USDA standards, and peer-reviewed poultry science. Not a substitute for veterinary or professional agricultural advice.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const SPECS = {
+      standard: { indoorBase: 4, indoorCold: 6, run: 10, roost: 10, nestPer: 4 },
+      bantam:   { indoorBase: 2, indoorCold: 3, run: 6,  roost: 6,  nestPer: 4 },
+      heavy:    { indoorBase: 5, indoorCold: 7, run: 12, roost: 12, nestPer: 4 },
+    };
+
+    const DIM_OPTIONS = [
+      [4, 6], [4, 8], [6, 8], [6, 10], [8, 8], [8, 10], [8, 12],
+      [10, 10], [10, 12], [12, 12], [12, 16], [16, 16]
+    ];
+
+    document.getElementById('btn-calculate').addEventListener('click', calculate);
+    document.getElementById('btn-reset').addEventListener('click', reset);
+
+    document.querySelectorAll('input[name="climate"], input[name="bird-type"], input[name="run-access"]')
+      .forEach(el => el.addEventListener('change', updateNote));
+
+    function updateNote() {
+      const climate = document.querySelector('input[name="climate"]:checked').value;
+      const runAccess = document.querySelector('input[name="run-access"]:checked').value;
+      const note = document.getElementById('climate-note');
+      if (climate === 'cold') {
+        note.textContent = 'Cold climate selected: indoor space requirement increased to allow comfortable confinement during winter months.';
+        note.classList.add('visible');
+      } else if (runAccess === 'freerange') {
+        note.textContent = 'Full free range selected: outdoor run minimum is omitted. Ensure adequate indoor roosting space remains the priority.';
+        note.classList.add('visible');
+      } else {
+        note.classList.remove('visible');
+      }
+    }
+
+    function calculate() {
+      const n        = parseInt(document.getElementById('flock-size').value);
+      const type     = document.querySelector('input[name="bird-type"]:checked').value;
+      const climate  = document.querySelector('input[name="climate"]:checked').value;
+      const runAccess= document.querySelector('input[name="run-access"]:checked').value;
+
+      if (isNaN(n) || n < 1) return;
+
+      const spec = SPECS[type];
+      const sqftPerBird = climate === 'cold' ? spec.indoorCold : spec.indoorBase;
+      const coopSqft    = n * sqftPerBird;
+
+      let runSqft = 0;
+      let runText = '—';
+      if (runAccess === 'confined') {
+        runSqft = n * spec.run;
+        runText = runSqft + ' sq ft';
+      } else if (runAccess === 'partial') {
+        runSqft = Math.ceil(n * spec.run * 0.5);
+        runText = runSqft + ' sq ft (reduced — partial free range)';
+      } else {
+        runText = 'Not required (full free range)';
+      }
+
+      const nesting = Math.max(1, Math.ceil(n / spec.nestPer));
+      const roost   = n * spec.roost;
+
+      document.getElementById('res-coop-sqft').textContent = coopSqft;
+      document.getElementById('res-run-sqft').textContent  = runText;
+      document.getElementById('res-nesting').textContent   = nesting + (nesting === 1 ? ' box' : ' boxes');
+      document.getElementById('res-roost').textContent     = roost + ' inches (' + (roost / 12).toFixed(1) + ' ft)';
+      document.getElementById('res-per-bird').textContent  = sqftPerBird + ' sq ft / bird';
+
+      // Example dimensions
+      const dimRow = document.getElementById('dim-row');
+      dimRow.innerHTML = '';
+      const matches = DIM_OPTIONS.filter(([w, l]) => w * l >= coopSqft).slice(0, 4);
+      matches.forEach(([w, l]) => {
+        const div = document.createElement('div');
+        div.className = 'dim-option';
+        div.innerHTML = `<strong>${w} × ${l} ft</strong><span>${w * l} sq ft</span>`;
+        dimRow.appendChild(div);
+      });
+
+      // Run note
+      const runNote = document.getElementById('run-note');
+      if (runAccess === 'confined') {
+        runNote.innerHTML = `<div class="info-card__title">About Your Run</div><p>A ${runSqft} sq ft run for ${n} bird${n > 1 ? 's' : ''} meets the minimum standard. Aim for larger if possible — more space reduces pecking, disease pressure, and ground degradation. A hardware cloth skirt buried 12 inches or bent outward 12 inches will deter digging predators.</p>`;
+        runNote.style.display = 'block';
+      } else {
+        runNote.style.display = 'none';
+      }
+
+      document.getElementById('results-panel').classList.remove('hidden');
+      document.getElementById('results-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function reset() {
+      document.getElementById('flock-size').value = '';
+      document.getElementById('bt-standard').checked = true;
+      document.getElementById('cl-moderate').checked = true;
+      document.getElementById('ra-confined').checked = true;
+      document.getElementById('climate-note').classList.remove('visible');
+      document.getElementById('results-panel').classList.add('hidden');
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reptile Feeding Frequency Calculator — Keeper's Reference</title>
+<meta name="description" content="How often to feed your reptile, what to feed, and at what prey size — by species and life stage. Covers 20+ species. Sourced from veterinary and specialist husbandry references.">
+<link rel="canonical" href="https://keepersref.com/reptile-feeding-calculator">
+<meta property="og:title" content="Reptile Feeding Frequency Calculator — Keeper's Reference">
+<meta property="og:description" content="Species-specific feeding schedules for reptiles by life stage. Sourced from veterinary hospital care sheets and specialist husbandry references.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://keepersref.com/reptile-feeding-calculator">
+<meta name="theme-color" content="#1C1610">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..900;1,8..60,300..900&family=Courier+Prime:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark: #1C1610;
+    --ink: #1C1610;
+    --ink-mid: #3D3020;
+    --ink-fade: #7E7468;
+    --ink-muted: #9E9488;
+    --rust: #B85C38;
+    --rust-mid: #9B4A2A;
+    --rust-light: #E8D4C8;
+    --sand: #D4C8B8;
+    --cream: #F6F1E7;
+    --paper: #EDE6D4;
+    --paper-dark: #E4DDD0;
+    --rule: #D4C8B8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  .site-header { background: var(--dark); }
+  .header-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 11px 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .site-wordmark {
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 1rem;
+    color: #EDE6D8;
+    text-decoration: none;
+  }
+  .site-wordmark span { font-style: italic; color: #7A6F5E; }
+  .nav-links { display: flex; gap: 1.25rem; align-items: baseline; flex-wrap: wrap; }
+  .nav-link {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #5A5040;
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .nav-link:hover { color: #EDE6D8; }
+  .nav-link.active { color: var(--rust); border-bottom: 1px solid var(--rust); padding-bottom: 1px; }
+  .nav-link.coming { color: #3A322A; cursor: default; font-style: italic; }
+
+  /* ── Page wrap ── */
+  .page-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  /* ── Page header ── */
+  .taxon-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 0.35rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .taxon-label::before {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 1px;
+    background: var(--ink-muted);
+  }
+  h1 {
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+  }
+  .subtitle {
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--ink-fade);
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+  }
+
+  /* ── Form card ── */
+  .form-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--rust);
+    border-radius: 2px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 2px 3px 0 rgba(28,22,16,0.04);
+  }
+  .section-num {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    color: var(--rust);
+    letter-spacing: 0.12em;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-num::after { content: ''; flex: 1; height: 1px; background: var(--rust-light); }
+  .field-group { margin-bottom: 1.25rem; }
+  label {
+    display: block;
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-mid);
+    margin-bottom: 0.5rem;
+  }
+  select {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-bottom: 2px solid var(--sand);
+    border-radius: 2px;
+    appearance: none;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  select:focus { border-color: var(--rust); border-bottom-color: var(--rust); }
+  .select-wrap { position: relative; }
+  .select-wrap::after {
+    content: '▾';
+    position: absolute;
+    right: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-fade);
+    pointer-events: none;
+    font-size: 0.8rem;
+  }
+  .calc-btn {
+    width: 100%;
+    padding: 0.85rem;
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    background: var(--rust);
+    color: var(--cream);
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 0.5rem;
+  }
+  .calc-btn:hover { background: var(--rust-mid); }
+  .calc-btn:active { transform: scale(0.99); }
+
+  /* ── Results ── */
+  .results-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--ink);
+    border-radius: 2px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 2px 3px 0 rgba(28,22,16,0.05);
+    display: none;
+  }
+  .results-card.visible { display: block; }
+  .species-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .species-icon {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--rust-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .species-common {
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 1.05rem;
+    color: var(--rust);
+  }
+  .species-latin { font-style: italic; font-size: 0.78rem; color: var(--ink-fade); }
+
+  /* ── Stage tabs ── */
+  .life-stage-tabs {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .stage-tab {
+    flex: 1;
+    min-width: 80px;
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 8px 6px;
+    border: none;
+    background: var(--cream);
+    color: var(--ink-fade);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+    border-right: 1px solid var(--rule);
+  }
+  .stage-tab:last-child { border-right: none; }
+  .stage-tab.active { background: var(--rust); color: var(--cream); }
+  .stage-tab:hover:not(.active) { background: var(--rust-light); color: var(--rust); }
+  .stage-panel { display: none; }
+  .stage-panel.visible { display: block; }
+
+  /* ── Feed grid ── */
+  .feed-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 1.25rem;
+  }
+  .feed-box {
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 0.75rem;
+    text-align: center;
+  }
+  .feed-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-fade);
+    margin-bottom: 4px;
+  }
+  .feed-value {
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 1.25rem;
+    color: var(--rust);
+    line-height: 1.1;
+  }
+  .feed-sub { font-family: 'Courier Prime', monospace; font-size: 10px; color: var(--ink-fade); margin-top: 2px; }
+
+  .diet-note {
+    font-style: italic;
+    font-size: 0.875rem;
+    color: var(--ink-mid);
+    line-height: 1.6;
+    padding: 0.85rem;
+    background: var(--rust-light);
+    border-left: 2px solid var(--rust);
+    border-radius: 1px;
+    margin-bottom: 1rem;
+    opacity: 0.9;
+  }
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+  }
+  .spec-table td {
+    padding: 7px 0;
+    border-bottom: 1px dashed var(--rule);
+    vertical-align: top;
+  }
+  .spec-table td:first-child {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-fade);
+    width: 42%;
+    padding-right: 12px;
+  }
+  .warn-block {
+    font-size: 0.8rem;
+    color: var(--ink-mid);
+    font-style: italic;
+    margin-top: 0.5rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px dashed var(--rule);
+    border-radius: 2px;
+  }
+
+  /* ── References ── */
+  .refs-section {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+  .refs-title {
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 1.1rem;
+    color: var(--ink-mid);
+    margin-bottom: 0.25rem;
+  }
+  .refs-intro {
+    font-style: italic;
+    font-size: 0.8rem;
+    color: var(--ink-fade);
+    margin-bottom: 1.1rem;
+    line-height: 1.5;
+  }
+  .ref-group { margin-bottom: 1.1rem; }
+  .ref-tier-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 2px;
+    display: inline-block;
+    margin-bottom: 0.5rem;
+  }
+  .tier-inst { background: var(--paper-dark); color: var(--ink-mid); border: 1px solid var(--rule); }
+  .tier-spec { background: var(--paper); color: var(--ink-mid); border: 1px solid var(--rule); }
+  .ref-entry {
+    font-size: 0.8rem;
+    color: var(--ink-mid);
+    line-height: 1.65;
+    margin-bottom: 0.4rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--rule);
+  }
+  .ref-entry a { color: var(--rust); text-decoration: none; border-bottom: 1px solid var(--rust-light); }
+  .ref-entry a:hover { border-bottom-color: var(--rust); }
+  .ref-note {
+    font-style: italic;
+    font-size: 0.75rem;
+    color: var(--ink-fade);
+    margin-top: 0.25rem;
+    padding-left: 1rem;
+  }
+  .field-note {
+    font-style: italic;
+    font-size: 0.78rem;
+    color: var(--ink-fade);
+    line-height: 1.6;
+    margin-top: 1.5rem;
+    padding: 0.75rem;
+    border: 1px dashed var(--rule);
+    border-radius: 2px;
+  }
+
+  /* ── Tools nav ── */
+  .tools-nav {
+    margin-top: 2rem;
+    padding: 1rem 1.1rem;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+  }
+  .tools-nav-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 0.5rem;
+  }
+  .tools-nav-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .tools-nav-link {
+    font-size: 0.82rem;
+    color: var(--rust);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rust-light);
+  }
+  .tools-nav-link:hover { border-bottom-color: var(--rust); }
+
+  /* ── Footer ── */
+  .site-footer { background: var(--dark); }
+  .footer-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .footer-inner p {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    color: #4A4036;
+    letter-spacing: 0.06em;
+  }
+
+  @media (max-width: 480px) {
+    .feed-grid { grid-template-columns: 1fr; }
+    .life-stage-tabs { flex-direction: column; }
+    .stage-tab { border-right: none; border-bottom: 1px solid var(--rule); }
+    .stage-tab:last-child { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="site-wordmark">Keeper<span>'s Reference</span></a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="/reptile-enclosure-calculator" class="nav-link">Enclosure</a>
+      <a href="/reptile-feeding-calculator" class="nav-link active">Feeding</a>
+      <a href="/reptile-substrate-calculator" class="nav-link">Substrate</a>
+      <a href="/reptile-electricity-calculator" class="nav-link">Electricity</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-wrap">
+
+    <div class="taxon-label">Reptile Tools · No. 2</div>
+    <h1>Feeding Frequency<br>Calculator</h1>
+    <p class="subtitle">Species-specific feeding schedules by life stage — how often to feed,<br>what to offer, and how much, for 20+ reptile species.</p>
+
+    <div class="form-card">
+      <div class="section-num">§ 01 — Select your species</div>
+      <div class="field-group">
+        <label for="species-select">Species</label>
+        <div class="select-wrap">
+          <select id="species-select">
+            <option value="">— Choose a species —</option>
+            <optgroup label="Lizards">
+              <option value="bearded_dragon">Bearded Dragon (Pogona vitticeps)</option>
+              <option value="leopard_gecko">Leopard Gecko (Eublepharis macularius)</option>
+              <option value="crested_gecko">Crested Gecko (Correlophus ciliatus)</option>
+              <option value="blue_tongue_skink">Blue-Tongue Skink (Tiliqua spp.)</option>
+              <option value="uromastyx">Uromastyx (Uromastyx spp.)</option>
+              <option value="monitor_savannah">Savannah Monitor (Varanus exanthematicus)</option>
+              <option value="chameleon_veiled">Veiled Chameleon (Chamaeleo calyptratus)</option>
+              <option value="green_iguana">Green Iguana (Iguana iguana)</option>
+            </optgroup>
+            <optgroup label="Snakes">
+              <option value="ball_python">Ball Python (Python regius)</option>
+              <option value="corn_snake">Corn Snake (Pantherophis guttatus)</option>
+              <option value="king_snake">Kingsnake (Lampropeltis spp.)</option>
+              <option value="boa_constrictor">Boa Constrictor (Boa constrictor)</option>
+              <option value="hognose">Western Hognose (Heterodon nasicus)</option>
+              <option value="green_tree_python">Green Tree Python (Morelia viridis)</option>
+            </optgroup>
+            <optgroup label="Tortoises &amp; Turtles">
+              <option value="russian_tortoise">Russian Tortoise (Agrionemys horsfieldii)</option>
+              <option value="sulcata">Sulcata Tortoise (Centrochelys sulcata)</option>
+              <option value="red_eared_slider">Red-Eared Slider (Trachemys scripta)</option>
+              <option value="box_turtle">Box Turtle (Terrapene spp.)</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+      <button class="calc-btn" onclick="calculate()">Show Feeding Schedule →</button>
+    </div>
+
+    <div class="results-card" id="results">
+      <div class="species-profile">
+        <div class="species-icon" id="result-icon">🦎</div>
+        <div>
+          <div class="species-common" id="result-common"></div>
+          <div class="species-latin" id="result-latin"></div>
+        </div>
+      </div>
+      <div class="life-stage-tabs" id="stage-tabs"></div>
+      <div id="stage-panels"></div>
+      <div class="warn-block">
+        <strong>Individual variation:</strong> These schedules reflect widely accepted keeper and veterinary standards. Individual animals vary — monitor body condition (weight, fat stores) and adjust accordingly. A keeper who knows their animal is always the final authority. Consult a reptile-specialist veterinarian if appetite changes significantly or persists.
+      </div>
+    </div>
+
+    <div class="tools-nav">
+      <div class="tools-nav-label">More tools from Keeper's Reference</div>
+      <div class="tools-nav-links">
+        <a href="/reptile-enclosure-calculator" class="tools-nav-link">Enclosure Size Calculator →</a>
+      </div>
+    </div>
+
+    <div class="refs-section">
+      <div class="refs-title">Sources &amp; Methodology</div>
+      <p class="refs-intro">Feeding frequency data for reptiles in captivity is not well-covered by peer-reviewed literature in the way that UVB and lighting science is. The schedules shown here draw from the most authoritative practitioner and veterinary references available, clearly labelled by source tier. We distinguish between veterinary hospital guidance and general keeper references.</p>
+
+      <div class="ref-group">
+        <span class="ref-tier-label tier-inst">Veterinary &amp; institutional references</span>
+        <div class="ref-entry">
+          <strong>Bearded dragon feeding — veterinary guidance</strong><br>
+          NC State University College of Veterinary Medicine, Exotic Animal Medicine Program. (2024). <em>How to Feed Your Bearded Dragon</em>. NC State Veterinary Hospital.
+          Available at: <a href="https://hospital.cvm.ncsu.edu/services/small-animals/nutrition/how-to-feed-your-bearded-dragon/" target="_blank" rel="noopener">hospital.cvm.ncsu.edu</a>
+          <div class="ref-note">Veterinary hospital care sheet from an accredited US veterinary college exotic animal program. Used for bearded dragon feeding frequency and dietary ratios by life stage.</div>
+        </div>
+        <div class="ref-entry">
+          <strong>Bearded dragon nutrition — exotic animal hospital</strong><br>
+          Arizona Exotic Animal Hospital. (n.d.). <em>Bearded Dragon Nutrition</em>. AZEAH.
+          Available at: <a href="https://azeah.com/lizards/bearded-dragon-nutrition" target="_blank" rel="noopener">azeah.com</a>
+          <div class="ref-note">Reptile-specialist veterinary practice reference. Used for cross-verification of bearded dragon insect feeding frequency by age.</div>
+        </div>
+        <div class="ref-entry">
+          <strong>Red-eared slider care — exotic animal hospital</strong><br>
+          Chicago Exotics Animal Hospital. (n.d.). <em>Red-Eared Slider Care</em>. Chicago Exotics.
+          Available at: <a href="http://www.exoticpetvet.com/red-eared-slider-care.html" target="_blank" rel="noopener">exoticpetvet.com</a>
+          <div class="ref-note">Exotic animal specialist veterinary practice. Used for red-eared slider dietary and feeding frequency guidance.</div>
+        </div>
+      </div>
+
+      <div class="ref-group">
+        <span class="ref-tier-label tier-spec">Specialist practitioner references</span>
+        <div class="ref-entry">
+          <strong>Ball python feeding — ReptiFiles</strong><br>
+          Healey, M. (2024). <em>Ball Python Feeding: Tips for a Healthy Snake</em>. ReptiFiles.
+          Available at: <a href="https://reptifiles.com/ball-python-care-guide/ball-python-feeding/" target="_blank" rel="noopener">reptifiles.com</a>
+          <div class="ref-note">ReptiFiles is a practitioner-compiled care resource written by Mariah Healey, professional reptile husbandry researcher and consultant.</div>
+        </div>
+        <div class="ref-entry">
+          <strong>Leopard gecko feeding — ReptiFiles care sheet</strong><br>
+          Healey, M. (2020). <em>Leopard Gecko Care Sheet</em>. ReptiFiles.
+          Available at: <a href="https://reptifiles.com/wp-content/uploads/2020/10/Leopard-Gecko-Care-Sheet-PDF.pdf" target="_blank" rel="noopener">reptifiles.com (PDF)</a>
+          <div class="ref-note">Used for leopard gecko feeding frequency, prey sizing, and supplementation schedule by life stage.</div>
+        </div>
+        <div class="ref-entry">
+          <strong>General reptile feeding frequency — Zilla / Zoo Med</strong><br>
+          Zilla Reptile. (n.d.). <em>How Often Should I Feed My Reptile Pet?</em> Zilla Rules.
+          Available at: <a href="https://www.zillarules.com/articles/how-often-should-i-feed-my-reptile-pet" target="_blank" rel="noopener">zillarules.com</a>
+          <div class="ref-note">Used as a cross-reference for species including corn snakes, veiled chameleons, and tortoises.</div>
+        </div>
+        <div class="ref-entry">
+          <strong>Ball python wild feeding ecology</strong><br>
+          Luiselli, L., Akani, G.C., &amp; Capizzi, D. (1998). Food habits of a population of forest-dwelling ball pythons (<em>Python regius</em>) in southern Nigeria. <em>Herpetological Journal</em>, 8(2), 89–93.
+          <div class="ref-note">Peer-reviewed field study documenting wild ball python feeding ecology. Used to contextualise the wide interval between meals for adult ball pythons.</div>
+        </div>
+      </div>
+
+      <div class="field-note">
+        <strong>An honest note on feeding science:</strong> Unlike UVB requirements, captive reptile feeding frequency has not been extensively studied in controlled peer-reviewed trials. The schedules shown here reflect the best available practitioner consensus, cross-referenced across veterinary hospital care sheets and specialist husbandry resources. Always monitor your animal's body condition and adjust with input from a reptile-specialist veterinarian.
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>&copy; 2025 Keeper's Reference &middot; keepersref.com</p>
+    <p>Independent &middot; No brand affiliations &middot; hello@keepersref.com</p>
+  </div>
+</footer>
+
+<script>
+const SPECIES = {
+  bearded_dragon: {
+    common: 'Bearded Dragon', latin: 'Pogona vitticeps', icon: '🦎',
+    stages: [
+      { label: 'Baby', age: '0–4 months', frequency: '2–3× daily', portion: '10–20 insects per session', diet: '80% insects · 20% finely chopped greens (offer greens even if ignored — establishes the habit)', prey: 'Pinhead/small crickets or dubia roaches. Max size = space between the eyes.', supplements: 'Calcium with D3: dust every feeding. Multivitamin: 2–3× per week.', notes: 'Babies have fast metabolisms and need frequent protein for rapid skeletal growth. Let them eat as much as they can in 10–15 minutes. Remove uneaten live insects — they can bite and stress the animal.', source: 'NC State Veterinary Hospital (2024); Arizona Exotic Animal Hospital (n.d.)' },
+      { label: 'Juvenile', age: '4–12 months', frequency: 'Insects 1–2× daily · Greens daily', portion: '20–50 insects per session', diet: '50–60% insects · 40–50% leafy greens and vegetables', prey: 'Medium crickets, dubia roaches, discoid roaches. Max size = space between the eyes.', supplements: 'Calcium with D3: dust every feeding. Multivitamin: 1–2× per week.', notes: 'Growth rate slows slightly but protein demand remains high. Begin offering a daily salad regardless of whether the animal eats it — juveniles that never see greens often refuse them as adults.', source: 'NC State Veterinary Hospital (2024); Arizona Exotic Animal Hospital (n.d.)' },
+      { label: 'Adult', age: '12+ months', frequency: 'Insects 2–3× per week · Greens daily', portion: '10–20 appropriately sized insects per insect session', diet: '25–30% insects · 70–75% leafy greens and vegetables', prey: 'Large crickets, adult dubia roaches, hornworms (treat), superworms (occasional). Avoid mealworms as a staple — high fat.', supplements: 'Calcium with D3: 3–5× per week. Multivitamin: 2× per month.', notes: 'Adult bearded dragons are prone to obesity if over-fed insects. Monitor tail base and fat pads behind eyes. Wild adult bearded dragons eat approximately 90% plant matter.', source: 'NC State Veterinary Hospital (2024); Arizona Exotic Animal Hospital (n.d.)' }
+    ]
+  },
+  leopard_gecko: {
+    common: 'Leopard Gecko', latin: 'Eublepharis macularius', icon: '🦎',
+    stages: [
+      { label: 'Juvenile', age: 'Under 12 months', frequency: 'Daily', portion: '2 appropriately-sized insects per inch of body length, or as much as eaten in 15 minutes', diet: '100% insects (insectivore)', prey: 'Small crickets, dubia roach nymphs, small mealworms, black soldier fly larvae. Max size = space between the eyes.', supplements: 'Calcium without D3: dust every feeding. Multivitamin: 1–2× per week.', notes: 'Juveniles should be fed daily to support rapid growth. Provide a shallow calcium dish in the enclosure for self-regulation. Variety is important — a gecko fed only mealworms may refuse other prey items.', source: 'ReptiFiles Leopard Gecko Care Sheet (Healey, 2020)' },
+      { label: 'Young Adult', age: '12–18 months', frequency: 'Every 2–3 days', portion: '2 appropriately-sized insects per inch of body length', diet: '100% insects (insectivore)', prey: 'Crickets, dubia roaches, discoid roaches, mealworms (in moderation), hornworms (treat).', supplements: 'Calcium without D3: dust every feeding. Multivitamin: 1× per week.', notes: 'Transition from daily feeding as growth slows. Monitor tail thickness — a healthy tail should be at least as wide as the neck.', source: 'ReptiFiles Leopard Gecko Care Sheet (Healey, 2020)' },
+      { label: 'Adult', age: '18+ months', frequency: 'Every 3–5 days', portion: '4–8 appropriately-sized insects per session', diet: '100% insects (insectivore)', prey: 'Crickets, dubia/discoid roaches, mealworms (occasional), waxworms (treat only — high fat), hornworms.', supplements: 'Calcium without D3: dust every feeding. Multivitamin: 2× per month.', notes: 'Adults whose tail is noticeably fatter than their neck can be fed every 5 days. Never use fat tail as the only health indicator — also assess activity levels, shed quality, and stool consistency.', source: 'ReptiFiles Leopard Gecko Care Sheet (Healey, 2020)' }
+    ]
+  },
+  crested_gecko: {
+    common: 'Crested Gecko', latin: 'Correlophus ciliatus', icon: '🦎',
+    stages: [
+      { label: 'Juvenile', age: 'Under 12 months', frequency: 'CGD daily · Insects 2–3× per week', portion: 'CGD: small portion (1–2 tsp) · Insects: 2–4 small insects', diet: 'Crested Gecko Diet (CGD) as staple + insects for enrichment and protein', prey: 'Small crickets, dubia roach nymphs, small black soldier fly larvae. Max size = space between the eyes.', supplements: 'Calcium: dust insects lightly. Quality CGD contains vitamins — do not over-supplement.', notes: 'Crested geckos thrive on commercial meal replacement powders (Repashy, Pangea). Replace CGD every 24 hours — it spoils quickly.', source: 'Zilla Reptile husbandry guidelines; general keeper consensus' },
+      { label: 'Adult', age: '12+ months', frequency: 'CGD every 2–3 days · Insects 1–2× per week (optional)', portion: 'CGD: 1–2 tsp · Insects: 3–6 appropriately sized', diet: 'CGD as primary diet; insects as supplemental enrichment', prey: 'Crickets, dubia roaches, small hornworms (treat). Avoid waxworms — high fat.', supplements: 'Calcium: dust insects lightly. Quality CGD already supplemented.', notes: 'Remove and replace CGD every 24 hours regardless of consumption. Adult crested geckos can go 48–72 hours without eating without concern.', source: 'General keeper consensus; CGD manufacturer guidelines (Repashy, Pangea)' }
+    ]
+  },
+  blue_tongue_skink: {
+    common: 'Blue-Tongue Skink', latin: 'Tiliqua spp.', icon: '🦎',
+    stages: [
+      { label: 'Juvenile', age: 'Under 12 months', frequency: 'Daily', portion: 'As much as eaten in 5–10 minutes', diet: '60% protein (insects, snails, lean meat) · 40% vegetables and greens', prey: 'Crickets, dubia roaches, snails, lean ground turkey, cat food (high-quality, no fish). Avoid excessive fruit.', supplements: 'Calcium with D3: 3–4× per week. Multivitamin: 1× per week.', notes: 'Juveniles grow rapidly and should be fed daily. Blue-tongue skinks are omnivores with a notable fondness for snails. Avoid feeding dog food due to high phosphorus content.', source: 'ReptiFiles Blue-Tongue Skink Care Guide; general keeper consensus' },
+      { label: 'Adult', age: '12+ months', frequency: 'Every 2–3 days', portion: 'As much as eaten in 10 minutes', diet: '40–50% protein · 50–60% vegetables, greens, and small amounts of fruit', prey: 'Snails (excellent staple), crickets, dubia roaches, lean meat, high-quality cat food (occasional). Limit fruit to 10% of diet.', supplements: 'Calcium with D3: 2–3× per week. Multivitamin: 2× per month.', notes: 'Adults are prone to obesity. Monitor body condition — a healthy skink should have a visible taper at the waist when viewed from above.', source: 'ReptiFiles Blue-Tongue Skink Care Guide; general keeper consensus' }
+    ]
+  },
+  uromastyx: {
+    common: 'Uromastyx', latin: 'Uromastyx spp.', icon: '🦎',
+    stages: [
+      { label: 'Juvenile', age: 'Under 18 months', frequency: 'Daily', portion: 'As much as eaten in 10–15 minutes', diet: '80–90% leafy greens and vegetables · 10–20% seeds and legumes · Insects occasionally', prey: 'Lentils (dried, a favourite), millet, seeds (mixed). Small insects occasionally for protein.', supplements: 'Calcium with D3: 3–4× per week. Multivitamin: 1–2× per week.', notes: 'Uromastyx are primarily herbivorous. Dried lentils and millet can be offered as a dry mix. Do not offer large amounts of high-water vegetables — they need low-moisture foods.', source: 'ReptiFiles Uromastyx Care Guide; general keeper consensus' },
+      { label: 'Adult', age: '18+ months', frequency: 'Daily (herbivores benefit from continuous access to greens)', portion: 'Generous — uromastyx have high metabolisms relative to body size', diet: '85–95% leafy greens, vegetables, seeds and legumes · 5–15% insects (optional)', prey: 'Dried lentils, millet, mixed seeds, dandelion greens, collard greens, mustard greens, endive. Insects in moderation.', supplements: 'Calcium with D3: 3× per week. Multivitamin: 1× per week.', notes: 'Unlike most lizards, uromastyx do not need a water bowl. Ensure ambient temperatures are very high (95–100°F+) or they will have impaired digestion and appetite.', source: 'ReptiFiles Uromastyx Care Guide; general keeper consensus' }
+    ]
+  },
+  monitor_savannah: {
+    common: 'Savannah Monitor', latin: 'Varanus exanthematicus', icon: '🦎',
+    stages: [
+      { label: 'Juvenile', age: 'Under 18 months', frequency: 'Daily', portion: 'As much as eaten in 10–15 minutes', diet: '80% invertebrates · 20% whole prey (pinkies, small fish)', prey: 'Dubia roaches (excellent staple), snails, earthworms, crickets, occasional pinky mice. Avoid vertebrate prey as a staple.', supplements: 'Calcium: dust insects 3–4× per week. Multivitamin: 1–2× per week.', notes: 'Savannah monitors fed primarily on rodents develop severe obesity and organ failure in captivity. An invertebrate-based diet closely matches their wild diet of beetles, millipedes, and snails.', source: 'Bennett, D. (1998) Varanoid Lizards of the World; ReptiFiles Savannah Monitor Care Guide' },
+      { label: 'Sub-Adult / Adult', age: '18+ months', frequency: 'Every 2–3 days', portion: 'Large portion — monitors have high energy demands', diet: '70–80% invertebrates · 20–30% whole prey (whole fish, eggs, occasional lean meat)', prey: 'Large dubia roaches, snails, whole fish (tilapia, capelin), whole eggs (occasional), earthworms. Rodents as rare treats only.', supplements: 'Calcium: dust insects 3× per week. Whole prey provides some nutrition without supplementation.', notes: 'Obesity is the leading killer of captive savannah monitors. A monitor at a healthy weight has a visible lateral taper and defined neck. Deep substrate (18+ inches) for burrowing is essential.', source: 'Bennett, D. (1998) Varanoid Lizards of the World; ReptiFiles Savannah Monitor Care Guide' }
+    ]
+  },
+  chameleon_veiled: {
+    common: 'Veiled Chameleon', latin: 'Chamaeleo calyptratus', icon: '🦎',
+    stages: [
+      { label: 'Juvenile', age: 'Under 6 months', frequency: '1–2× daily', portion: '8–12 small insects per session', diet: '90%+ insects · Greens available but rarely eaten at this age', prey: 'Small crickets, small dubia roaches, small black soldier fly larvae. Max size = space between the eyes.', supplements: 'Calcium without D3: dust every feeding. Multivitamin: 1× per week. Calcium with D3: 2× per month.', notes: 'Offer insects in the morning when the chameleon is warmed up from its basking period. Chameleons should not be disturbed while eating — stress suppresses feeding.', source: 'Zilla Reptile guidelines; general keeper consensus' },
+      { label: 'Sub-Adult / Adult', age: '6+ months', frequency: 'Every other day', portion: '6–10 appropriately sized insects', diet: '80% insects · 20% soft greens and vegetables', prey: 'Crickets, dubia roaches, hornworms (excellent hydration source), silkworms. Waxworms as occasional treat.', supplements: 'Calcium without D3: dust every other feeding. Multivitamin: 1× per month. Calcium with D3: 2× per month.', notes: 'Adult veiled chameleons are prone to metabolic bone disease if supplementation is inadequate. Female veiled chameleons frequently die from follicular stasis — provide a deep laying bin at all times.', source: 'Zilla Reptile guidelines; general keeper consensus' }
+    ]
+  },
+  green_iguana: {
+    common: 'Green Iguana', latin: 'Iguana iguana', icon: '🦎',
+    stages: [
+      { label: 'Juvenile', age: 'Under 18 months', frequency: 'Daily', portion: 'Generous — as much leafy matter as they will eat', diet: '90%+ dark leafy greens and vegetables · Very occasional insects (not recommended as a staple)', prey: 'Iguanas are herbivores. Insects are NOT appropriate as a staple — animal protein causes kidney disease. Offer collard greens, mustard greens, dandelion, endive, turnip greens.', supplements: 'Calcium with D3: 4–5× per week. Multivitamin: 1× per week.', notes: 'Green iguanas fed insects or animal protein develop kidney disease. They are strict herbivores in the wild. A reptile-specialist veterinarian is strongly recommended.', source: 'General keeper consensus; reptile veterinary literature' },
+      { label: 'Adult', age: '18+ months', frequency: 'Daily', portion: 'Large portions — iguanas have high metabolisms and eat continuously in the wild', diet: '95% dark leafy greens, vegetables, and limited fruit · No animal protein', prey: 'Collard greens, mustard greens, dandelion greens, escarole, endive. Fruit as 5% maximum. Avoid spinach, kale, and beet greens in excess (oxalates).', supplements: 'Calcium with D3: 3–4× per week. Multivitamin: 2× per month.', notes: 'Adult iguanas are a significant commitment — they require room-sized enclosures, daily feeding and cleaning, and regular veterinary care. Their lifespan is 15–20 years.', source: 'General keeper consensus; reptile veterinary literature' }
+    ]
+  },
+  ball_python: {
+    common: 'Ball Python', latin: 'Python regius', icon: '🐍',
+    stages: [
+      { label: 'Hatchling', age: 'Under 6 months', frequency: 'Every 5–7 days', portion: 'Single prey item weighing 10–15% of snake\'s body weight', diet: '100% whole prey (mice or rats)', prey: 'Appropriately sized frozen/thawed or pre-killed mice or rat pups. Prey width should not exceed the snake\'s widest body point.', supplements: 'None required — whole prey provides complete nutrition.', notes: 'Always use frozen/thawed prey rather than live to prevent injury to the snake. Offer prey using feeding tongs, not by hand. Do not handle for 48 hours post-feeding to prevent regurgitation.', source: 'ReptiFiles Ball Python Care Guide (Healey, 2024)' },
+      { label: 'Juvenile', age: '6 months – 2 years', frequency: 'Every 7–10 days', portion: 'Single prey item weighing 10–15% of snake\'s body weight', diet: '100% whole prey', prey: 'Appropriately sized mice or small rats. Rats are nutritionally superior to mice — transition to rats when size allows.', supplements: 'None required.', notes: 'Ball pythons commonly refuse food during shedding, breeding season, or after a change in enclosure. A healthy juvenile can safely fast for 4–6 weeks without intervention. Do not force-feed.', source: 'ReptiFiles Ball Python Care Guide (Healey, 2024); Luiselli et al. (1998)' },
+      { label: 'Adult', age: '2+ years', frequency: 'Every 10–21 days', portion: 'Single prey item weighing 7–10% of body weight', diet: '100% whole prey', prey: 'Appropriately sized rats (staple). Occasional variety: gerbils, quail, African soft-furred rats. Avoid oversized prey.', supplements: 'None required.', notes: 'Wild adult ball pythons eat approximately 10 times per year. Adults that refuse food for weeks to months are often behaving normally. If the snake is not losing more than 10% of body weight, fasting is not a health emergency.', source: 'ReptiFiles Ball Python Care Guide (Healey, 2024); Luiselli et al. (1998)' }
+    ]
+  },
+  corn_snake: {
+    common: 'Corn Snake', latin: 'Pantherophis guttatus', icon: '🐍',
+    stages: [
+      { label: 'Hatchling', age: 'Under 6 months', frequency: 'Every 5–7 days', portion: 'Single prey item — appropriately sized pinky or fuzzy mouse', diet: '100% whole prey', prey: 'Frozen/thawed pinky mice. Prey should be approximately the same width as the snake\'s widest point.', supplements: 'None required.', notes: 'Newly hatched corn snakes may refuse their first few meals — this is normal. Scenting prey with a lizard or frog sometimes encourages reluctant feeders. Always use tongs.', source: 'Zilla Reptile guidelines; general keeper consensus' },
+      { label: 'Juvenile', age: '6 months – 2 years', frequency: 'Every 7 days', portion: 'Single appropriately sized prey item', diet: '100% whole prey', prey: 'Frozen/thawed fuzzy to small adult mice, transitioning to larger mice or small rats as the snake grows.', supplements: 'None required.', notes: 'Corn snakes are very consistent feeders and rarely refuse meals outside of shedding. They are semi-arboreal and benefit from branches and elevated hides.', source: 'Zilla Reptile guidelines; general keeper consensus' },
+      { label: 'Adult', age: '2+ years', frequency: 'Every 7–14 days', portion: 'Single appropriately sized prey item (adult mice or small/medium rats)', diet: '100% whole prey', prey: 'Adult mice or appropriately sized rats. Prey width should not exceed 1–1.5× the snake\'s body width at midbody.', supplements: 'None required.', notes: 'Adult corn snakes are low-maintenance and reliable feeders. Obesity is possible if fed too frequently or on prey that is too large.', source: 'Zilla Reptile guidelines; general keeper consensus' }
+    ]
+  },
+  king_snake: {
+    common: 'Kingsnake', latin: 'Lampropeltis spp.', icon: '🐍',
+    stages: [
+      { label: 'Juvenile', age: 'Under 12 months', frequency: 'Every 5–7 days', portion: 'Single appropriately sized pinky or fuzzy mouse', diet: '100% whole prey', prey: 'Frozen/thawed mice. Always use tongs — kingsnakes are enthusiastic feeders and may strike eagerly.', supplements: 'None required.', notes: 'Kingsnakes are ophiophagous (eat other snakes) and must always be housed individually. They are aggressive feeders and excellent escape artists — ensure all enclosure gaps are sealed.', source: 'General keeper consensus' },
+      { label: 'Adult', age: '12+ months', frequency: 'Every 7–14 days', portion: 'Single appropriately sized mouse or small rat', diet: '100% whole prey', prey: 'Appropriately sized mice or rats. Desert species (California kingsnake) do well on mice throughout life.', supplements: 'None required.', notes: 'Kingsnakes maintain strong feeding responses throughout life — food refusal in an otherwise healthy kingsnake is uncommon and worth investigating.', source: 'General keeper consensus' }
+    ]
+  },
+  boa_constrictor: {
+    common: 'Boa Constrictor', latin: 'Boa constrictor', icon: '🐍',
+    stages: [
+      { label: 'Juvenile', age: 'Under 2 years', frequency: 'Every 7–10 days', portion: 'Single prey item weighing approximately 10% of body weight', diet: '100% whole prey', prey: 'Appropriately sized frozen/thawed mice transitioning to rats. Prey width should not exceed the snake\'s widest point.', supplements: 'None required.', notes: 'Boas are slower-growing than ball pythons and require patience. Maintain high humidity (60–70%) to prevent stuck sheds. Do not handle for 48–72 hours after feeding.', source: 'General keeper consensus' },
+      { label: 'Adult', age: '2+ years', frequency: 'Every 14–21 days', portion: 'Single prey item — appropriately sized large rats or small rabbits for large adults', diet: '100% whole prey', prey: 'Large rats or small rabbits for mature snakes. Prey should not exceed 1.5× the snake\'s body width.', supplements: 'None required.', notes: 'Adult boas can live 20–30 years. Reduce feeding frequency as the snake ages and growth slows completely.', source: 'General keeper consensus' }
+    ]
+  },
+  hognose: {
+    common: 'Western Hognose', latin: 'Heterodon nasicus', icon: '🐍',
+    stages: [
+      { label: 'Juvenile', age: 'Under 12 months', frequency: 'Every 5–7 days', portion: 'Single appropriately sized pinky mouse', diet: '100% whole prey (primarily rodents in captivity)', prey: 'Frozen/thawed pinky or fuzzy mice. Scenting with toad or frog may be necessary for reluctant feeders.', supplements: 'None required.', notes: 'In the wild, western hognose snakes eat predominantly toads and frogs. Scenting with amphibian is effective but should be phased out once the snake feeds readily on unscented prey.', source: 'General keeper consensus' },
+      { label: 'Adult', age: '12+ months', frequency: 'Every 7–14 days', portion: 'Single appropriately sized mouse', diet: '100% whole prey', prey: 'Appropriately sized mice. Adult females grow considerably larger than males and may take larger prey.', supplements: 'None required.', notes: 'Western hognose snakes are rear-fanged with a mild venom — technically venomous but considered harmless to most people. They are enthusiastic burrowers and benefit from deep, loose substrate.', source: 'General keeper consensus' }
+    ]
+  },
+  green_tree_python: {
+    common: 'Green Tree Python', latin: 'Morelia viridis', icon: '🐍',
+    stages: [
+      { label: 'Juvenile / Neonate', age: 'Under 12 months', frequency: 'Every 7–10 days', portion: 'Single appropriately sized prey item (5–10% of body weight)', diet: '100% whole prey', prey: 'Appropriately sized pink or fuzzy mice. Some neonates prefer lizard-scented prey.', supplements: 'None required.', notes: 'Green tree pythons are notoriously defensive as juveniles and should be handled minimally. They are perch feeders — offer prey suspended from feeding tongs at perch height. High humidity is critical.', source: 'General keeper consensus; ReptiFiles Green Tree Python Care Guide' },
+      { label: 'Adult', age: '12+ months', frequency: 'Every 10–21 days', portion: 'Single appropriately sized mouse or rat', diet: '100% whole prey', prey: 'Appropriately sized mice or small rats. In the wild, adults take lizards and small mammals.', supplements: 'None required.', notes: 'Adults often develop strong feeding responses and should be approached carefully with feeding tongs during prey presentation. Do not handle for 48–72 hours post-feeding.', source: 'General keeper consensus; ReptiFiles Green Tree Python Care Guide' }
+    ]
+  },
+  russian_tortoise: {
+    common: 'Russian Tortoise', latin: 'Agrionemys horsfieldii', icon: '🐢',
+    stages: [
+      { label: 'Juvenile', age: 'Under 5 years', frequency: 'Daily (offer food every day; remove uneaten matter after a few hours)', portion: 'As much as they will eat in 30–60 minutes', diet: '90%+ dark leafy greens and weeds · 10% vegetables · No fruit · No animal protein', prey: 'Dandelion greens and flowers (excellent), endive, escarole, mustard greens, turnip greens, spring mix, clover.', supplements: 'Calcium without D3: sprinkle on food 3–5× per week. UVB lighting essential.', notes: 'Russian tortoises are grazers that benefit from constant access to greens and safe weeds. Avoid high-water vegetables (iceberg lettuce, cucumber).', source: 'Zilla Reptile guidelines; general keeper consensus' },
+      { label: 'Adult', age: '5+ years', frequency: 'Daily to every other day (outdoor enclosures: continuous grazing)', portion: 'Generous portions — tortoises regulate intake well', diet: '90%+ leafy greens, weeds, edible flowers · Limited vegetables · No fruit · No animal protein', prey: 'Same as juvenile. Outdoor plantings of dandelion, clover, plantain, and hibiscus provide ideal variety.', supplements: 'Calcium: 3× per week. Cuttlebone available at all times for self-supplementation.', notes: 'Russian tortoises can live 40+ years. They will hibernate in cooler climates. A healthy tortoise should have a smooth, pyramid-free shell.', source: 'Zilla Reptile guidelines; general keeper consensus' }
+    ]
+  },
+  sulcata: {
+    common: 'Sulcata Tortoise', latin: 'Centrochelys sulcata', icon: '🐢',
+    stages: [
+      { label: 'Juvenile', age: 'Under 5 years', frequency: 'Daily', portion: 'As much as they will eat — sulcatas have high metabolisms', diet: '95%+ high-fibre grasses and hay · 5% leafy greens · No fruit · No animal protein', prey: 'Timothy hay, orchard grass, Bermuda grass (excellent), dandelion, endive. Grass and hay must be the primary food source.', supplements: 'Calcium: sprinkle on food 3× per week. Cuttlebone available at all times.', notes: 'Sulcata tortoises have a strict requirement for high-fibre grass-based diets. Keepers who feed primarily leafy greens produce animals with severe pyramiding and digestive problems.', source: 'General keeper consensus; reptile veterinary literature' },
+      { label: 'Adult', age: '5+ years (subadult and above)', frequency: 'Daily — continuous grazing access preferred', portion: 'Unlimited access to grass and hay. Fresh greens as supplement.', diet: '90%+ grasses and hay · 10% leafy greens and edible weeds · No fruit · No protein', prey: 'Bermuda grass, buffalo grass, orchard grass, Bahia grass. Hay ad libitum indoors.', supplements: 'Calcium: available free-choice (cuttlebone, calcium blocks). Outdoor UVB is ideal.', notes: 'Adult sulcatas can exceed 100 lbs and live 70+ years. They require outdoor space — a large indoor enclosure is impractical. This is a lifetime commitment.', source: 'General keeper consensus; reptile veterinary literature' }
+    ]
+  },
+  red_eared_slider: {
+    common: 'Red-Eared Slider', latin: 'Trachemys scripta elegans', icon: '🐢',
+    stages: [
+      { label: 'Hatchling / Juvenile', age: 'Under 2 years', frequency: 'Daily (1–2× per day for hatchlings under 6 months)', portion: 'Amount eaten in 10–15 minutes', diet: '50–60% protein (pellets, insects, small fish) · 40–50% leafy greens and aquatic plants', prey: 'High-quality aquatic turtle pellets (staple), gut-loaded crickets, small earthworms, bloodworms, duckweed, romaine, dandelion greens.', supplements: 'Calcium: cuttlebone in tank. Quality pellets generally provide adequate vitamins.', notes: 'Feed in the water — sliders swallow underwater. Remove uneaten food promptly to maintain water quality. A powerful canister filter is essential.', source: 'Chicago Exotics Animal Hospital care guidelines' },
+      { label: 'Sub-Adult / Adult', age: '2+ years', frequency: 'Every 2–3 days', portion: 'Amount eaten in 10–15 minutes', diet: '25–30% protein · 70–75% leafy greens, aquatic plants, and vegetables', prey: 'Aquatic turtle pellets (reduced portion), dark leafy greens (collard, dandelion, mustard), aquatic plants (elodea, duckweed), occasional treats (earthworms, small fish).', supplements: 'Calcium: cuttlebone in tank. Vitamin drops in water if diet is limited.', notes: 'Adult sliders are heavily prone to obesity if fed too frequently or given too much protein. Monitor shell condition — a healthy shell is smooth and firm. Basking with a UVB lamp is essential for shell health.', source: 'Chicago Exotics Animal Hospital care guidelines' }
+    ]
+  },
+  box_turtle: {
+    common: 'Box Turtle', latin: 'Terrapene spp.', icon: '🐢',
+    stages: [
+      { label: 'Juvenile', age: 'Under 5 years', frequency: 'Daily', portion: 'As much as eaten in 15–20 minutes', diet: '50% protein (insects, earthworms, snails) · 50% leafy greens, vegetables, and limited fruit', prey: 'Earthworms (excellent staple), crickets, dubia roaches, snails, strawberries, blueberries (treat), dark leafy greens, squash.', supplements: 'Calcium: sprinkle on food 3× per week. UVB lighting essential.', notes: 'Box turtles are omnivores with catholic tastes. Offer a wide variety of foods to prevent nutritional imbalance. Captive-bred animals only — wild-caught box turtles carry parasites and rarely thrive.', source: 'Zilla Reptile guidelines; general keeper consensus' },
+      { label: 'Adult', age: '5+ years', frequency: 'Every 1–2 days', portion: 'As much as eaten in 15–20 minutes', diet: '40–50% protein · 50–60% plant matter (greens, vegetables, fruit)', prey: 'Earthworms, crickets, snails, occasional pinky mice (rare treat), strawberries, blueberries, dark leafy greens, cooked squash.', supplements: 'Calcium: 2–3× per week. Outdoor UVB ideal.', notes: 'Box turtles can live 40–100+ years and are a very long-term commitment. Many wild populations are threatened; never collect from the wild.', source: 'Zilla Reptile guidelines; general keeper consensus' }
+    ]
+  }
+};
+
+let currentSpeciesKey = null;
+
+function calculate() {
+  const key = document.getElementById('species-select').value;
+  if (!key) { alert('Please select a species first.'); return; }
+  currentSpeciesKey = key;
+  renderResults(key);
+}
+
+function renderResults(key) {
+  const sp = SPECIES[key];
+  document.getElementById('result-icon').textContent = sp.icon;
+  document.getElementById('result-common').textContent = sp.common;
+  document.getElementById('result-latin').textContent = sp.latin;
+
+  const tabsEl = document.getElementById('stage-tabs');
+  const panelsEl = document.getElementById('stage-panels');
+  tabsEl.innerHTML = '';
+  panelsEl.innerHTML = '';
+
+  sp.stages.forEach((stage, i) => {
+    const tab = document.createElement('button');
+    tab.className = 'stage-tab' + (i === 0 ? ' active' : '');
+    tab.innerHTML = `${stage.label}<br><span style="font-size:9px;opacity:0.7;">${stage.age}</span>`;
+    tab.onclick = () => switchStage(i);
+    tabsEl.appendChild(tab);
+
+    const panel = document.createElement('div');
+    panel.className = 'stage-panel' + (i === 0 ? ' visible' : '');
+    panel.innerHTML = `
+      <div class="feed-grid">
+        <div class="feed-box">
+          <div class="feed-label">Frequency</div>
+          <div class="feed-value" style="font-size:${stage.frequency.length > 20 ? '1rem' : '1.25rem'};">${stage.frequency}</div>
+        </div>
+        <div class="feed-box">
+          <div class="feed-label">Portion</div>
+          <div class="feed-value" style="font-size:0.95rem; line-height:1.3;">${stage.portion}</div>
+        </div>
+      </div>
+      <div class="diet-note">${stage.diet}</div>
+      <table class="spec-table">
+        <tr><td>Prey / food items</td><td>${stage.prey}</td></tr>
+        <tr><td>Supplementation</td><td>${stage.supplements}</td></tr>
+        <tr><td>Keeper notes</td><td>${stage.notes}</td></tr>
+        <tr><td>Source</td><td style="font-style:italic; font-size:0.8rem; color:var(--ink-fade);">${stage.source}</td></tr>
+      </table>
+    `;
+    panelsEl.appendChild(panel);
+  });
+
+  document.getElementById('results').classList.add('visible');
+  document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function switchStage(idx) {
+  document.querySelectorAll('.stage-tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+  document.querySelectorAll('.stage-panel').forEach((p, i) => p.classList.toggle('visible', i === idx));
+}
+</script>
+</body>
+</html>

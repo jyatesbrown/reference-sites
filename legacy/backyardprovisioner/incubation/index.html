@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free incubation guide and hatch date calculator for chickens, ducks, geese, turkeys, quail, and guinea fowl. Get lockdown date, hatch date, temperature, humidity, and turning requirements.">
+  <title>Incubation Guide & Hatch Calculator — Backyard Provisioner</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .species-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--sp-xs);
+    }
+    @media (min-width: 480px) { .species-grid { grid-template-columns: repeat(6, 1fr); } }
+
+    .species-option input[type="radio"] { display: none; }
+    .species-option label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: var(--sp-sm) var(--sp-xs);
+      background: var(--cream);
+      border: 1px solid var(--sage-light);
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: 0.68rem;
+      color: var(--ink-light);
+      transition: all 0.15s;
+      min-height: 64px;
+      text-align: center;
+      line-height: 1.3;
+      letter-spacing: 0;
+    }
+    .species-option label .sp-icon { font-size: 1.4rem; display: block; margin-bottom: 3px; }
+    .species-option input[type="radio"]:checked + label {
+      background: var(--umber);
+      color: var(--cream);
+      border-color: var(--umber);
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--sage-light);
+    }
+    .timeline-event {
+      display: flex;
+      gap: var(--sp-md);
+      align-items: flex-start;
+      padding: var(--sp-sm) 0;
+      position: relative;
+    }
+    .timeline-dot {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--straw);
+      border: 2px solid var(--sage-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      color: var(--ink-light);
+      letter-spacing: var(--track-wide);
+      text-transform: uppercase;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+    .timeline-dot.active { background: var(--coral); border-color: var(--coral); color: white; }
+    .timeline-dot.lockdown { background: var(--umber-mid); border-color: var(--umber-mid); color: white; }
+    .timeline-dot.hatch { background: var(--sage); border-color: var(--sage); color: white; }
+    .timeline-content { padding-top: 8px; }
+    .timeline-content strong { display: block; color: var(--umber-mid); font-size: 0.92rem; }
+    .timeline-content span { font-size: 0.82rem; color: var(--ink-light); }
+
+    .incubation-params {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-sm);
+    }
+    .param-card {
+      background: var(--straw);
+      border: 1px solid var(--sage-light);
+      border-radius: var(--radius);
+      padding: var(--sp-sm) var(--sp-md);
+    }
+    .param-card__label {
+      font-size: 0.65rem;
+      letter-spacing: var(--track-wider);
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 2px;
+    }
+    .param-card__value { font-size: 1rem; font-weight: bold; color: var(--umber-mid); }
+    .param-card__lockdown { font-size: 0.78rem; color: var(--ink-light); margin-top: 2px; }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-xs);
+    }
+    .checklist-item {
+      display: flex;
+      gap: var(--sp-sm);
+      align-items: flex-start;
+      font-size: 0.85rem;
+      color: var(--ink-mid);
+      padding: var(--sp-xs) 0;
+      border-bottom: 1px solid var(--straw);
+    }
+    .checklist-item:last-child { border-bottom: none; }
+    .checklist-item::before {
+      content: '□';
+      color: var(--sage-mid);
+      flex-shrink: 0;
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="accent-bar"></div>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="index.html" class="site-logo">
+        <span class="site-logo__name">Backyard Provisioner</span>
+        <span class="site-logo__tagline">Small-Scale Food Production Reference</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Tools</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-content">
+
+    <div class="page-hero">
+      <p class="page-hero__label">Flock Reference Tool</p>
+      <h1 class="page-hero__title">Incubation Guide & Hatch Calculator</h1>
+      <p class="page-hero__desc">Enter your set date and species to get your lockdown date, expected hatch window, incubation temperature and humidity requirements, and a turning schedule — all in one place.</p>
+    </div>
+
+    <div class="calc-layout">
+
+      <section class="calc-section" aria-labelledby="s1-head">
+        <div class="calc-section__head" id="s1-head">Step 1 — Species</div>
+        <div class="calc-section__body">
+          <div class="species-grid" role="radiogroup" aria-label="Species">
+            <div class="species-option">
+              <input type="radio" name="species" id="sp-chicken" value="chicken" checked>
+              <label for="sp-chicken"><span class="sp-icon">🐔</span>Chicken</label>
+            </div>
+            <div class="species-option">
+              <input type="radio" name="species" id="sp-duck" value="duck">
+              <label for="sp-duck"><span class="sp-icon">🦆</span>Duck<br><small>(Mallard-type)</small></label>
+            </div>
+            <div class="species-option">
+              <input type="radio" name="species" id="sp-muscovy" value="muscovy">
+              <label for="sp-muscovy"><span class="sp-icon">🦆</span>Muscovy Duck</label>
+            </div>
+            <div class="species-option">
+              <input type="radio" name="species" id="sp-turkey" value="turkey">
+              <label for="sp-turkey"><span class="sp-icon">🦃</span>Turkey</label>
+            </div>
+            <div class="species-option">
+              <input type="radio" name="species" id="sp-quail" value="quail">
+              <label for="sp-quail"><span class="sp-icon">🐦</span>Coturnix Quail</label>
+            </div>
+            <div class="species-option">
+              <input type="radio" name="species" id="sp-guinea" value="guinea">
+              <label for="sp-guinea"><span class="sp-icon">🐦</span>Guinea Fowl</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="calc-section" aria-labelledby="s2-head">
+        <div class="calc-section__head" id="s2-head">Step 2 — Set Date & Incubator Type</div>
+        <div class="calc-section__body">
+          <div class="field-group">
+            <label for="set-date">Date Eggs Were Set</label>
+            <input type="date" id="set-date">
+          </div>
+          <div class="field-group">
+            <label>Incubator Type</label>
+            <div class="radio-group" role="radiogroup" aria-label="Incubator type">
+              <div class="radio-option">
+                <input type="radio" name="incubator" id="inc-forced" value="forced" checked>
+                <label for="inc-forced">Forced Air<br><small style="font-size:0.62em;letter-spacing:0">Has a fan</small></label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="incubator" id="inc-still" value="still">
+                <label for="inc-still">Still Air<br><small style="font-size:0.62em;letter-spacing:0">No fan</small></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-calculate" type="button">Generate Incubation Schedule</button>
+        <button class="btn btn-secondary" id="btn-reset" type="button">Reset</button>
+      </div>
+
+      <section class="results-panel hidden" id="results-panel" aria-live="polite">
+        <div class="results-panel__head">Results — Incubation Schedule</div>
+        <div class="results-panel__body">
+
+          <div class="metric-primary">
+            <div>
+              <span class="metric-primary__value" id="res-hatch-date">—</span>
+            </div>
+            <div class="metric-primary__label">Expected Hatch Date</div>
+          </div>
+
+          <div class="timeline" id="timeline"></div>
+
+          <div>
+            <p class="section-hint" style="margin-bottom: var(--sp-sm);">Incubation parameters:</p>
+            <div class="incubation-params" id="params-grid"></div>
+          </div>
+
+          <div class="info-card" id="turning-card"></div>
+
+          <div>
+            <p class="section-hint" style="margin-bottom: var(--sp-sm);">Lockdown checklist (begin on lockdown day):</p>
+            <div class="checklist">
+              <div class="checklist-item">Stop turning eggs. Lay them on their sides if using an egg turner.</div>
+              <div class="checklist-item">Increase humidity to 65–70% (ducks/waterfowl: 80–85%).</div>
+              <div class="checklist-item">Do not open the incubator unless absolutely necessary.</div>
+              <div class="checklist-item">Check that temperature is stable at the correct level.</div>
+              <div class="checklist-item">Have a brooder ready and warm (95°F at chick level for week 1).</div>
+            </div>
+          </div>
+
+          <div class="method-note">
+            <strong>Sources:</strong> Incubation periods and parameters: Chicken (21 days) — Damerow, G., <em>Hatching & Brooding Your Own Chicks</em> (2013); Duck (28 days), Muscovy (35 days), Turkey (28 days), Quail/Coturnix (17 days), Guinea fowl (26–28 days) — Mississippi State University Extension Publication 2288; University of Florida IFAS Extension. Still air incubator temperatures are measured at the top of the egg (approximately 2°F higher than forced air equivalent).
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__name">Backyard Provisioner</div>
+      <div class="site-footer__attribution">
+        A <a href="https://stratavitae.com" target="_blank" rel="noopener">Strata Vitae</a> Reference Site
+      </div>
+      <p class="site-footer__disclaimer">
+        Hatch dates are estimates. Actual hatching may vary ±1–2 days based on incubator stability, egg age, and storage conditions prior to setting.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const SPECIES_DATA = {
+      chicken: {
+        name: 'Chicken', days: 21, lockdownDay: 18,
+        tempForced: '99.5°F (37.5°C)', tempStill: '101–102°F (38.3–38.9°C)',
+        humidityIncubation: '45–55%', humidityLockdown: '65–70%',
+        turning: '3–5 times daily (odd number), stop at lockdown',
+        candleDay: 7,
+      },
+      duck: {
+        name: 'Mallard-type Duck', days: 28, lockdownDay: 25,
+        tempForced: '99.5°F (37.5°C)', tempStill: '101–102°F (38.3–38.9°C)',
+        humidityIncubation: '55–65%', humidityLockdown: '80–85%',
+        turning: '3–5 times daily, stop at lockdown. Mist eggs lightly with warm water from day 7.',
+        candleDay: 7,
+      },
+      muscovy: {
+        name: 'Muscovy Duck', days: 35, lockdownDay: 32,
+        tempForced: '99.5°F (37.5°C)', tempStill: '101–102°F (38.3–38.9°C)',
+        humidityIncubation: '55–65%', humidityLockdown: '80–85%',
+        turning: '3–5 times daily, stop at lockdown. Mist eggs lightly with warm water from day 7.',
+        candleDay: 10,
+      },
+      turkey: {
+        name: 'Turkey', days: 28, lockdownDay: 25,
+        tempForced: '99.5°F (37.5°C)', tempStill: '101–102°F (38.3–38.9°C)',
+        humidityIncubation: '55–60%', humidityLockdown: '70–75%',
+        turning: '3–5 times daily, stop at lockdown.',
+        candleDay: 7,
+      },
+      quail: {
+        name: 'Coturnix Quail', days: 17, lockdownDay: 14,
+        tempForced: '99.5°F (37.5°C)', tempStill: '101–102°F (38.3–38.9°C)',
+        humidityIncubation: '45–50%', humidityLockdown: '65–70%',
+        turning: '3–5 times daily (or use automatic turner), stop at lockdown.',
+        candleDay: 7,
+      },
+      guinea: {
+        name: 'Guinea Fowl', days: 28, lockdownDay: 25,
+        tempForced: '99.5°F (37.5°C)', tempStill: '101–102°F (38.3–38.9°C)',
+        humidityIncubation: '45–55%', humidityLockdown: '65–70%',
+        turning: '3–5 times daily, stop at lockdown.',
+        candleDay: 7,
+      },
+    };
+
+    const MONTH_NAMES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+    function formatDate(d) {
+      return MONTH_NAMES[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+    }
+
+    function addDays(date, n) {
+      const d = new Date(date);
+      d.setDate(d.getDate() + n);
+      return d;
+    }
+
+    document.getElementById('btn-calculate').addEventListener('click', calculate);
+    document.getElementById('btn-reset').addEventListener('click', reset);
+
+    // Default set date to today
+    document.getElementById('set-date').valueAsDate = new Date();
+
+    function calculate() {
+      const species    = document.querySelector('input[name="species"]:checked').value;
+      const setDateVal = document.getElementById('set-date').value;
+      const incType    = document.querySelector('input[name="incubator"]:checked').value;
+
+      if (!setDateVal) return;
+
+      const spec    = SPECIES_DATA[species];
+      const setDate = new Date(setDateVal + 'T12:00:00');
+      const lockdownDate = addDays(setDate, spec.lockdownDay - 1);
+      const hatchDate    = addDays(setDate, spec.days);
+      const hatchEnd     = addDays(setDate, spec.days + 1);
+      const candleDate   = addDays(setDate, spec.candleDay);
+
+      document.getElementById('res-hatch-date').textContent = formatDate(hatchDate);
+
+      // Timeline
+      const timeline = document.getElementById('timeline');
+      timeline.innerHTML = '';
+      const events = [
+        { dot: 'SET',  cls: 'active',   date: setDate,      label: 'Set Date', sub: 'Eggs placed in incubator. Begin turning.' },
+        { dot: '🔍',   cls: '',         date: candleDate,   label: 'Candle Eggs (Day ' + spec.candleDay + ')', sub: 'Check for fertility and development. Remove any clear or blood-ring eggs.' },
+        { dot: 'LOCK', cls: 'lockdown', date: lockdownDate, label: 'Lockdown (Day ' + spec.lockdownDay + ')', sub: 'Stop turning. Raise humidity to ' + spec.humidityLockdown + '. Do not open incubator.' },
+        { dot: '🐣',   cls: 'hatch',   date: hatchDate,    label: 'Expected Hatch', sub: formatDate(hatchDate) + ' – ' + formatDate(hatchEnd) + ' (±1–2 days)' },
+      ];
+      events.forEach(ev => {
+        const div = document.createElement('div');
+        div.className = 'timeline-event';
+        div.innerHTML = `
+          <div class="timeline-dot ${ev.cls}">${ev.dot}</div>
+          <div class="timeline-content">
+            <strong>${ev.label}</strong>
+            <span>${ev.sub}</span>
+          </div>
+        `;
+        timeline.appendChild(div);
+      });
+
+      // Parameters
+      const temp = incType === 'forced' ? spec.tempForced : spec.tempStill;
+      const paramsGrid = document.getElementById('params-grid');
+      paramsGrid.innerHTML = `
+        <div class="param-card">
+          <div class="param-card__label">Temperature</div>
+          <div class="param-card__value">${temp}</div>
+          <div class="param-card__lockdown">${incType === 'still' ? 'Measured at top of egg' : 'Measured at egg level'}</div>
+        </div>
+        <div class="param-card">
+          <div class="param-card__label">Humidity (incubation)</div>
+          <div class="param-card__value">${spec.humidityIncubation}</div>
+          <div class="param-card__lockdown">Raise to ${spec.humidityLockdown} at lockdown</div>
+        </div>
+        <div class="param-card">
+          <div class="param-card__label">Incubation Period</div>
+          <div class="param-card__value">${spec.days} days</div>
+          <div class="param-card__lockdown">Lockdown begins day ${spec.lockdownDay}</div>
+        </div>
+        <div class="param-card">
+          <div class="param-card__label">Incubator Type</div>
+          <div class="param-card__value">${incType === 'forced' ? 'Forced Air' : 'Still Air'}</div>
+          <div class="param-card__lockdown">${incType === 'forced' ? 'Fan circulates air evenly' : 'Temperature varies by location'}</div>
+        </div>
+      `;
+
+      // Turning card
+      document.getElementById('turning-card').innerHTML = `
+        <div class="info-card__title">Turning Schedule</div>
+        <p>${spec.turning} Eggs should be turned to prevent the embryo from sticking to the shell membrane. Mark one side with an X and the other with an O to track rotation. Automatic egg turners handle this for you — remove eggs from the turner at lockdown and lay flat.</p>
+      `;
+
+      document.getElementById('results-panel').classList.remove('hidden');
+      document.getElementById('results-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function reset() {
+      document.getElementById('sp-chicken').checked = true;
+      document.getElementById('set-date').valueAsDate = new Date();
+      document.getElementById('inc-forced').checked = true;
+      document.getElementById('results-panel').classList.add('hidden');
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1331 @@
+{
+ "species": [
+  {
+   "common": "Bearded Dragon",
+   "latin": "Pogona vitticeps",
+   "habitat": "terrestrial",
+   "adultLength": 18,
+   "lengthMultL": 2.4,
+   "lengthMultD": 1.2,
+   "lengthMultH": 0.9,
+   "fergusonZone": 3,
+   "temps": "95–110°F basking · 80–85°F warm side · 70–75°F cool side",
+   "humidity": "30–40%",
+   "substrate": "Washed play sand, topsoil/sand mix, or tile",
+   "notes": "Bearded dragons need a long, wide floor footprint for proper thermoregulation. A 4×2×2 ft enclosure is the accepted minimum for adults, though 5×2×2 ft or larger is strongly preferred. Front-opening PVC enclosures retain heat far better than glass.",
+   "stdSize": "4 × 2 × 2 ft (or 48\" × 24\" × 24\")",
+   "key": "bearded_dragon",
+   "slug": "bearded-dragon",
+   "group": "lizard",
+   "feeding": [
+    {
+     "label": "Baby",
+     "age": "0–4 months",
+     "frequency": "2–3× daily",
+     "portion": "10–20 insects per session",
+     "diet": "80% insects · 20% finely chopped greens (offer greens even if ignored — establishes the habit)",
+     "prey": "Pinhead/small crickets or dubia roaches. Max size = space between the eyes.",
+     "supplements": "Calcium with D3: dust every feeding. Multivitamin: 2–3× per week.",
+     "notes": "Babies have fast metabolisms and need frequent protein for rapid skeletal growth. Let them eat as much as they can in 10–15 minutes. Remove uneaten live insects — they can bite and stress the animal.",
+     "source": "NC State Veterinary Hospital (2024); Arizona Exotic Animal Hospital (n.d.)"
+    },
+    {
+     "label": "Juvenile",
+     "age": "4–12 months",
+     "frequency": "Insects 1–2× daily · Greens daily",
+     "portion": "20–50 insects per session",
+     "diet": "50–60% insects · 40–50% leafy greens and vegetables",
+     "prey": "Medium crickets, dubia roaches, discoid roaches. Max size = space between the eyes.",
+     "supplements": "Calcium with D3: dust every feeding. Multivitamin: 1–2× per week.",
+     "notes": "Growth rate slows slightly but protein demand remains high. Begin offering a daily salad regardless of whether the animal eats it — juveniles that never see greens often refuse them as adults.",
+     "source": "NC State Veterinary Hospital (2024); Arizona Exotic Animal Hospital (n.d.)"
+    },
+    {
+     "label": "Adult",
+     "age": "12+ months",
+     "frequency": "Insects 2–3× per week · Greens daily",
+     "portion": "10–20 appropriately sized insects per insect session",
+     "diet": "25–30% insects · 70–75% leafy greens and vegetables",
+     "prey": "Large crickets, adult dubia roaches, hornworms (treat), superworms (occasional). Avoid mealworms as a staple — high fat.",
+     "supplements": "Calcium with D3: 3–5× per week. Multivitamin: 2× per month.",
+     "notes": "Adult bearded dragons are prone to obesity if over-fed insects. Monitor tail base and fat pads behind eyes. Wild adult bearded dragons eat approximately 90% plant matter.",
+     "source": "NC State Veterinary Hospital (2024); Arizona Exotic Animal Hospital (n.d.)"
+    }
+   ],
+   "substrateDepth": {
+    "name": "Bearded Dragon",
+    "depthIn": 4,
+    "depthNote": "Min. 3–4 in (8–10 cm) for adults. Tile or slate is a valid non-particulate alternative.",
+    "rec": "For adults: 70:30 topsoil–play sand mix, or excavator clay. For juveniles under 6 months: non-particulate substrate (tile, slate, or paper towel) to eliminate impaction risk.",
+    "avoid": "Loose sand alone at any age (impaction risk). Walnut shell, gravel, or calcium sand.",
+    "source": "Doneley, B. (2006). Caring for the Bearded Dragon. Vet Clin Exot Anim 9(3):439–447. Impaction from loose substrate is identified as the primary substrate-related welfare risk in juveniles."
+   }
+  },
+  {
+   "common": "Leopard Gecko",
+   "latin": "Eublepharis macularius",
+   "habitat": "terrestrial",
+   "adultLength": 9,
+   "lengthMultL": 2.2,
+   "lengthMultD": 1.1,
+   "lengthMultH": 0.7,
+   "fergusonZone": 1,
+   "temps": "88–92°F warm hide · 70–75°F cool side",
+   "humidity": "20–40% (provide moist hide at 70–80%)",
+   "substrate": "Bioactive soil mix, or paper towel for juveniles",
+   "notes": "Leopard geckos are terrestrial and crepuscular. Floor space is the priority. A 36\"×18\" footprint is the modern minimum; 40-gallon breeder tanks or equivalent PVC boxes work well. Provide a warm hide, cool hide, and moist hide at minimum.",
+   "stdSize": "36 × 18 × 18 in (or 40-gallon breeder)",
+   "key": "leopard_gecko",
+   "slug": "leopard-gecko",
+   "group": "lizard",
+   "feeding": [
+    {
+     "label": "Juvenile",
+     "age": "Under 12 months",
+     "frequency": "Daily",
+     "portion": "2 appropriately-sized insects per inch of body length, or as much as eaten in 15 minutes",
+     "diet": "100% insects (insectivore)",
+     "prey": "Small crickets, dubia roach nymphs, small mealworms, black soldier fly larvae. Max size = space between the eyes.",
+     "supplements": "Calcium without D3: dust every feeding. Multivitamin: 1–2× per week.",
+     "notes": "Juveniles should be fed daily to support rapid growth. Provide a shallow calcium dish in the enclosure for self-regulation. Variety is important — a gecko fed only mealworms may refuse other prey items.",
+     "source": "ReptiFiles Leopard Gecko Care Sheet (Healey, 2020)"
+    },
+    {
+     "label": "Young Adult",
+     "age": "12–18 months",
+     "frequency": "Every 2–3 days",
+     "portion": "2 appropriately-sized insects per inch of body length",
+     "diet": "100% insects (insectivore)",
+     "prey": "Crickets, dubia roaches, discoid roaches, mealworms (in moderation), hornworms (treat).",
+     "supplements": "Calcium without D3: dust every feeding. Multivitamin: 1× per week.",
+     "notes": "Transition from daily feeding as growth slows. Monitor tail thickness — a healthy tail should be at least as wide as the neck.",
+     "source": "ReptiFiles Leopard Gecko Care Sheet (Healey, 2020)"
+    },
+    {
+     "label": "Adult",
+     "age": "18+ months",
+     "frequency": "Every 3–5 days",
+     "portion": "4–8 appropriately-sized insects per session",
+     "diet": "100% insects (insectivore)",
+     "prey": "Crickets, dubia/discoid roaches, mealworms (occasional), waxworms (treat only — high fat), hornworms.",
+     "supplements": "Calcium without D3: dust every feeding. Multivitamin: 2× per month.",
+     "notes": "Adults whose tail is noticeably fatter than their neck can be fed every 5 days. Never use fat tail as the only health indicator — also assess activity levels, shed quality, and stool consistency.",
+     "source": "ReptiFiles Leopard Gecko Care Sheet (Healey, 2020)"
+    }
+   ],
+   "substrateDepth": {
+    "name": "Leopard Gecko",
+    "depthIn": 3,
+    "depthNote": "Min. 2–3 in (5–8 cm) for naturalistic setups. Tile or slate is an equally valid alternative.",
+    "rec": "For adults: excavator clay or a 60:40 excavator clay–play sand mix. Solid substrate (tile, slate) is equally valid.",
+    "avoid": "Loose sand alone at any age (impaction risk). Walnut shell, gravel, calcium sand.",
+    "source": "Tremper, R. (2009). Leopard Gecko: Your Happy, Healthy Pet. Impaction from loose substrate is well-documented; excavator clay in naturalistic setups cited by Lemm (2006)."
+   }
+  },
+  {
+   "common": "Crested Gecko",
+   "latin": "Correlophus ciliatus",
+   "habitat": "arboreal",
+   "adultLength": 8,
+   "lengthMultL": 1.5,
+   "lengthMultD": 1,
+   "lengthMultH": 2.2,
+   "fergusonZone": 1,
+   "temps": "72–80°F ambient · no basking needed",
+   "humidity": "60–80% (with daily drops)",
+   "substrate": "Bioactive ABG mix or coconut coir/peat blend",
+   "notes": "Crested geckos are arboreal — height is the critical dimension. A 18\"×18\"×24\" Exo Terra or equivalent is the minimum for a single adult. Cork bark tubes, live or artificial plants, and diagonal branches are essential for enrichment.",
+   "stdSize": "18 × 18 × 24 in (Exo Terra Large Tall)",
+   "key": "crested_gecko",
+   "slug": "crested-gecko",
+   "group": "lizard",
+   "feeding": [
+    {
+     "label": "Juvenile",
+     "age": "Under 12 months",
+     "frequency": "CGD daily · Insects 2–3× per week",
+     "portion": "CGD: small portion (1–2 tsp) · Insects: 2–4 small insects",
+     "diet": "Crested Gecko Diet (CGD) as staple + insects for enrichment and protein",
+     "prey": "Small crickets, dubia roach nymphs, small black soldier fly larvae. Max size = space between the eyes.",
+     "supplements": "Calcium: dust insects lightly. Quality CGD contains vitamins — do not over-supplement.",
+     "notes": "Crested geckos thrive on commercial meal replacement powders (Repashy, Pangea). Replace CGD every 24 hours — it spoils quickly.",
+     "source": "Zilla Reptile husbandry guidelines; general keeper consensus"
+    },
+    {
+     "label": "Adult",
+     "age": "12+ months",
+     "frequency": "CGD every 2–3 days · Insects 1–2× per week (optional)",
+     "portion": "CGD: 1–2 tsp · Insects: 3–6 appropriately sized",
+     "diet": "CGD as primary diet; insects as supplemental enrichment",
+     "prey": "Crickets, dubia roaches, small hornworms (treat). Avoid waxworms — high fat.",
+     "supplements": "Calcium: dust insects lightly. Quality CGD already supplemented.",
+     "notes": "Remove and replace CGD every 24 hours regardless of consumption. Adult crested geckos can go 48–72 hours without eating without concern.",
+     "source": "General keeper consensus; CGD manufacturer guidelines (Repashy, Pangea)"
+    }
+   ],
+   "substrateDepth": {
+    "name": "Crested Gecko",
+    "depthIn": 2,
+    "depthNote": "Min. 2 in (5 cm). Cresties are arboreal; substrate primarily functions for humidity retention and bioactive culture.",
+    "rec": "Coconut coir or bioactive ABG mix. Substrate should hold moderate moisture without staying waterlogged.",
+    "avoid": "Dry substrates that cannot hold humidity. Loose, dusty substrates.",
+    "source": "McKeown, S. (2009). Crested Gecko husbandry. Humidity maintenance via substrate is consistent with ABG bioactive mix recommendations."
+   }
+  },
+  {
+   "common": "Blue-Tongue Skink",
+   "latin": "Tiliqua spp.",
+   "habitat": "terrestrial",
+   "adultLength": 20,
+   "lengthMultL": 2.5,
+   "lengthMultD": 1.2,
+   "lengthMultH": 0.8,
+   "fergusonZone": 3,
+   "temps": "100–110°F basking · 75–85°F ambient · 65–70°F cool",
+   "humidity": "40–60% (60–80% for Indonesian species)",
+   "substrate": "Bioactive soil mix, cypress mulch, or coconut coir",
+   "notes": "Blue-tongues are active foragers and need significant floor space. A 4×2×2 ft enclosure is the minimum for adults. Deep substrate (6–8 inches) allows burrowing. Indonesian species need higher humidity than northern/eastern species.",
+   "stdSize": "4 × 2 × 2 ft minimum",
+   "key": "blue_tongue_skink",
+   "slug": "blue-tongue-skink",
+   "group": "lizard",
+   "feeding": [
+    {
+     "label": "Juvenile",
+     "age": "Under 12 months",
+     "frequency": "Daily",
+     "portion": "As much as eaten in 5–10 minutes",
+     "diet": "60% protein (insects, snails, lean meat) · 40% vegetables and greens",
+     "prey": "Crickets, dubia roaches, snails, lean ground turkey, cat food (high-quality, no fish). Avoid excessive fruit.",
+     "supplements": "Calcium with D3: 3–4× per week. Multivitamin: 1× per week.",
+     "notes": "Juveniles grow rapidly and should be fed daily. Blue-tongue skinks are omnivores with a notable fondness for snails. Avoid feeding dog food due to high phosphorus content.",
+     "source": "ReptiFiles Blue-Tongue Skink Care Guide; general keeper consensus"
+    },
+    {
+     "label": "Adult",
+     "age": "12+ months",
+     "frequency": "Every 2–3 days",
+     "portion": "As much as eaten in 10 minutes",
+     "diet": "40–50% protein · 50–60% vegetables, greens, and small amounts of fruit",
+     "prey": "Snails (excellent staple), crickets, dubia roaches, lean meat, high-quality cat food (occasional). Limit fruit to 10% of diet.",
+     "supplements": "Calcium with D3: 2–3× per week. Multivitamin: 2× per month.",
+     "notes": "Adults are prone to obesity. Monitor body condition — a healthy skink should have a visible taper at the waist when viewed from above.",
+     "source": "ReptiFiles Blue-Tongue Skink Care Guide; general keeper consensus"
+    }
+   ],
+   "substrateDepth": {
+    "name": "Blue-tongued Skink",
+    "depthIn": 6,
+    "depthNote": "Min. 6 in (15 cm) — BTS are active burrowers and use depth for thermoregulation.",
+    "rec": "Coconut coir, topsoil, cypress mulch, or a coir–topsoil bioactive mix. A slight humidity gradient is preferred.",
+    "avoid": "Heavily sand-based substrates. Excessively dry conditions. Cedar or pine shavings.",
+    "source": "BTS substrate requirements consistent across BSAVA Manual of Reptiles and Australasian keeper literature. Burrowing depth cited as a primary welfare consideration."
+   }
+  },
+  {
+   "common": "Uromastyx",
+   "latin": "Uromastyx spp.",
+   "habitat": "terrestrial",
+   "adultLength": 14,
+   "lengthMultL": 2.5,
+   "lengthMultD": 1.2,
+   "lengthMultH": 0.8,
+   "fergusonZone": 4,
+   "temps": "120–135°F basking · 85–95°F warm side · 75–80°F cool",
+   "humidity": "10–25%",
+   "substrate": "Sand/soil mix, excavator clay, or DinoRanch mix",
+   "notes": "Uromastyx are desert-dwelling and need extremely high basking temperatures — one of the hottest of any commonly kept lizard. Deep substrate (6+ inches) for burrowing is important. Ferguson Zone 4 — they need very high UVB output.",
+   "stdSize": "4 × 2 × 2 ft (larger for big species)",
+   "key": "uromastyx",
+   "slug": "uromastyx",
+   "group": "lizard",
+   "feeding": [
+    {
+     "label": "Juvenile",
+     "age": "Under 18 months",
+     "frequency": "Daily",
+     "portion": "As much as eaten in 10–15 minutes",
+     "diet": "80–90% leafy greens and vegetables · 10–20% seeds and legumes · Insects occasionally",
+     "prey": "Lentils (dried, a favourite), millet, seeds (mixed). Small insects occasionally for protein.",
+     "supplements": "Calcium with D3: 3–4× per week. Multivitamin: 1–2× per week.",
+     "notes": "Uromastyx are primarily herbivorous. Dried lentils and millet can be offered as a dry mix. Do not offer large amounts of high-water vegetables — they need low-moisture foods.",
+     "source": "ReptiFiles Uromastyx Care Guide; general keeper consensus"
+    },
+    {
+     "label": "Adult",
+     "age": "18+ months",
+     "frequency": "Daily (herbivores benefit from continuous access to greens)",
+     "portion": "Generous — uromastyx have high metabolisms relative to body size",
+     "diet": "85–95% leafy greens, vegetables, seeds and legumes · 5–15% insects (optional)",
+     "prey": "Dried lentils, millet, mixed seeds, dandelion greens, collard greens, mustard greens, endive. Insects in moderation.",
+     "supplements": "Calcium with D3: 3× per week. Multivitamin: 1× per week.",
+     "notes": "Unlike most lizards, uromastyx do not need a water bowl. Ensure ambient temperatures are very high (95–100°F+) or they will have impaired digestion and appetite.",
+     "source": "ReptiFiles Uromastyx Care Guide; general keeper consensus"
+    }
+   ],
+   "substrateDepth": null
+  },
+  {
+   "common": "Savannah Monitor",
+   "latin": "Varanus exanthematicus",
+   "habitat": "terrestrial",
+   "adultLength": 36,
+   "lengthMultL": 2,
+   "lengthMultD": 1.2,
+   "lengthMultH": 0.8,
+   "fergusonZone": 4,
+   "temps": "150–170°F basking surface · 80–90°F ambient · 70°F cool",
+   "humidity": "40–60%",
+   "substrate": "Deep (18–36 in) excavator clay and topsoil blend",
+   "notes": "Savannah monitors are not beginner animals. Adults need enormous enclosures — a minimum 8×4×4 ft is often cited, with 12+ ft length being ideal. Deep burrowing substrate (18 inches minimum) is essential.",
+   "stdSize": "8 × 4 × 4 ft minimum (custom build likely required)",
+   "key": "monitor_savannah",
+   "slug": "savannah-monitor",
+   "group": "lizard",
+   "feeding": [
+    {
+     "label": "Juvenile",
+     "age": "Under 18 months",
+     "frequency": "Daily",
+     "portion": "As much as eaten in 10–15 minutes",
+     "diet": "80% invertebrates · 20% whole prey (pinkies, small fish)",
+     "prey": "Dubia roaches (excellent staple), snails, earthworms, crickets, occasional pinky mice. Avoid vertebrate prey as a staple.",
+     "supplements": "Calcium: dust insects 3–4× per week. Multivitamin: 1–2× per week.",
+     "notes": "Savannah monitors fed primarily on rodents develop severe obesity and organ failure in captivity. An invertebrate-based diet closely matches their wild diet of beetles, millipedes, and snails.",
+     "source": "Bennett, D. (1998) Varanoid Lizards of the World; ReptiFiles Savannah Monitor Care Guide"
+    },
+    {
+     "label": "Sub-Adult / Adult",
+     "age": "18+ months",
+     "frequency": "Every 2–3 days",
+     "portion": "Large portion — monitors have high energy demands",
+     "diet": "70–80% invertebrates · 20–30% whole prey (whole fish, eggs, occasional lean meat)",
+     "prey": "Large dubia roaches, snails, whole fish (tilapia, capelin), whole eggs (occasional), earthworms. Rodents as rare treats only.",
+     "supplements": "Calcium: dust insects 3× per week. Whole prey provides some nutrition without supplementation.",
+     "notes": "Obesity is the leading killer of captive savannah monitors. A monitor at a healthy weight has a visible lateral taper and defined neck. Deep substrate (18+ inches) for burrowing is essential.",
+     "source": "Bennett, D. (1998) Varanoid Lizards of the World; ReptiFiles Savannah Monitor Care Guide"
+    }
+   ],
+   "substrateDepth": {
+    "name": "Savannah Monitor",
+    "depthIn": 24,
+    "depthNote": "Min. 24 in (60 cm) — an absolute welfare requirement. Animals denied burrowing depth show stereotypic behaviours and elevated stress indicators.",
+    "rec": "Topsoil, bioactive coir–topsoil mix, or excavator clay. Substrate must hold burrow tunnels without collapsing.",
+    "avoid": "Newspaper or paper towel as primary substrate. Pure sand. Any depth under 12 in, even short-term.",
+    "source": "Bennett, D. (1998). Monitor Lizards: Natural History, Biology & Husbandry. Chimaira. Burrowing depth requirements also supported by Pianka et al. (2004) and welfare literature on Varanus exanthematicus."
+   }
+  },
+  {
+   "common": "Veiled Chameleon",
+   "latin": "Chamaeleo calyptratus",
+   "habitat": "arboreal",
+   "adultLength": 18,
+   "lengthMultL": 1.5,
+   "lengthMultD": 1,
+   "lengthMultH": 2.5,
+   "fergusonZone": 3,
+   "temps": "85–90°F basking · 72–80°F ambient",
+   "humidity": "50–70% with daily misting spikes to 100%",
+   "substrate": "Drainage layer + bioactive soil (or none — screen sides)",
+   "notes": "Veiled chameleons require screen or hybrid enclosures for airflow — stagnant air causes respiratory infections. Males need a minimum 24\"×24\"×48\" screen enclosure. They are highly stressed by handling.",
+   "stdSize": "24 × 24 × 48 in screen enclosure (for adult males)",
+   "key": "chameleon_veiled",
+   "slug": "veiled-chameleon",
+   "group": "lizard",
+   "feeding": [
+    {
+     "label": "Juvenile",
+     "age": "Under 6 months",
+     "frequency": "1–2× daily",
+     "portion": "8–12 small insects per session",
+     "diet": "90%+ insects · Greens available but rarely eaten at this age",
+     "prey": "Small crickets, small dubia roaches, small black soldier fly larvae. Max size = space between the eyes.",
+     "supplements": "Calcium without D3: dust every feeding. Multivitamin: 1× per week. Calcium with D3: 2× per month.",
+     "notes": "Offer insects in the morning when the chameleon is warmed up from its basking period. Chameleons should not be disturbed while eating — stress suppresses feeding.",
+     "source": "Zilla Reptile guidelines; general keeper consensus"
+    },
+    {
+     "label": "Sub-Adult / Adult",
+     "age": "6+ months",
+     "frequency": "Every other day",
+     "portion": "6–10 appropriately sized insects",
+     "diet": "80% insects · 20% soft greens and vegetables",
+     "prey": "Crickets, dubia roaches, hornworms (excellent hydration source), silkworms. Waxworms as occasional treat.",
+     "supplements": "Calcium without D3: dust every other feeding. Multivitamin: 1× per month. Calcium with D3: 2× per month.",
+     "notes": "Adult veiled chameleons are prone to metabolic bone disease if supplementation is inadequate. Female veiled chameleons frequently die from follicular stasis — provide a deep laying bin at all times.",
+     "source": "Zilla Reptile guidelines; general keeper consensus"
+    }
+   ],
+   "substrateDepth": {
+    "name": "Veiled Chameleon",
+    "depthIn": 2,
+    "depthNote": "Min. 2 in (5 cm). Chameleons are arboreal; substrate is secondary to ventilation and climbing structure. Females require 12+ in of moist sand-soil for egg deposition.",
+    "rec": "Coconut coir or bioactive mix. For gravid females: add a separate laying bin with 12+ in of moist 50:50 sand–topsoil.",
+    "avoid": "Loose, dusty substrates. Substrate that cannot hold humidity at the base of the enclosure.",
+    "source": "Ferguson, G.W. et al. (2003). Chameleon husbandry. BSAVA Manual of Reptiles notes egg-laying substrate depth requirements for female veileds."
+   }
+  },
+  {
+   "common": "Green Iguana",
+   "latin": "Iguana iguana",
+   "habitat": "arboreal",
+   "adultLength": 60,
+   "lengthMultL": 1.5,
+   "lengthMultD": 1,
+   "lengthMultH": 1.5,
+   "fergusonZone": 4,
+   "temps": "95–105°F basking · 80–88°F ambient · 75°F cool",
+   "humidity": "60–80%",
+   "substrate": "Reptile carpet, newspaper, or bioactive (advanced)",
+   "notes": "Green iguanas are a major commitment — adults reach 4–6 feet and live 15–20 years. They typically require a custom-built room enclosure or a large free-roaming space. High-output UVB lighting is essential.",
+   "stdSize": "Custom room build — minimum 6 × 6 × 6 ft for adults",
+   "key": "green_iguana",
+   "slug": "green-iguana",
+   "group": "lizard",
+   "feeding": [
+    {
+     "label": "Juvenile",
+     "age": "Under 18 months",
+     "frequency": "Daily",
+     "portion": "Generous — as much leafy matter as they will eat",
+     "diet": "90%+ dark leafy greens and vegetables · Very occasional insects (not recommended as a staple)",
+     "prey": "Iguanas are herbivores. Insects are NOT appropriate as a staple — animal protein causes kidney disease. Offer collard greens, mustard greens, dandelion, endive, turnip greens.",
+     "supplements": "Calcium with D3: 4–5× per week. Multivitamin: 1× per week.",
+     "notes": "Green iguanas fed insects or animal protein develop kidney disease. They are strict herbivores in the wild. A reptile-specialist veterinarian is strongly recommended.",
+     "source": "General keeper consensus; reptile veterinary literature"
+    },
+    {
+     "label": "Adult",
+     "age": "18+ months",
+     "frequency": "Daily",
+     "portion": "Large portions — iguanas have high metabolisms and eat continuously in the wild",
+     "diet": "95% dark leafy greens, vegetables, and limited fruit · No animal protein",
+     "prey": "Collard greens, mustard greens, dandelion greens, escarole, endive. Fruit as 5% maximum. Avoid spinach, kale, and beet greens in excess (oxalates).",
+     "supplements": "Calcium with D3: 3–4× per week. Multivitamin: 2× per month.",
+     "notes": "Adult iguanas are a significant commitment — they require room-sized enclosures, daily feeding and cleaning, and regular veterinary care. Their lifespan is 15–20 years.",
+     "source": "General keeper consensus; reptile veterinary literature"
+    }
+   ],
+   "substrateDepth": {
+    "name": "Green Iguana",
+    "depthIn": 4,
+    "depthNote": "Min. 4–6 in (10–15 cm). Substrate is less critical than thermal gradient, UV provision, and vertical space.",
+    "rec": "Coconut coir, topsoil, or cypress mulch. Paper towel or reptile carpet are also acceptable.",
+    "avoid": "Cedar, pine. Gravel or substrate with large particulate.",
+    "source": "De Vosjoli, P. (1992). The Green Iguana Manual. Advanced Vivarium Systems. General substrate guidance consistent with BSAVA recommendations."
+   }
+  },
+  {
+   "common": "Ball Python",
+   "latin": "Python regius",
+   "habitat": "terrestrial",
+   "adultLength": 48,
+   "lengthMultL": 1,
+   "lengthMultD": 0.5,
+   "lengthMultH": 0.5,
+   "fergusonZone": 1,
+   "temps": "88–92°F warm hide · 76–80°F ambient · 72–76°F cool",
+   "humidity": "60–80%",
+   "substrate": "Cypress mulch, coconut coir, or bioactive blend",
+   "notes": "Despite traditional advice of \"smallest possible enclosure,\" modern husbandry recommends a 4×2×2 ft enclosure for adult ball pythons. Snug, opaque hides on both warm and cool ends are critical. PVC or ABS enclosures outperform glass for humidity retention.",
+   "stdSize": "4 × 2 × 2 ft (48 × 24 × 24 in)",
+   "key": "ball_python",
+   "slug": "ball-python",
+   "group": "snake",
+   "feeding": [
+    {
+     "label": "Hatchling",
+     "age": "Under 6 months",
+     "frequency": "Every 5–7 days",
+     "portion": "Single prey item weighing 10–15% of snake's body weight",
+     "diet": "100% whole prey (mice or rats)",
+     "prey": "Appropriately sized frozen/thawed or pre-killed mice or rat pups. Prey width should not exceed the snake's widest body point.",
+     "supplements": "None required — whole prey provides complete nutrition.",
+     "notes": "Always use frozen/thawed prey rather than live to prevent injury to the snake. Offer prey using feeding tongs, not by hand. Do not handle for 48 hours post-feeding to prevent regurgitation.",
+     "source": "ReptiFiles Ball Python Care Guide (Healey, 2024)"
+    },
+    {
+     "label": "Juvenile",
+     "age": "6 months – 2 years",
+     "frequency": "Every 7–10 days",
+     "portion": "Single prey item weighing 10–15% of snake's body weight",
+     "diet": "100% whole prey",
+     "prey": "Appropriately sized mice or small rats. Rats are nutritionally superior to mice — transition to rats when size allows.",
+     "supplements": "None required.",
+     "notes": "Ball pythons commonly refuse food during shedding, breeding season, or after a change in enclosure. A healthy juvenile can safely fast for 4–6 weeks without intervention. Do not force-feed.",
+     "source": "ReptiFiles Ball Python Care Guide (Healey, 2024); Luiselli et al. (1998)"
+    },
+    {
+     "label": "Adult",
+     "age": "2+ years",
+     "frequency": "Every 10–21 days",
+     "portion": "Single prey item weighing 7–10% of body weight",
+     "diet": "100% whole prey",
+     "prey": "Appropriately sized rats (staple). Occasional variety: gerbils, quail, African soft-furred rats. Avoid oversized prey.",
+     "supplements": "None required.",
+     "notes": "Wild adult ball pythons eat approximately 10 times per year. Adults that refuse food for weeks to months are often behaving normally. If the snake is not losing more than 10% of body weight, fasting is not a health emergency.",
+     "source": "ReptiFiles Ball Python Care Guide (Healey, 2024); Luiselli et al. (1998)"
+    }
+   ],
+   "substrateDepth": {
+    "name": "Ball Python",
+    "depthIn": 6,
+    "depthNote": "Min. 4–6 in (10–15 cm) — deeper is better for thermoregulating burrows.",
+    "rec": "Coconut coir, cypress mulch, topsoil, or bioactive mix. Loose, lightly moist substrate supports natural burrowing behaviour.",
+    "avoid": "Cedar or pine shavings (phenols are toxic). Dry substrates that cause chronic dehydration.",
+    "source": "Stahl, S.J. (2013). Ball Python Care. Vet Clin Exot Anim. Burrowing behaviour is identified as the primary welfare driver for substrate depth selection."
+   }
+  },
+  {
+   "common": "Corn Snake",
+   "latin": "Pantherophis guttatus",
+   "habitat": "terrestrial",
+   "adultLength": 48,
+   "lengthMultL": 1,
+   "lengthMultD": 0.5,
+   "lengthMultH": 0.5,
+   "fergusonZone": 1,
+   "temps": "85–88°F warm side · 70–75°F cool side",
+   "humidity": "40–60%",
+   "substrate": "Aspen shavings, cypress mulch, or bioactive",
+   "notes": "Corn snakes are one of the best beginner snakes — hardy, forgiving, and manageable. A 4×2×2 ft enclosure suits adults. They are escape artists; ensure all gaps are fully sealed. Being semi-arboreal, they will use branches and elevated platforms.",
+   "stdSize": "4 × 2 × 2 ft or 40-gallon equivalent",
+   "key": "corn_snake",
+   "slug": "corn-snake",
+   "group": "snake",
+   "feeding": [
+    {
+     "label": "Hatchling",
+     "age": "Under 6 months",
+     "frequency": "Every 5–7 days",
+     "portion": "Single prey item — appropriately sized pinky or fuzzy mouse",
+     "diet": "100% whole prey",
+     "prey": "Frozen/thawed pinky mice. Prey should be approximately the same width as the snake's widest point.",
+     "supplements": "None required.",
+     "notes": "Newly hatched corn snakes may refuse their first few meals — this is normal. Scenting prey with a lizard or frog sometimes encourages reluctant feeders. Always use tongs.",
+     "source": "Zilla Reptile guidelines; general keeper consensus"
+    },
+    {
+     "label": "Juvenile",
+     "age": "6 months – 2 years",
+     "frequency": "Every 7 days",
+     "portion": "Single appropriately sized prey item",
+     "diet": "100% whole prey",
+     "prey": "Frozen/thawed fuzzy to small adult mice, transitioning to larger mice or small rats as the snake grows.",
+     "supplements": "None required.",
+     "notes": "Corn snakes are very consistent feeders and rarely refuse meals outside of shedding. They are semi-arboreal and benefit from branches and elevated hides.",
+     "source": "Zilla Reptile guidelines; general keeper consensus"
+    },
+    {
+     "label": "Adult",
+     "age": "2+ years",
+     "frequency": "Every 7–14 days",
+     "portion": "Single appropriately sized prey item (adult mice or small/medium rats)",
+     "diet": "100% whole prey",
+     "prey": "Adult mice or appropriately sized rats. Prey width should not exceed 1–1.5× the snake's body width at midbody.",
+     "supplements": "None required.",
+     "notes": "Adult corn snakes are low-maintenance and reliable feeders. Obesity is possible if fed too frequently or on prey that is too large.",
+     "source": "Zilla Reptile guidelines; general keeper consensus"
+    }
+   ],
+   "substrateDepth": {
+    "name": "Corn Snake",
+    "depthIn": 4,
+    "depthNote": "Min. 3–4 in (8–10 cm) — corn snakes are active burrowers.",
+    "rec": "Aspen bedding is widely regarded as the benchmark substrate for corn snakes. Coconut coir and cypress mulch are also suitable.",
+    "avoid": "Cedar, pine (toxic). Excessively moist substrate promotes scale rot. Sand.",
+    "source": "Palika, L. (2010). Corn Snakes as Pets. Aspen bedding for corn snakes is near-universal across herpetological society care guides."
+   }
+  },
+  {
+   "common": "Kingsnake",
+   "latin": "Lampropeltis spp.",
+   "habitat": "terrestrial",
+   "adultLength": 48,
+   "lengthMultL": 1,
+   "lengthMultD": 0.5,
+   "lengthMultH": 0.5,
+   "fergusonZone": 2,
+   "temps": "85–90°F warm side · 70–75°F cool side",
+   "humidity": "40–60%",
+   "substrate": "Aspen, cypress mulch, coconut coir",
+   "notes": "Kingsnakes are ophiophagous (eat other snakes) and must always be housed individually. They are active, curious snakes that do well in naturalistic setups.",
+   "stdSize": "4 × 2 × 2 ft for adults",
+   "key": "king_snake",
+   "slug": "kingsnake",
+   "group": "snake",
+   "feeding": [
+    {
+     "label": "Juvenile",
+     "age": "Under 12 months",
+     "frequency": "Every 5–7 days",
+     "portion": "Single appropriately sized pinky or fuzzy mouse",
+     "diet": "100% whole prey",
+     "prey": "Frozen/thawed mice. Always use tongs — kingsnakes are enthusiastic feeders and may strike eagerly.",
+     "supplements": "None required.",
+     "notes": "Kingsnakes are ophiophagous (eat other snakes) and must always be housed individually. They are aggressive feeders and excellent escape artists — ensure all enclosure gaps are sealed.",
+     "source": "General keeper consensus"
+    },
+    {
+     "label": "Adult",
+     "age": "12+ months",
+     "frequency": "Every 7–14 days",
+     "portion": "Single appropriately sized mouse or small rat",
+     "diet": "100% whole prey",
+     "prey": "Appropriately sized mice or rats. Desert species (California kingsnake) do well on mice throughout life.",
+     "supplements": "None required.",
+     "notes": "Kingsnakes maintain strong feeding responses throughout life — food refusal in an otherwise healthy kingsnake is uncommon and worth investigating.",
+     "source": "General keeper consensus"
+    }
+   ],
+   "substrateDepth": {
+    "name": "King / Milk Snake",
+    "depthIn": 3,
+    "depthNote": "Min. 3–4 in (8–10 cm).",
+    "rec": "Aspen bedding, coconut coir, or cypress mulch.",
+    "avoid": "Cedar, pine. Persistently damp substrates.",
+    "source": "De Vosjoli, P. (1990). The General Care and Maintenance of Kingsnakes and Milk Snakes. Advanced Vivarium Systems."
+   }
+  },
+  {
+   "common": "Boa Constrictor",
+   "latin": "Boa constrictor",
+   "habitat": "terrestrial",
+   "adultLength": 96,
+   "lengthMultL": 0.75,
+   "lengthMultD": 0.4,
+   "lengthMultH": 0.5,
+   "fergusonZone": 2,
+   "temps": "88–95°F warm hide · 78–82°F ambient · 75°F cool",
+   "humidity": "60–70%",
+   "substrate": "Cypress mulch, coconut coir, orchid bark blend",
+   "notes": "Boa constrictors are large, long-lived snakes (20+ years, 6–10 ft depending on locale). They need substantial enclosures and a responsible keeper. They do not tolerate low humidity well.",
+   "stdSize": "6 × 2 × 2 ft minimum for common boas",
+   "key": "boa_constrictor",
+   "slug": "boa-constrictor",
+   "group": "snake",
+   "feeding": [
+    {
+     "label": "Juvenile",
+     "age": "Under 2 years",
+     "frequency": "Every 7–10 days",
+     "portion": "Single prey item weighing approximately 10% of body weight",
+     "diet": "100% whole prey",
+     "prey": "Appropriately sized frozen/thawed mice transitioning to rats. Prey width should not exceed the snake's widest point.",
+     "supplements": "None required.",
+     "notes": "Boas are slower-growing than ball pythons and require patience. Maintain high humidity (60–70%) to prevent stuck sheds. Do not handle for 48–72 hours after feeding.",
+     "source": "General keeper consensus"
+    },
+    {
+     "label": "Adult",
+     "age": "2+ years",
+     "frequency": "Every 14–21 days",
+     "portion": "Single prey item — appropriately sized large rats or small rabbits for large adults",
+     "diet": "100% whole prey",
+     "prey": "Large rats or small rabbits for mature snakes. Prey should not exceed 1.5× the snake's body width.",
+     "supplements": "None required.",
+     "notes": "Adult boas can live 20–30 years. Reduce feeding frequency as the snake ages and growth slows completely.",
+     "source": "General keeper consensus"
+    }
+   ],
+   "substrateDepth": {
+    "name": "Boa Constrictor",
+    "depthIn": 6,
+    "depthNote": "Min. 4–6 in (10–15 cm).",
+    "rec": "Coconut coir, cypress mulch, topsoil, or bioactive mix. Slightly moist preferred.",
+    "avoid": "Cedar, pine, or any aromatic wood shavings. Overly dry substrates.",
+    "source": "Boa constrictor substrate guidance consistent across BSAVA Manual of Reptiles and keeper-literature consensus."
+   }
+  },
+  {
+   "common": "Western Hognose",
+   "latin": "Heterodon nasicus",
+   "habitat": "terrestrial",
+   "adultLength": 24,
+   "lengthMultL": 1.5,
+   "lengthMultD": 0.75,
+   "lengthMultH": 0.5,
+   "fergusonZone": 2,
+   "temps": "85–90°F warm side · 72–76°F cool side",
+   "humidity": "30–50%",
+   "substrate": "Aspen shavings (allows burrowing), or sand/soil mix",
+   "notes": "Western hognose snakes are rear-fanged with a mild venom — harmless to most people. They are obligate burrowers; provide 3–4 inches of loose substrate. Adults are generally 20–28 inches; females grow noticeably larger than males.",
+   "stdSize": "36 × 18 × 12 in or larger",
+   "key": "hognose",
+   "slug": "western-hognose",
+   "group": "snake",
+   "feeding": [
+    {
+     "label": "Juvenile",
+     "age": "Under 12 months",
+     "frequency": "Every 5–7 days",
+     "portion": "Single appropriately sized pinky mouse",
+     "diet": "100% whole prey (primarily rodents in captivity)",
+     "prey": "Frozen/thawed pinky or fuzzy mice. Scenting with toad or frog may be necessary for reluctant feeders.",
+     "supplements": "None required.",
+     "notes": "In the wild, western hognose snakes eat predominantly toads and frogs. Scenting with amphibian is effective but should be phased out once the snake feeds readily on unscented prey.",
+     "source": "General keeper consensus"
+    },
+    {
+     "label": "Adult",
+     "age": "12+ months",
+     "frequency": "Every 7–14 days",
+     "portion": "Single appropriately sized mouse",
+     "diet": "100% whole prey",
+     "prey": "Appropriately sized mice. Adult females grow considerably larger than males and may take larger prey.",
+     "supplements": "None required.",
+     "notes": "Western hognose snakes are rear-fanged with a mild venom — technically venomous but considered harmless to most people. They are enthusiastic burrowers and benefit from deep, loose substrate.",
+     "source": "General keeper consensus"
+    }
+   ],
+   "substrateDepth": {
+    "name": "Western Hognose Snake",
+    "depthIn": 6,
+    "depthNote": "Min. 6 in (15 cm) — active burrowers; insufficient depth causes stress.",
+    "rec": "Dry aspen, coconut coir, or a sandy loam mix. Slight aridity is preferred.",
+    "avoid": "Damp or wet substrates. High-moisture substrates such as cypress mulch in already-humid setups.",
+    "source": "Hognose burrowing behaviour documented by Platt (1969) in Herpetologica. Substrate depth requirements consistent across keeper literature."
+   }
+  },
+  {
+   "common": "Green Tree Python",
+   "latin": "Morelia viridis",
+   "habitat": "arboreal",
+   "adultLength": 60,
+   "lengthMultL": 1,
+   "lengthMultD": 0.8,
+   "lengthMultH": 1.8,
+   "fergusonZone": 2,
+   "temps": "85–88°F basking · 78–82°F ambient · 72–75°F cool",
+   "humidity": "70–90%",
+   "substrate": "Drainage layer; orchid bark and sphagnum moss",
+   "notes": "Green tree pythons are arboreal ambush predators. They spend almost all time perched on horizontal branches. Enclosures must be taller than they are wide. Not a handling-oriented species — an intermediate to advanced keeper species.",
+   "stdSize": "36 × 24 × 48 in minimum for adults",
+   "key": "green_tree_python",
+   "slug": "green-tree-python",
+   "group": "snake",
+   "feeding": [
+    {
+     "label": "Juvenile / Neonate",
+     "age": "Under 12 months",
+     "frequency": "Every 7–10 days",
+     "portion": "Single appropriately sized prey item (5–10% of body weight)",
+     "diet": "100% whole prey",
+     "prey": "Appropriately sized pink or fuzzy mice. Some neonates prefer lizard-scented prey.",
+     "supplements": "None required.",
+     "notes": "Green tree pythons are notoriously defensive as juveniles and should be handled minimally. They are perch feeders — offer prey suspended from feeding tongs at perch height. High humidity is critical.",
+     "source": "General keeper consensus; ReptiFiles Green Tree Python Care Guide"
+    },
+    {
+     "label": "Adult",
+     "age": "12+ months",
+     "frequency": "Every 10–21 days",
+     "portion": "Single appropriately sized mouse or rat",
+     "diet": "100% whole prey",
+     "prey": "Appropriately sized mice or small rats. In the wild, adults take lizards and small mammals.",
+     "supplements": "None required.",
+     "notes": "Adults often develop strong feeding responses and should be approached carefully with feeding tongs during prey presentation. Do not handle for 48–72 hours post-feeding.",
+     "source": "General keeper consensus; ReptiFiles Green Tree Python Care Guide"
+    }
+   ],
+   "substrateDepth": null
+  },
+  {
+   "common": "Russian Tortoise",
+   "latin": "Agrionemys horsfieldii",
+   "habitat": "terrestrial",
+   "adultLength": 8,
+   "lengthMultL": 5,
+   "lengthMultD": 3,
+   "lengthMultH": 0.8,
+   "fergusonZone": 4,
+   "temps": "95–100°F basking · 75–85°F ambient",
+   "humidity": "30–50%",
+   "substrate": "Deep (8–12 in) excavator clay and topsoil blend",
+   "notes": "Russian tortoises are burrowing animals and need deep substrate. Outdoor enclosures (in warm climates) are strongly recommended. They are prolific burrowers — enclosures must be escape-proof with buried walls. They can live 40+ years.",
+   "stdSize": "8–10 sq ft minimum floor space; outdoor pen preferred",
+   "key": "russian_tortoise",
+   "slug": "russian-tortoise",
+   "group": "turtle",
+   "feeding": [
+    {
+     "label": "Juvenile",
+     "age": "Under 5 years",
+     "frequency": "Daily (offer food every day; remove uneaten matter after a few hours)",
+     "portion": "As much as they will eat in 30–60 minutes",
+     "diet": "90%+ dark leafy greens and weeds · 10% vegetables · No fruit · No animal protein",
+     "prey": "Dandelion greens and flowers (excellent), endive, escarole, mustard greens, turnip greens, spring mix, clover.",
+     "supplements": "Calcium without D3: sprinkle on food 3–5× per week. UVB lighting essential.",
+     "notes": "Russian tortoises are grazers that benefit from constant access to greens and safe weeds. Avoid high-water vegetables (iceberg lettuce, cucumber).",
+     "source": "Zilla Reptile guidelines; general keeper consensus"
+    },
+    {
+     "label": "Adult",
+     "age": "5+ years",
+     "frequency": "Daily to every other day (outdoor enclosures: continuous grazing)",
+     "portion": "Generous portions — tortoises regulate intake well",
+     "diet": "90%+ leafy greens, weeds, edible flowers · Limited vegetables · No fruit · No animal protein",
+     "prey": "Same as juvenile. Outdoor plantings of dandelion, clover, plantain, and hibiscus provide ideal variety.",
+     "supplements": "Calcium: 3× per week. Cuttlebone available at all times for self-supplementation.",
+     "notes": "Russian tortoises can live 40+ years. They will hibernate in cooler climates. A healthy tortoise should have a smooth, pyramid-free shell.",
+     "source": "Zilla Reptile guidelines; general keeper consensus"
+    }
+   ],
+   "substrateDepth": {
+    "name": "Russian Tortoise",
+    "depthIn": 6,
+    "depthNote": "Min. 6–8 in (15–20 cm). Russian tortoises are obligate burrowers; denying depth is a direct welfare issue.",
+    "rec": "Excavator clay, 50:50 topsoil–play sand, or sandy loam. Substrate must be firm enough to hold burrow tunnels.",
+    "avoid": "Damp or humid substrates (species is arid-adapted). Loose sand alone. Coconut coir alone (retains too much moisture).",
+    "source": "Highfield, A.C. (1996). Practical Encyclopedia of Keeping and Breeding Tortoises. Carapace Press. Burrowing behaviour and substrate depth requirements discussed at length."
+   }
+  },
+  {
+   "common": "Sulcata Tortoise",
+   "latin": "Centrochelys sulcata",
+   "habitat": "terrestrial",
+   "adultLength": 30,
+   "lengthMultL": 4,
+   "lengthMultD": 3,
+   "lengthMultH": 0.8,
+   "fergusonZone": 4,
+   "temps": "100–110°F basking · 80–90°F ambient",
+   "humidity": "40–60%",
+   "substrate": "Deep soil/clay blend — 12+ inches for adults",
+   "notes": "Sulcata tortoises are the third-largest tortoise species and require outdoor enclosures as adults. They routinely exceed 100 lbs and can live 70+ years. This is a lifetime commitment.",
+   "stdSize": "Large outdoor enclosure required — minimum 100 sq ft for adults",
+   "key": "sulcata",
+   "slug": "sulcata-tortoise",
+   "group": "turtle",
+   "feeding": [
+    {
+     "label": "Juvenile",
+     "age": "Under 5 years",
+     "frequency": "Daily",
+     "portion": "As much as they will eat — sulcatas have high metabolisms",
+     "diet": "95%+ high-fibre grasses and hay · 5% leafy greens · No fruit · No animal protein",
+     "prey": "Timothy hay, orchard grass, Bermuda grass (excellent), dandelion, endive. Grass and hay must be the primary food source.",
+     "supplements": "Calcium: sprinkle on food 3× per week. Cuttlebone available at all times.",
+     "notes": "Sulcata tortoises have a strict requirement for high-fibre grass-based diets. Keepers who feed primarily leafy greens produce animals with severe pyramiding and digestive problems.",
+     "source": "General keeper consensus; reptile veterinary literature"
+    },
+    {
+     "label": "Adult",
+     "age": "5+ years (subadult and above)",
+     "frequency": "Daily — continuous grazing access preferred",
+     "portion": "Unlimited access to grass and hay. Fresh greens as supplement.",
+     "diet": "90%+ grasses and hay · 10% leafy greens and edible weeds · No fruit · No protein",
+     "prey": "Bermuda grass, buffalo grass, orchard grass, Bahia grass. Hay ad libitum indoors.",
+     "supplements": "Calcium: available free-choice (cuttlebone, calcium blocks). Outdoor UVB is ideal.",
+     "notes": "Adult sulcatas can exceed 100 lbs and live 70+ years. They require outdoor space — a large indoor enclosure is impractical. This is a lifetime commitment.",
+     "source": "General keeper consensus; reptile veterinary literature"
+    }
+   ],
+   "substrateDepth": {
+    "name": "Sulcata Tortoise",
+    "depthIn": 12,
+    "depthNote": "Min. 12–18 in (30–46 cm) indoors. Outdoor enclosures should allow 36 in+ to accommodate full burrow systems.",
+    "rec": "Excavator clay, sandy loam (topsoil–play sand mix), or dry topsoil. Must be firm enough to hold tunnels.",
+    "avoid": "Damp substrates of any kind (sulcatas are arid savannah animals). Coconut coir alone. Pure sand.",
+    "source": "Highfield, A.C. (1996); Bartlett, R.D. & P. (1996). Tortoises. Barron's. Burrowing for thermoregulation is critical to sulcata welfare and is well-documented."
+   }
+  },
+  {
+   "common": "Red-Eared Slider",
+   "latin": "Trachemys scripta elegans",
+   "habitat": "semi-aquatic",
+   "adultLength": 12,
+   "lengthMultL": 3.5,
+   "lengthMultD": 2,
+   "lengthMultH": 1,
+   "fergusonZone": 3,
+   "temps": "78–82°F water · 90–95°F basking platform",
+   "humidity": "N/A (aquatic)",
+   "substrate": "River rocks or smooth gravel; bare bottom also fine",
+   "notes": "Red-eared sliders need both a substantial water area for swimming and a dry basking platform. A powerful external canister filter is essential; these turtles are heavy waste producers.",
+   "stdSize": "75–120 gallon tank for adults (or large outdoor pond)",
+   "key": "red_eared_slider",
+   "slug": "red-eared-slider",
+   "group": "turtle",
+   "feeding": [
+    {
+     "label": "Hatchling / Juvenile",
+     "age": "Under 2 years",
+     "frequency": "Daily (1–2× per day for hatchlings under 6 months)",
+     "portion": "Amount eaten in 10–15 minutes",
+     "diet": "50–60% protein (pellets, insects, small fish) · 40–50% leafy greens and aquatic plants",
+     "prey": "High-quality aquatic turtle pellets (staple), gut-loaded crickets, small earthworms, bloodworms, duckweed, romaine, dandelion greens.",
+     "supplements": "Calcium: cuttlebone in tank. Quality pellets generally provide adequate vitamins.",
+     "notes": "Feed in the water — sliders swallow underwater. Remove uneaten food promptly to maintain water quality. A powerful canister filter is essential.",
+     "source": "Chicago Exotics Animal Hospital care guidelines"
+    },
+    {
+     "label": "Sub-Adult / Adult",
+     "age": "2+ years",
+     "frequency": "Every 2–3 days",
+     "portion": "Amount eaten in 10–15 minutes",
+     "diet": "25–30% protein · 70–75% leafy greens, aquatic plants, and vegetables",
+     "prey": "Aquatic turtle pellets (reduced portion), dark leafy greens (collard, dandelion, mustard), aquatic plants (elodea, duckweed), occasional treats (earthworms, small fish).",
+     "supplements": "Calcium: cuttlebone in tank. Vitamin drops in water if diet is limited.",
+     "notes": "Adult sliders are heavily prone to obesity if fed too frequently or given too much protein. Monitor shell condition — a healthy shell is smooth and firm. Basking with a UVB lamp is essential for shell health.",
+     "source": "Chicago Exotics Animal Hospital care guidelines"
+    }
+   ],
+   "substrateDepth": null
+  },
+  {
+   "common": "Box Turtle",
+   "latin": "Terrapene spp.",
+   "habitat": "terrestrial",
+   "adultLength": 7,
+   "lengthMultL": 5,
+   "lengthMultD": 3.5,
+   "lengthMultH": 0.8,
+   "fergusonZone": 3,
+   "temps": "85–90°F basking · 70–80°F ambient",
+   "humidity": "60–80%",
+   "substrate": "Bioactive soil mix, topsoil/sphagnum moss blend, 4–6 in deep",
+   "notes": "Box turtles are increasingly threatened and collection from the wild is illegal in most states. Captive-bred specimens are strongly preferred. Outdoor enclosures mimic their natural conditions best.",
+   "stdSize": "Outdoor enclosure strongly recommended — 4 × 8 ft minimum",
+   "key": "box_turtle",
+   "slug": "box-turtle",
+   "group": "turtle",
+   "feeding": [
+    {
+     "label": "Juvenile",
+     "age": "Under 5 years",
+     "frequency": "Daily",
+     "portion": "As much as eaten in 15–20 minutes",
+     "diet": "50% protein (insects, earthworms, snails) · 50% leafy greens, vegetables, and limited fruit",
+     "prey": "Earthworms (excellent staple), crickets, dubia roaches, snails, strawberries, blueberries (treat), dark leafy greens, squash.",
+     "supplements": "Calcium: sprinkle on food 3× per week. UVB lighting essential.",
+     "notes": "Box turtles are omnivores with catholic tastes. Offer a wide variety of foods to prevent nutritional imbalance. Captive-bred animals only — wild-caught box turtles carry parasites and rarely thrive.",
+     "source": "Zilla Reptile guidelines; general keeper consensus"
+    },
+    {
+     "label": "Adult",
+     "age": "5+ years",
+     "frequency": "Every 1–2 days",
+     "portion": "As much as eaten in 15–20 minutes",
+     "diet": "40–50% protein · 50–60% plant matter (greens, vegetables, fruit)",
+     "prey": "Earthworms, crickets, snails, occasional pinky mice (rare treat), strawberries, blueberries, dark leafy greens, cooked squash.",
+     "supplements": "Calcium: 2–3× per week. Outdoor UVB ideal.",
+     "notes": "Box turtles can live 40–100+ years and are a very long-term commitment. Many wild populations are threatened; never collect from the wild.",
+     "source": "Zilla Reptile guidelines; general keeper consensus"
+    }
+   ],
+   "substrateDepth": null
+  }
+ ],
+ "zones": {
+  "1": "Ferguson Zone 1 — Shade dweller / crepuscular",
+  "2": "Ferguson Zone 2 — Partial sun basker",
+  "3": "Ferguson Zone 3 — Open sun basker",
+  "4": "Ferguson Zone 4 — Extreme sun basker"
+ },
+ "customs": {
+  "custom_terrestrial": {
+   "common": "Custom Terrestrial Species",
+   "latin": "Species not listed",
+   "icon": "🦎",
+   "habitat": "terrestrial",
+   "adultLength": null,
+   "lengthMultL": 2,
+   "lengthMultD": 1,
+   "lengthMultH": 0.75,
+   "fergusonZone": null,
+   "temps": "Consult species-specific care sheets",
+   "humidity": "Consult species-specific care sheets",
+   "substrate": "Consult species-specific care sheets",
+   "notes": "Using general terrestrial reptile sizing guidelines. These are baseline minimums — always research your specific species thoroughly.",
+   "stdSize": "Varies by species"
+  },
+  "custom_arboreal": {
+   "common": "Custom Arboreal Species",
+   "latin": "Species not listed",
+   "icon": "🦎",
+   "habitat": "arboreal",
+   "adultLength": null,
+   "lengthMultL": 1.5,
+   "lengthMultD": 1,
+   "lengthMultH": 2,
+   "fergusonZone": null,
+   "temps": "Consult species-specific care sheets",
+   "humidity": "Consult species-specific care sheets",
+   "substrate": "Consult species-specific care sheets",
+   "notes": "Using general arboreal reptile sizing guidelines. Height is prioritized for climbing species. Always provide horizontal perches at multiple levels.",
+   "stdSize": "Varies by species"
+  },
+  "custom_semi_aquatic": {
+   "common": "Custom Semi-Aquatic Species",
+   "latin": "Species not listed",
+   "icon": "🐢",
+   "habitat": "semi-aquatic",
+   "adultLength": null,
+   "lengthMultL": 3,
+   "lengthMultD": 1.5,
+   "lengthMultH": 1,
+   "fergusonZone": null,
+   "temps": "Consult species-specific care sheets",
+   "humidity": "N/A (aquatic)",
+   "substrate": "Consult species-specific care sheets",
+   "notes": "Using general semi-aquatic reptile sizing guidelines. Water volume and filtration are equally important to tank dimensions.",
+   "stdSize": "Varies by species"
+  }
+ },
+ "substrateSpecies": {
+  "ball_python": {
+   "name": "Ball Python",
+   "depthIn": 6,
+   "depthNote": "Min. 4–6 in (10–15 cm) — deeper is better for thermoregulating burrows.",
+   "rec": "Coconut coir, cypress mulch, topsoil, or bioactive mix. Loose, lightly moist substrate supports natural burrowing behaviour.",
+   "avoid": "Cedar or pine shavings (phenols are toxic). Dry substrates that cause chronic dehydration.",
+   "source": "Stahl, S.J. (2013). Ball Python Care. Vet Clin Exot Anim. Burrowing behaviour is identified as the primary welfare driver for substrate depth selection."
+  },
+  "boa": {
+   "name": "Boa Constrictor",
+   "depthIn": 6,
+   "depthNote": "Min. 4–6 in (10–15 cm).",
+   "rec": "Coconut coir, cypress mulch, topsoil, or bioactive mix. Slightly moist preferred.",
+   "avoid": "Cedar, pine, or any aromatic wood shavings. Overly dry substrates.",
+   "source": "Boa constrictor substrate guidance consistent across BSAVA Manual of Reptiles and keeper-literature consensus."
+  },
+  "corn_snake": {
+   "name": "Corn Snake",
+   "depthIn": 4,
+   "depthNote": "Min. 3–4 in (8–10 cm) — corn snakes are active burrowers.",
+   "rec": "Aspen bedding is widely regarded as the benchmark substrate for corn snakes. Coconut coir and cypress mulch are also suitable.",
+   "avoid": "Cedar, pine (toxic). Excessively moist substrate promotes scale rot. Sand.",
+   "source": "Palika, L. (2010). Corn Snakes as Pets. Aspen bedding for corn snakes is near-universal across herpetological society care guides."
+  },
+  "king_snake": {
+   "name": "King / Milk Snake",
+   "depthIn": 3,
+   "depthNote": "Min. 3–4 in (8–10 cm).",
+   "rec": "Aspen bedding, coconut coir, or cypress mulch.",
+   "avoid": "Cedar, pine. Persistently damp substrates.",
+   "source": "De Vosjoli, P. (1990). The General Care and Maintenance of Kingsnakes and Milk Snakes. Advanced Vivarium Systems."
+  },
+  "kenyan_sand_boa": {
+   "name": "Kenyan Sand Boa",
+   "depthIn": 6,
+   "depthNote": "Min. 6 in (15 cm) — KSBs are obligate burrowers. 8–10 in is strongly preferred.",
+   "rec": "Dry aspen, coconut coir, or a 50:50 sand–coir mix. Species is adapted to semi-arid substrate.",
+   "avoid": "Damp or wet substrates (raises respiratory infection risk). Cypress mulch (retains too much moisture).",
+   "source": "McCurley, K. (2006). The Complete Kenyan Sand Boa. ECO Herpetological. Obligate burrowing is cited as the single most critical husbandry consideration."
+  },
+  "western_hognose": {
+   "name": "Western Hognose Snake",
+   "depthIn": 6,
+   "depthNote": "Min. 6 in (15 cm) — active burrowers; insufficient depth causes stress.",
+   "rec": "Dry aspen, coconut coir, or a sandy loam mix. Slight aridity is preferred.",
+   "avoid": "Damp or wet substrates. High-moisture substrates such as cypress mulch in already-humid setups.",
+   "source": "Hognose burrowing behaviour documented by Platt (1969) in Herpetologica. Substrate depth requirements consistent across keeper literature."
+  },
+  "bearded_dragon": {
+   "name": "Bearded Dragon",
+   "depthIn": 4,
+   "depthNote": "Min. 3–4 in (8–10 cm) for adults. Tile or slate is a valid non-particulate alternative.",
+   "rec": "For adults: 70:30 topsoil–play sand mix, or excavator clay. For juveniles under 6 months: non-particulate substrate (tile, slate, or paper towel) to eliminate impaction risk.",
+   "avoid": "Loose sand alone at any age (impaction risk). Walnut shell, gravel, or calcium sand.",
+   "source": "Doneley, B. (2006). Caring for the Bearded Dragon. Vet Clin Exot Anim 9(3):439–447. Impaction from loose substrate is identified as the primary substrate-related welfare risk in juveniles."
+  },
+  "blue_tongue_skink": {
+   "name": "Blue-tongued Skink",
+   "depthIn": 6,
+   "depthNote": "Min. 6 in (15 cm) — BTS are active burrowers and use depth for thermoregulation.",
+   "rec": "Coconut coir, topsoil, cypress mulch, or a coir–topsoil bioactive mix. A slight humidity gradient is preferred.",
+   "avoid": "Heavily sand-based substrates. Excessively dry conditions. Cedar or pine shavings.",
+   "source": "BTS substrate requirements consistent across BSAVA Manual of Reptiles and Australasian keeper literature. Burrowing depth cited as a primary welfare consideration."
+  },
+  "crested_gecko": {
+   "name": "Crested Gecko",
+   "depthIn": 2,
+   "depthNote": "Min. 2 in (5 cm). Cresties are arboreal; substrate primarily functions for humidity retention and bioactive culture.",
+   "rec": "Coconut coir or bioactive ABG mix. Substrate should hold moderate moisture without staying waterlogged.",
+   "avoid": "Dry substrates that cannot hold humidity. Loose, dusty substrates.",
+   "source": "McKeown, S. (2009). Crested Gecko husbandry. Humidity maintenance via substrate is consistent with ABG bioactive mix recommendations."
+  },
+  "leopard_gecko": {
+   "name": "Leopard Gecko",
+   "depthIn": 3,
+   "depthNote": "Min. 2–3 in (5–8 cm) for naturalistic setups. Tile or slate is an equally valid alternative.",
+   "rec": "For adults: excavator clay or a 60:40 excavator clay–play sand mix. Solid substrate (tile, slate) is equally valid.",
+   "avoid": "Loose sand alone at any age (impaction risk). Walnut shell, gravel, calcium sand.",
+   "source": "Tremper, R. (2009). Leopard Gecko: Your Happy, Healthy Pet. Impaction from loose substrate is well-documented; excavator clay in naturalistic setups cited by Lemm (2006)."
+  },
+  "veiled_chameleon": {
+   "name": "Veiled Chameleon",
+   "depthIn": 2,
+   "depthNote": "Min. 2 in (5 cm). Chameleons are arboreal; substrate is secondary to ventilation and climbing structure. Females require 12+ in of moist sand-soil for egg deposition.",
+   "rec": "Coconut coir or bioactive mix. For gravid females: add a separate laying bin with 12+ in of moist 50:50 sand–topsoil.",
+   "avoid": "Loose, dusty substrates. Substrate that cannot hold humidity at the base of the enclosure.",
+   "source": "Ferguson, G.W. et al. (2003). Chameleon husbandry. BSAVA Manual of Reptiles notes egg-laying substrate depth requirements for female veileds."
+  },
+  "green_iguana": {
+   "name": "Green Iguana",
+   "depthIn": 4,
+   "depthNote": "Min. 4–6 in (10–15 cm). Substrate is less critical than thermal gradient, UV provision, and vertical space.",
+   "rec": "Coconut coir, topsoil, or cypress mulch. Paper towel or reptile carpet are also acceptable.",
+   "avoid": "Cedar, pine. Gravel or substrate with large particulate.",
+   "source": "De Vosjoli, P. (1992). The Green Iguana Manual. Advanced Vivarium Systems. General substrate guidance consistent with BSAVA recommendations."
+  },
+  "ackie_monitor": {
+   "name": "Ackie Monitor",
+   "depthIn": 12,
+   "depthNote": "Min. 12 in (30 cm) — ackies are dedicated burrowers. 18–24 in is strongly preferred and considered best practice.",
+   "rec": "Sandy loam (70:30 topsoil–play sand), coconut coir–topsoil mix, or excavator clay. Substrate must be deep and firm enough to hold burrow tunnels.",
+   "avoid": "Pure sand (collapses; no tunnel integrity). Cedar or pine.",
+   "source": "Bennett, D. (2000). Australasian Monitors in Captivity. Viper Press. Burrowing depth is cited as the single most welfare-critical substrate parameter for ackies."
+  },
+  "savannah_monitor": {
+   "name": "Savannah Monitor",
+   "depthIn": 24,
+   "depthNote": "Min. 24 in (60 cm) — an absolute welfare requirement. Animals denied burrowing depth show stereotypic behaviours and elevated stress indicators.",
+   "rec": "Topsoil, bioactive coir–topsoil mix, or excavator clay. Substrate must hold burrow tunnels without collapsing.",
+   "avoid": "Newspaper or paper towel as primary substrate. Pure sand. Any depth under 12 in, even short-term.",
+   "source": "Bennett, D. (1998). Monitor Lizards: Natural History, Biology & Husbandry. Chimaira. Burrowing depth requirements also supported by Pianka et al. (2004) and welfare literature on Varanus exanthematicus."
+  },
+  "tegu": {
+   "name": "Argentine B&W Tegu",
+   "depthIn": 12,
+   "depthNote": "Min. 12–18 in (30–46 cm). Tegus are powerful burrowers and require depth for brumation.",
+   "rec": "Topsoil, coconut coir, cypress mulch, or a bioactive mix. Substrate must hold burrow tunnels.",
+   "avoid": "Cedar, pine. Excessively dry or excessively wet substrate.",
+   "source": "Salvator merianae burrowing and brumation behaviour documented across keeper literature and USARK/herpetological society care guides."
+  },
+  "russian_tortoise": {
+   "name": "Russian Tortoise",
+   "depthIn": 6,
+   "depthNote": "Min. 6–8 in (15–20 cm). Russian tortoises are obligate burrowers; denying depth is a direct welfare issue.",
+   "rec": "Excavator clay, 50:50 topsoil–play sand, or sandy loam. Substrate must be firm enough to hold burrow tunnels.",
+   "avoid": "Damp or humid substrates (species is arid-adapted). Loose sand alone. Coconut coir alone (retains too much moisture).",
+   "source": "Highfield, A.C. (1996). Practical Encyclopedia of Keeping and Breeding Tortoises. Carapace Press. Burrowing behaviour and substrate depth requirements discussed at length."
+  },
+  "hermanns_tortoise": {
+   "name": "Hermann's Tortoise",
+   "depthIn": 4,
+   "depthNote": "Min. 4–6 in (10–15 cm).",
+   "rec": "Topsoil–coir mix, play sand–topsoil mix, or a dry bark substrate blend. Moderate aridity preferred.",
+   "avoid": "Persistently damp substrates. Cedar, pine.",
+   "source": "Highfield, A.C. (1996). Practical Encyclopedia. Mediterranean tortoise husbandry consensus from the Tortoise Trust."
+  },
+  "sulcata_tortoise": {
+   "name": "Sulcata Tortoise",
+   "depthIn": 12,
+   "depthNote": "Min. 12–18 in (30–46 cm) indoors. Outdoor enclosures should allow 36 in+ to accommodate full burrow systems.",
+   "rec": "Excavator clay, sandy loam (topsoil–play sand mix), or dry topsoil. Must be firm enough to hold tunnels.",
+   "avoid": "Damp substrates of any kind (sulcatas are arid savannah animals). Coconut coir alone. Pure sand.",
+   "source": "Highfield, A.C. (1996); Bartlett, R.D. & P. (1996). Tortoises. Barron's. Burrowing for thermoregulation is critical to sulcata welfare and is well-documented."
+  }
+ },
+ "substrates": {
+  "coco_coir": {
+   "name": "Coconut Coir",
+   "unit": "brick/bag",
+   "packages": [
+    {
+     "name": "10-qt brick (~9.5 L expanded)",
+     "liters": 9.5
+    },
+    {
+     "name": "25-qt brick (~23.7 L expanded)",
+     "liters": 23.7
+    },
+    {
+     "name": "72-qt compressed block (~68 L expanded)",
+     "liters": 68.1
+    }
+   ],
+   "note": null
+  },
+  "cypress": {
+   "name": "Cypress Mulch",
+   "unit": "bag",
+   "packages": [
+    {
+     "name": "8-qt bag (~7.6 L)",
+     "liters": 7.6
+    },
+    {
+     "name": "24-qt bag (~22.7 L)",
+     "liters": 22.7
+    },
+    {
+     "name": "2 cu ft bag (~56.6 L)",
+     "liters": 56.6
+    }
+   ],
+   "note": null
+  },
+  "topsoil": {
+   "name": "Topsoil",
+   "unit": "bag",
+   "packages": [
+    {
+     "name": "0.5 cu ft bag (~14.2 L)",
+     "liters": 14.2
+    },
+    {
+     "name": "1 cu ft bag (~28.3 L)",
+     "liters": 28.3
+    },
+    {
+     "name": "1.5 cu ft bag (~42.5 L)",
+     "liters": 42.5
+    }
+   ],
+   "note": null
+  },
+  "play_sand": {
+   "name": "Play Sand",
+   "unit": "bag",
+   "packages": [
+    {
+     "name": "50 lb bag (~18.9 L)",
+     "liters": 18.9
+    },
+    {
+     "name": "100 lb bag (~37.9 L)",
+     "liters": 37.9
+    }
+   ],
+   "note": null
+  },
+  "aspen": {
+   "name": "Aspen Bedding",
+   "unit": "bag",
+   "packages": [
+    {
+     "name": "8-qt bag (~7.6 L)",
+     "liters": 7.6
+    },
+    {
+     "name": "26-qt bag (~24.6 L)",
+     "liters": 24.6
+    },
+    {
+     "name": "56-qt bag (~53 L)",
+     "liters": 53
+    }
+   ],
+   "note": null
+  },
+  "excavator": {
+   "name": "Excavator Clay",
+   "unit": "bag",
+   "packages": [
+    {
+     "name": "2 lb bag (~0.9 L)",
+     "liters": 0.9
+    },
+    {
+     "name": "10 lb bag (~4.5 L)",
+     "liters": 4.5
+    },
+    {
+     "name": "25 lb bag (~11.3 L)",
+     "liters": 11.3
+    }
+   ],
+   "note": "Excavator clay volumes are approximate — bags are sold by weight and settled volume varies."
+  },
+  "bioactive": {
+   "name": "Bioactive Mix (ABG-style)",
+   "unit": "bag",
+   "packages": [
+    {
+     "name": "8-qt bag (~7.6 L)",
+     "liters": 7.6
+    },
+    {
+     "name": "24-qt bag (~22.7 L)",
+     "liters": 22.7
+    },
+    {
+     "name": "2 cu ft bag (~56.6 L)",
+     "liters": 56.6
+    }
+   ],
+   "note": null
+  }
+ },
+ "heatPresets": [
+  {
+   "name": "Basking bulb (incandescent)",
+   "watts": 75
+  },
+  {
+   "name": "Basking bulb (halogen)",
+   "watts": 50
+  },
+  {
+   "name": "Deep Heat Projector",
+   "watts": 50
+  },
+  {
+   "name": "Ceramic Heat Emitter (CHE)",
+   "watts": 60
+  },
+  {
+   "name": "Radiant Heat Panel",
+   "watts": 60
+  },
+  {
+   "name": "Under-tank heater (small)",
+   "watts": 8
+  },
+  {
+   "name": "Under-tank heater (large)",
+   "watts": 24
+  },
+  {
+   "name": "Thermostat (pulse/dimming)",
+   "watts": 2
+  },
+  {
+   "name": "T5 HO UVB tube (24 in)",
+   "watts": 24
+  },
+  {
+   "name": "T5 HO UVB tube (36 in)",
+   "watts": 39
+  },
+  {
+   "name": "T5 HO UVB tube (48 in)",
+   "watts": 54
+  },
+  {
+   "name": "T8 UVB tube (18 in)",
+   "watts": 15
+  },
+  {
+   "name": "T8 UVB tube (24 in)",
+   "watts": 17
+  },
+  {
+   "name": "LED grow light (small)",
+   "watts": 20
+  },
+  {
+   "name": "LED enclosure strip",
+   "watts": 10
+  },
+  {
+   "name": "Fogger / ultrasonic mister",
+   "watts": 25
+  },
+  {
+   "name": "Misting system pump",
+   "watts": 35
+  },
+  {
+   "name": "Fan (small, 120 mm)",
+   "watts": 3
+  },
+  {
+   "name": "Custom / other",
+   "watts": null
+  }
+ ]
+}

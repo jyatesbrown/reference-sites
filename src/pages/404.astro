@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { ROUTES } from '@site/routes';
+import type { Route } from '../lib/types';
+const tools = (ROUTES as Route[]).filter((r) => r.kind === 'tool');
+---
+<Base title="Page not found" description="That page isn't here." path="/404/" crumb="Not found" noindex>
+  <section class="wrap page-head">
+    <h1>That page isn't here</h1>
+    <p class="lede">It may have moved when the site was rebuilt. These are the calculators:</p>
+    <ul class="link-list">{tools.map((t) => <li><a href={`/${t.slug}/`}>{t.h1}</a></li>)}</ul>
+  </section>
+</Base>

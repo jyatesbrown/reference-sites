@@ -1,0 +1,6 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist", "dist-*", "legacy"],
+  "compilerOptions": { "paths": { "@site/*": ["./src/sites/keepersref/*"] } }
+}

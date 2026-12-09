@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keeper's Reference — Calculators & Tools for Reptile Keepers</title>
+<meta name="description" content="Free, source-cited calculators and reference tools for reptile and exotic animal keepers. Enclosure sizing, feeding schedules, husbandry guides — built on peer-reviewed literature.">
+<link rel="canonical" href="https://keepersref.com/">
+<meta property="og:title" content="Keeper's Reference — Tools for Reptile & Exotic Animal Keepers">
+<meta property="og:description" content="Free, sourced calculators for serious keepers. Enclosure sizing, feeding schedules, and more — cited from peer-reviewed husbandry literature.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://keepersref.com/">
+<meta name="theme-color" content="#1C1610">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..900;1,8..60,300..900&family=Courier+Prime:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark: #1C1610;
+    --ink: #1C1610;
+    --ink-mid: #3D3020;
+    --ink-fade: #7E7468;
+    --ink-muted: #9E9488;
+    --rust: #B85C38;
+    --rust-mid: #9B4A2A;
+    --rust-light: #E8D4C8;
+    --sand: #D4C8B8;
+    --cream: #F6F1E7;
+    --paper: #EDE6D4;
+    --paper-dark: #E4DDD0;
+    --rule: #D4C8B8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  .site-header { background: var(--dark); }
+  .header-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 11px 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .site-wordmark {
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 1rem;
+    color: #EDE6D8;
+    text-decoration: none;
+  }
+  .site-wordmark span { font-style: italic; color: #7A6F5E; }
+
+  /* ── Page wrap ── */
+  .page-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2.25rem 1.25rem 4rem;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  h1 {
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.0;
+  }
+  .hero-right { text-align: right; padding-top: 6px; }
+  .hero-domain {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    color: var(--rust);
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 7px;
+  }
+  .hero-sub {
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--ink-fade);
+    line-height: 1.55;
+    max-width: 230px;
+    text-align: right;
+  }
+
+  /* ── Principles ── */
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--rule);
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+  .principle {
+    padding: 0.9rem 1rem;
+    border-right: 1px solid var(--rule);
+  }
+  .principle:last-child { border-right: none; }
+  .principle-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 4px;
+  }
+  .principle-text {
+    font-size: 0.8rem;
+    color: var(--ink-mid);
+    line-height: 1.5;
+  }
+
+  /* ── Section heading ── */
+  .section-head {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-head::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--sand);
+  }
+
+  /* ── Tool cards ── */
+  .tool-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 2rem;
+  }
+  .tool-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-top: 2px solid var(--rule);
+    border-radius: 2px;
+    padding: 1rem 1rem 0.9rem;
+    text-decoration: none;
+    display: block;
+    transition: border-color 0.15s;
+  }
+  .tool-card.live { border-top: 2px solid var(--rust); }
+  .tool-card.live:hover { border-color: var(--rust); }
+  .tool-card.soon { opacity: 0.55; cursor: default; }
+
+  .tool-status {
+    font-family: 'Courier Prime', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .status-live { color: var(--rust); }
+  .status-soon { color: var(--rule); }
+
+  .tool-name {
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 5px;
+    line-height: 1.2;
+  }
+  .tool-desc {
+    font-size: 0.8rem;
+    color: var(--ink-fade);
+    line-height: 1.5;
+  }
+  .tool-arrow {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    color: var(--rust);
+    margin-top: 8px;
+    display: block;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── About block ── */
+  .about-block {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--sand);
+    border-radius: 2px;
+    padding: 1.25rem;
+    margin-bottom: 2rem;
+  }
+  .about-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 0.6rem;
+  }
+  .about-block p {
+    font-size: 0.875rem;
+    color: var(--ink-mid);
+    line-height: 1.7;
+    margin-bottom: 0.6rem;
+    font-style: italic;
+  }
+  .about-block p:last-child { margin-bottom: 0; }
+
+  /* ── Footer ── */
+  .site-footer { background: var(--dark); }
+  .footer-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .footer-inner p {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    color: #4A4036;
+    letter-spacing: 0.06em;
+  }
+
+  @media (max-width: 520px) {
+    .tool-grid { grid-template-columns: 1fr; }
+    .principles { grid-template-columns: 1fr; }
+    .hero { flex-direction: column; gap: 1rem; }
+    .hero-right { text-align: left; }
+    .hero-sub { max-width: none; text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="site-wordmark">Keeper<span>'s Reference</span></a>
+  </div>
+</header>
+
+<main>
+  <div class="page-wrap">
+
+    <div class="hero">
+      <h1>The Keeper's<br>Reference</h1>
+      <div class="hero-right">
+        <span class="hero-domain">keepersref.com</span>
+        <p class="hero-sub">Free calculators and reference tools for reptile and exotic animal keepers — built on peer-reviewed husbandry literature, not guesswork.</p>
+      </div>
+    </div>
+
+    <div class="principles">
+      <div class="principle">
+        <div class="principle-label">Source-cited</div>
+        <div class="principle-text">Every recommendation traces to a named academic paper, institutional guideline, or named specialist reference. We tell you which is which.</div>
+      </div>
+      <div class="principle">
+        <div class="principle-label">Independent</div>
+        <div class="principle-text">No brand affiliations. No paid placements. Affiliate links, where present, are chosen on merit and clearly labeled.</div>
+      </div>
+      <div class="principle">
+        <div class="principle-label">Honest limits</div>
+        <div class="principle-text">We say clearly when something is keeper consensus rather than peer-reviewed research. The hobby deserves that distinction.</div>
+      </div>
+    </div>
+
+    <div class="section-head">Tools — reptiles</div>
+    <div class="tool-grid">
+
+      <a href="/reptile-enclosure-calculator" class="tool-card live">
+        <div class="tool-status status-live">● Live now</div>
+        <div class="tool-name">Enclosure Size Calculator</div>
+        <div class="tool-desc">Minimum enclosure dimensions for 20+ species. Covers lizards, snakes, tortoises, and turtles. Imperial and metric.</div>
+        <span class="tool-arrow">Open tool →</span>
+      </a>
+
+      <a href="/reptile-feeding-calculator" class="tool-card live">
+        <div class="tool-status status-live">● Live now</div>
+        <div class="tool-name">Feeding Frequency Calculator</div>
+        <div class="tool-desc">How often to feed your reptile, what to offer, and at what prey size. Species-specific schedules by life stage.</div>
+        <span class="tool-arrow">Open tool →</span>
+      </a>
+
+      <a href="/reptile-substrate-calculator" class="tool-card live">
+        <div class="tool-status status-live">● Live now</div>
+        <div class="tool-name">Substrate Depth &amp; Volume</div>
+        <div class="tool-desc">How deep, how many bags, and what to avoid. Species-specific depth recommendations with bag count and volume output.</div>
+        <span class="tool-arrow">Open tool →</span>
+      </a>
+
+      <a href="/reptile-electricity-calculator" class="tool-card live">
+        <div class="tool-status status-live">● Live now</div>
+        <div class="tool-name">Electricity Cost Estimator</div>
+        <div class="tool-desc">Monthly and annual running costs for your heating and lighting setup. State average rates or enter your own.</div>
+        <span class="tool-arrow">Open tool →</span>
+      </a>
+
+      <div class="tool-card soon">
+        <div class="tool-status status-soon">Upcoming</div>
+        <div class="tool-name">First-Year Ownership Cost</div>
+        <div class="tool-desc">Full setup and annual running cost estimate by species. Useful before committing to a new animal.</div>
+      </div>
+
+      <div class="tool-card soon">
+        <div class="tool-status status-soon">Upcoming</div>
+        <div class="tool-name">"Which Reptile Suits Me?" Quiz</div>
+        <div class="tool-desc">A short quiz matching your lifestyle, experience, and budget to appropriate beginner and intermediate species.</div>
+      </div>
+
+    </div>
+
+    <div class="section-head">About this site</div>
+    <div class="about-block">
+      <div class="about-label">Keeper's Reference</div>
+      <p>Keeper's Reference was built because most reptile care information online is either locked inside brand-specific product pages or too vague to be actionable. The goal here is simple: reference-quality tools that tell you exactly where a recommendation comes from.</p>
+      <p>Tools are added gradually. Each one is sourced before it ships. If you'd like to suggest a tool, spot an error, or recommend a source we've missed, write to us at <strong>hello@keepersref.com</strong>.</p>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>&copy; 2025 Keeper's Reference &middot; keepersref.com</p>
+    <p>Independent &middot; No brand affiliations</p>
+  </div>
+</footer>
+
+</body>
+</html>

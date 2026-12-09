@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reptile Electricity Cost Estimator — Keeper's Reference</title>
+<meta name="description" content="Calculate monthly and annual electricity costs for your reptile enclosure. Enter your lighting and heating equipment, pick your state rate or enter a custom rate.">
+<link rel="canonical" href="https://keepersref.com/reptile-electricity-calculator">
+<meta property="og:title" content="Reptile Electricity Cost Estimator — Keeper's Reference">
+<meta property="og:description" content="Monthly running costs for your lighting and heating setup. Enter wattages and your local rate.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://keepersref.com/reptile-electricity-calculator">
+<meta name="theme-color" content="#1C1610">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..900;1,8..60,300..900&family=Courier+Prime:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark: #1C1610;
+    --ink: #1C1610;
+    --ink-mid: #3D3020;
+    --ink-fade: #7E7468;
+    --ink-muted: #9E9488;
+    --rust: #B85C38;
+    --rust-mid: #9B4A2A;
+    --rust-light: #E8D4C8;
+    --sand: #D4C8B8;
+    --cream: #F6F1E7;
+    --paper: #EDE6D4;
+    --paper-dark: #E4DDD0;
+    --rule: #D4C8B8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  .site-header { background: var(--dark); }
+  .header-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 11px 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  .site-wordmark {
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 1rem;
+    color: #EDE6D8;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .site-wordmark span { font-style: italic; color: #7A6F5E; }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .nav-link {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: #5A5040;
+    text-decoration: none;
+    padding: 4px 8px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .nav-link:hover { color: #A0917E; }
+  .nav-link.active { color: #D4C8B8; }
+  .nav-link.coming { color: #3A3028; cursor: default; }
+  .nav-sep {
+    color: #3A3028;
+    font-size: 10px;
+    font-family: 'Courier Prime', monospace;
+  }
+
+  /* ── Page wrap ── */
+  .page-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2.25rem 1.25rem 4rem;
+  }
+
+  /* ── Page header ── */
+  .page-header {
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 1.75rem;
+  }
+  .page-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 0.4rem;
+  }
+  h1 {
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+  .page-intro {
+    font-size: 0.9rem;
+    color: var(--ink-fade);
+    font-style: italic;
+    line-height: 1.6;
+    max-width: 560px;
+  }
+
+  /* ── Rate card ── */
+  .rate-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--rust);
+    border-radius: 2px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .form-section-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .rate-row {
+    display: grid;
+    grid-template-columns: 1fr 180px;
+    gap: 1rem;
+    align-items: end;
+  }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+  label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-mid);
+  }
+  label .label-note {
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--ink-fade);
+    font-size: 9px;
+  }
+
+  select, input[type="number"] {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 0.9rem;
+    color: var(--ink);
+    background: var(--cream);
+    border: 1px solid var(--sand);
+    border-radius: 2px;
+    padding: 8px 10px;
+    width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  select:focus, input[type="number"]:focus {
+    outline: none;
+    border-color: var(--rust);
+  }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%239E9488'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 28px;
+  }
+
+  .rate-note {
+    font-family: 'Courier Prime', monospace;
+    font-size: 9px;
+    color: var(--ink-muted);
+    margin-top: 5px;
+  }
+
+  /* ── Equipment card ── */
+  .equipment-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--rust);
+    border-radius: 2px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Equipment rows */
+  .equipment-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1rem; }
+
+  .equip-row {
+    display: grid;
+    grid-template-columns: 2fr 90px 80px 32px;
+    gap: 8px;
+    align-items: end;
+  }
+
+  .equip-row-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-mid);
+    margin-bottom: 4px;
+  }
+
+  .remove-btn {
+    background: none;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    color: var(--ink-muted);
+    font-family: 'Courier Prime', monospace;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+    height: 37px;
+    width: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.15s, color 0.15s;
+    align-self: end;
+  }
+  .remove-btn:hover { border-color: var(--rust); color: var(--rust); }
+
+  .add-row-btn {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    background: none;
+    border: 1px dashed var(--sand);
+    border-radius: 2px;
+    color: var(--ink-muted);
+    padding: 8px 16px;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    transition: border-color 0.15s, color 0.15s;
+    margin-bottom: 1.25rem;
+  }
+  .add-row-btn:hover { border-color: var(--rust); color: var(--rust); }
+
+  /* Calculate button */
+  .calc-btn {
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--dark);
+    color: #D4C8B8;
+    border: none;
+    border-radius: 2px;
+    padding: 12px 28px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .calc-btn:hover { background: var(--rust); }
+
+  /* ── Results ── */
+  .results-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--dark);
+    border-radius: 2px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    display: none;
+  }
+  .results-card.visible { display: block; }
+
+  .results-heading {
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 1.25rem;
+    color: var(--ink);
+  }
+
+  /* Cost summary grid */
+  .cost-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 1.25rem;
+  }
+  .cost-cell {
+    background: var(--paper-dark);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 0.85rem 0.75rem;
+    text-align: center;
+  }
+  .cost-cell.primary { background: var(--dark); }
+  .cost-value {
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 1.5rem;
+    color: var(--rust);
+    display: block;
+    line-height: 1.1;
+  }
+  .cost-unit {
+    font-family: 'Courier Prime', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    display: block;
+    margin-top: 3px;
+  }
+  .cost-cell.primary .cost-unit { color: #4A4036; }
+
+  /* Breakdown table */
+  .breakdown-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 0.6rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.825rem;
+  }
+  thead tr {
+    border-bottom: 1px solid var(--rule);
+  }
+  thead th {
+    font-family: 'Courier Prime', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    padding: 0 8px 6px;
+    text-align: left;
+    font-weight: 400;
+  }
+  thead th:last-child { text-align: right; }
+  tbody tr {
+    border-bottom: 1px solid var(--rule);
+  }
+  tbody tr:last-child { border-bottom: none; }
+  tbody td {
+    padding: 7px 8px;
+    color: var(--ink-mid);
+    line-height: 1.3;
+  }
+  tbody td:last-child {
+    text-align: right;
+    font-family: 'Courier Prime', monospace;
+    color: var(--rust);
+  }
+
+  /* Source note */
+  .source-note {
+    font-family: 'Courier Prime', monospace;
+    font-size: 9px;
+    color: var(--ink-muted);
+    line-height: 1.65;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  /* ── Footer ── */
+  .site-footer { background: var(--dark); }
+  .footer-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .footer-inner p {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    color: #4A4036;
+    letter-spacing: 0.06em;
+  }
+
+  @media (max-width: 560px) {
+    .rate-row { grid-template-columns: 1fr; }
+    .equip-row { grid-template-columns: 1fr 80px 70px 32px; }
+    .cost-grid { grid-template-columns: 1fr 1fr; }
+    .cost-grid .cost-cell:nth-child(3) { grid-column: span 2; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 420px) {
+    .equip-row { grid-template-columns: 1fr; }
+    .equip-row .remove-btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="site-wordmark">Keeper<span>'s Reference</span></a>
+    <nav class="nav-links">
+      <a href="/reptile-enclosure-calculator" class="nav-link">Enclosure</a>
+      <span class="nav-sep">/</span>
+      <a href="/reptile-feeding-calculator" class="nav-link">Feeding</a>
+      <span class="nav-sep">/</span>
+      <a href="/reptile-substrate-calculator" class="nav-link">Substrate</a>
+      <span class="nav-sep">/</span>
+      <a href="/reptile-electricity-calculator" class="nav-link active">Electricity</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-wrap">
+
+    <div class="page-header">
+      <div class="page-label">Calculator · Running Costs</div>
+      <h1>Electricity Cost<br>Estimator</h1>
+      <p class="page-intro">Add your heating and lighting equipment, select your US state for an average rate or enter a custom rate, and get daily, monthly, and annual cost estimates.</p>
+    </div>
+
+    <!-- Rate section -->
+    <div class="rate-card">
+      <div class="form-section-label">Electricity rate</div>
+      <div class="rate-row">
+        <div class="form-group">
+          <label for="state_select">State average rate <span class="label-note">— EIA 2023 residential data</span></label>
+          <select id="state_select" onchange="onStateChange()">
+            <option value="">— Select a state —</option>
+            <option value="0.1326" data-label="US Average">US Average — $0.1326/kWh</option>
+            <option value="0.1520" data-label="Alabama">Alabama — $0.1520/kWh</option>
+            <option value="0.2375" data-label="Alaska">Alaska — $0.2375/kWh</option>
+            <option value="0.1390" data-label="Arizona">Arizona — $0.1390/kWh</option>
+            <option value="0.1107" data-label="Arkansas">Arkansas — $0.1107/kWh</option>
+            <option value="0.2695" data-label="California">California — $0.2695/kWh</option>
+            <option value="0.1324" data-label="Colorado">Colorado — $0.1324/kWh</option>
+            <option value="0.2329" data-label="Connecticut">Connecticut — $0.2329/kWh</option>
+            <option value="0.1390" data-label="Delaware">Delaware — $0.1390/kWh</option>
+            <option value="0.1453" data-label="District of Columbia">District of Columbia — $0.1453/kWh</option>
+            <option value="0.1373" data-label="Florida">Florida — $0.1373/kWh</option>
+            <option value="0.1360" data-label="Georgia">Georgia — $0.1360/kWh</option>
+            <option value="0.3861" data-label="Hawaii">Hawaii — $0.3861/kWh</option>
+            <option value="0.1099" data-label="Idaho">Idaho — $0.1099/kWh</option>
+            <option value="0.1348" data-label="Illinois">Illinois — $0.1348/kWh</option>
+            <option value="0.1377" data-label="Indiana">Indiana — $0.1377/kWh</option>
+            <option value="0.1202" data-label="Iowa">Iowa — $0.1202/kWh</option>
+            <option value="0.1356" data-label="Kansas">Kansas — $0.1356/kWh</option>
+            <option value="0.1258" data-label="Kentucky">Kentucky — $0.1258/kWh</option>
+            <option value="0.1127" data-label="Louisiana">Louisiana — $0.1127/kWh</option>
+            <option value="0.2262" data-label="Maine">Maine — $0.2262/kWh</option>
+            <option value="0.1672" data-label="Maryland">Maryland — $0.1672/kWh</option>
+            <option value="0.2561" data-label="Massachusetts">Massachusetts — $0.2561/kWh</option>
+            <option value="0.1869" data-label="Michigan">Michigan — $0.1869/kWh</option>
+            <option value="0.1498" data-label="Minnesota">Minnesota — $0.1498/kWh</option>
+            <option value="0.1235" data-label="Mississippi">Mississippi — $0.1235/kWh</option>
+            <option value="0.1200" data-label="Missouri">Missouri — $0.1200/kWh</option>
+            <option value="0.1126" data-label="Montana">Montana — $0.1126/kWh</option>
+            <option value="0.1097" data-label="Nebraska">Nebraska — $0.1097/kWh</option>
+            <option value="0.1076" data-label="Nevada">Nevada — $0.1076/kWh</option>
+            <option value="0.2330" data-label="New Hampshire">New Hampshire — $0.2330/kWh</option>
+            <option value="0.1737" data-label="New Jersey">New Jersey — $0.1737/kWh</option>
+            <option value="0.1541" data-label="New Mexico">New Mexico — $0.1541/kWh</option>
+            <option value="0.2126" data-label="New York">New York — $0.2126/kWh</option>
+            <option value="0.1239" data-label="North Carolina">North Carolina — $0.1239/kWh</option>
+            <option value="0.1052" data-label="North Dakota">North Dakota — $0.1052/kWh</option>
+            <option value="0.1411" data-label="Ohio">Ohio — $0.1411/kWh</option>
+            <option value="0.1167" data-label="Oklahoma">Oklahoma — $0.1167/kWh</option>
+            <option value="0.1243" data-label="Oregon">Oregon — $0.1243/kWh</option>
+            <option value="0.1656" data-label="Pennsylvania">Pennsylvania — $0.1656/kWh</option>
+            <option value="0.2349" data-label="Rhode Island">Rhode Island — $0.2349/kWh</option>
+            <option value="0.1463" data-label="South Carolina">South Carolina — $0.1463/kWh</option>
+            <option value="0.1143" data-label="South Dakota">South Dakota — $0.1143/kWh</option>
+            <option value="0.1253" data-label="Tennessee">Tennessee — $0.1253/kWh</option>
+            <option value="0.1414" data-label="Texas">Texas — $0.1414/kWh</option>
+            <option value="0.1046" data-label="Utah">Utah — $0.1046/kWh</option>
+            <option value="0.2074" data-label="Vermont">Vermont — $0.2074/kWh</option>
+            <option value="0.1407" data-label="Virginia">Virginia — $0.1407/kWh</option>
+            <option value="0.1102" data-label="Washington">Washington — $0.1102/kWh</option>
+            <option value="0.1348" data-label="West Virginia">West Virginia — $0.1348/kWh</option>
+            <option value="0.1859" data-label="Wisconsin">Wisconsin — $0.1859/kWh</option>
+            <option value="0.1013" data-label="Wyoming">Wyoming — $0.1013/kWh</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="custom_rate">Custom rate <span class="label-note">— $/kWh</span></label>
+          <input type="number" id="custom_rate" min="0.01" step="0.001" placeholder="0.1326">
+          <span class="rate-note">Overrides state selection</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Equipment section -->
+    <div class="equipment-card">
+      <div class="form-section-label">Equipment</div>
+
+      <div class="equipment-list" id="equipment_list">
+        <!-- Rows injected by JS -->
+      </div>
+
+      <button class="add-row-btn" onclick="addRow()">+ Add equipment</button>
+
+      <button class="calc-btn" onclick="calculate()">Calculate costs →</button>
+    </div>
+
+    <!-- Results -->
+    <div class="results-card" id="results">
+      <div class="results-heading">Running costs</div>
+
+      <div class="cost-grid">
+        <div class="cost-cell">
+          <span class="cost-value" id="res_daily">—</span>
+          <span class="cost-unit">per day</span>
+        </div>
+        <div class="cost-cell">
+          <span class="cost-value" id="res_monthly">—</span>
+          <span class="cost-unit">per month</span>
+        </div>
+        <div class="cost-cell primary">
+          <span class="cost-value" id="res_annual">—</span>
+          <span class="cost-unit">per year</span>
+        </div>
+      </div>
+
+      <div class="breakdown-label">Per-item breakdown</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Equipment</th>
+            <th>Watts</th>
+            <th>Hrs/day</th>
+            <th>$/month</th>
+          </tr>
+        </thead>
+        <tbody id="breakdown_body"></tbody>
+      </table>
+
+      <div class="source-note">
+        <strong>Rate source:</strong> U.S. Energy Information Administration (EIA), <em>Electric Power Monthly</em>, Table 5.6.A — Average Retail Price of Electricity (2023 annual residential averages). Rates vary by season, utility, and usage tier. Enter a custom rate for greater accuracy.
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>&copy; 2025 Keeper's Reference &middot; keepersref.com</p>
+    <p>Independent &middot; No brand affiliations</p>
+  </div>
+</footer>
+
+<script>
+// ── Equipment presets ─────────────────────────────────────────────────
+
+const PRESETS = [
+  { name: 'Basking bulb (incandescent)',     watts: 75  },
+  { name: 'Basking bulb (halogen)',           watts: 50  },
+  { name: 'Deep Heat Projector',              watts: 50  },
+  { name: 'Ceramic Heat Emitter (CHE)',       watts: 60  },
+  { name: 'Radiant Heat Panel',               watts: 60  },
+  { name: 'Under-tank heater (small)',        watts: 8   },
+  { name: 'Under-tank heater (large)',        watts: 24  },
+  { name: 'Thermostat (pulse/dimming)',       watts: 2   },
+  { name: 'T5 HO UVB tube (24 in)',           watts: 24  },
+  { name: 'T5 HO UVB tube (36 in)',           watts: 39  },
+  { name: 'T5 HO UVB tube (48 in)',           watts: 54  },
+  { name: 'T8 UVB tube (18 in)',              watts: 15  },
+  { name: 'T8 UVB tube (24 in)',              watts: 17  },
+  { name: 'LED grow light (small)',           watts: 20  },
+  { name: 'LED enclosure strip',             watts: 10  },
+  { name: 'Fogger / ultrasonic mister',      watts: 25  },
+  { name: 'Misting system pump',             watts: 35  },
+  { name: 'Fan (small, 120 mm)',             watts: 3   },
+  { name: 'Custom / other',                  watts: null },
+];
+
+// ── State ─────────────────────────────────────────────────────────────
+
+let rowCounter = 0;
+
+// ── Init ──────────────────────────────────────────────────────────────
+
+function init() {
+  addRow('Basking bulb (incandescent)', 75, 12);
+  addRow('T5 HO UVB tube (24 in)', 24, 12);
+}
+
+// ── State rate ────────────────────────────────────────────────────────
+
+function onStateChange() {
+  const sel = document.getElementById('state_select');
+  const customEl = document.getElementById('custom_rate');
+  if (sel.value) {
+    customEl.value = '';
+    customEl.placeholder = parseFloat(sel.value).toFixed(4);
+  }
+}
+
+function getRate() {
+  const customVal = parseFloat(document.getElementById('custom_rate').value);
+  if (!isNaN(customVal) && customVal > 0) return customVal;
+  const stateVal = parseFloat(document.getElementById('state_select').value);
+  if (!isNaN(stateVal) && stateVal > 0) return stateVal;
+  return null;
+}
+
+// ── Row management ────────────────────────────────────────────────────
+
+function buildPresetOptions(selectedName) {
+  return PRESETS.map(p => {
+    const sel = p.name === selectedName ? ' selected' : '';
+    return `<option value="${p.name}" data-watts="${p.watts ?? ''}"${sel}>${p.name}</option>`;
+  }).join('');
+}
+
+function addRow(presetName, watts, hours) {
+  const id = ++rowCounter;
+  const defaultPreset = presetName || 'Custom / other';
+  const defaultWatts  = watts  ?? '';
+  const defaultHours  = hours  ?? 12;
+
+  const row = document.createElement('div');
+  row.className = 'equip-row';
+  row.id = `row_${id}`;
+  row.innerHTML = `
+    <div class="form-group">
+      ${id === 1 ? '<div class="equip-row-label">Equipment type</div>' : ''}
+      <select onchange="onPresetChange(${id})">
+        ${buildPresetOptions(defaultPreset)}
+      </select>
+    </div>
+    <div class="form-group">
+      ${id === 1 ? '<div class="equip-row-label">Watts</div>' : ''}
+      <input type="number" id="watts_${id}" min="0.1" step="1" placeholder="W" value="${defaultWatts}">
+    </div>
+    <div class="form-group">
+      ${id === 1 ? '<div class="equip-row-label">Hrs/day</div>' : ''}
+      <input type="number" id="hours_${id}" min="0.5" max="24" step="0.5" placeholder="hrs" value="${defaultHours}">
+    </div>
+    <button class="remove-btn" onclick="removeRow(${id})" title="Remove">×</button>
+  `;
+
+  document.getElementById('equipment_list').appendChild(row);
+}
+
+function removeRow(id) {
+  const row = document.getElementById(`row_${id}`);
+  if (row) row.remove();
+}
+
+function onPresetChange(id) {
+  const row   = document.getElementById(`row_${id}`);
+  const sel   = row.querySelector('select');
+  const opt   = sel.options[sel.selectedIndex];
+  const watts = opt.dataset.watts;
+  const input = document.getElementById(`watts_${id}`);
+  if (watts) {
+    input.value = watts;
+  } else {
+    input.value = '';
+    input.focus();
+  }
+}
+
+// ── Calculate ─────────────────────────────────────────────────────────
+
+function calculate() {
+  const rate = getRate();
+  if (!rate) {
+    alert('Please select a state or enter a custom electricity rate ($/kWh) before calculating.');
+    return;
+  }
+
+  const rows = document.querySelectorAll('.equip-row');
+  if (rows.length === 0) {
+    alert('Please add at least one piece of equipment.');
+    return;
+  }
+
+  const items = [];
+  let totalDailyKwh = 0;
+
+  for (const row of rows) {
+    const id    = row.id.replace('row_', '');
+    const sel   = row.querySelector('select');
+    const name  = sel ? sel.options[sel.selectedIndex].text : 'Equipment';
+    const watts = parseFloat(document.getElementById(`watts_${id}`).value);
+    const hours = parseFloat(document.getElementById(`hours_${id}`).value);
+
+    if (isNaN(watts) || watts <= 0 || isNaN(hours) || hours <= 0) continue;
+
+    const dailyKwh    = (watts / 1000) * hours;
+    const monthlyCost = dailyKwh * 30.44 * rate;
+
+    totalDailyKwh += dailyKwh;
+    items.push({ name, watts, hours, monthlyCost });
+  }
+
+  if (items.length === 0) {
+    alert('Please enter valid wattage and hours for at least one item.');
+    return;
+  }
+
+  const dailyCost   = totalDailyKwh * rate;
+  const monthlyCost = dailyCost * 30.44;
+  const annualCost  = dailyCost * 365;
+
+  const fmt = v => '$' + v.toFixed(2);
+
+  document.getElementById('res_daily').textContent   = fmt(dailyCost);
+  document.getElementById('res_monthly').textContent = fmt(monthlyCost);
+  document.getElementById('res_annual').textContent  = fmt(annualCost);
+
+  const tbody = document.getElementById('breakdown_body');
+  tbody.innerHTML = items.map(item => `
+    <tr>
+      <td>${item.name}</td>
+      <td>${item.watts}W</td>
+      <td>${item.hours}h</td>
+      <td>${fmt(item.monthlyCost)}</td>
+    </tr>
+  `).join('');
+
+  const card = document.getElementById('results');
+  card.classList.add('visible');
+  card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ── Start ─────────────────────────────────────────────────────────────
+
+init();
+</script>
+
+</body>
+</html>

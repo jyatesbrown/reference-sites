@@ -1,0 +1,112 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import GearPicks from '../../components/GearPicks.astro';
+import Printable from '../../components/Printable.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import Updated from '../../components/Updated.astro';
+import { img } from '../../config/site';
+import { gearFor, minEnclosure, PHOTOS, SPECIES, ZONES, ZONE_UVI, type Species } from './data/species';
+import { faqFor, sourcesFor } from './data/copy';
+import type { Route } from '../../lib/types';
+
+interface Props { route: Route; sp: Species }
+const { route, sp } = Astro.props;
+const e = minEnclosure(sp);
+const ft = (inch: number) => (inch >= 24 ? `${(inch / 12).toFixed(1).replace(/\.0$/, '')} ft` : `${Math.ceil(inch)} in`);
+const photo = PHOTOS[sp.slug];
+const adult = sp.feeding[sp.feeding.length - 1];
+const related = SPECIES.filter((s) => s.group === sp.group && s.slug !== sp.slug).slice(0, 5);
+const uvi = sp.fergusonZone ? ZONE_UVI[sp.fergusonZone] : null;
+---
+<div class="wrap">
+  <header class="sp-head">
+    <div>
+      <Crumbs parents={route.parents} crumb={route.crumb} />
+      <p class="eyebrow">Care sheet · {sp.habitat}</p>
+      <h1>{route.h1}</h1>
+      <p class="latin">{sp.latin}</p>
+      {sp.fergusonZone && <span class={`zone zone-${sp.fergusonZone}`}>{ZONES[sp.fergusonZone]}</span>}
+    </div>
+    <figure>
+      {photo ? <img src={img(sp.slug)} alt={`${sp.common} (${sp.latin})`} width="1400" height="933" fetchpriority="high" /> : <div class="plate">{sp.latin}</div>}
+      {photo && <figcaption>Photo: <a href={photo[1]} rel="noopener">{photo[0]}</a> / Unsplash</figcaption>}
+    </figure>
+  </header>
+
+  <div class="facts">
+    <div class="stat"><span class="k">Adult length (typical)</span><span class="v">{sp.adultLength} in</span></div>
+    <div class="stat"><span class="k">Minimum enclosure</span><span class="v">{ft(e.L)} × {ft(e.D)} × {ft(e.H)}</span></div>
+    <div class="stat"><span class="k">Humidity</span><span class="v">{sp.humidity.split('(')[0].trim()}</span></div>
+    {uvi && <div class="stat"><span class="k">Basking UVI target</span><span class="v">{uvi[1]}</span></div>}
+    {sp.substrateDepth && <div class="stat"><span class="k">Substrate depth</span><span class="v">{sp.substrateDepth.depthIn}+ in</span></div>}
+    <div class="stat"><span class="k">Adult feeding</span><span class="v">{adult.frequency.split('·')[0].trim()}</span></div>
+  </div>
+
+  <div class="record">
+    <article class="prose">
+      <h2>Enclosure size</h2>
+      <p>For a {sp.adultLength}-inch adult, the zoo-sector sizing formula gives a minimum of <strong>{e.L} × {e.D} × {e.H} inches</strong> (length × depth × height), about {e.gallons} gallons of volume. The common standard size that meets it is <strong>{sp.stdSize}</strong>.</p>
+      <p>{sp.notes}</p>
+      <p><a href={`/reptile-enclosure-calculator/?species=${sp.key}`}>Run the enclosure calculator for your animal's actual length →</a></p>
+
+      <h2>Temperature and UVB</h2>
+      <div class="table-wrap"><table>
+        <tbody>
+          <tr><th scope="row">Temperatures</th><td>{sp.temps}</td></tr>
+          <tr><th scope="row">Humidity</th><td>{sp.humidity}</td></tr>
+          {sp.fergusonZone && <tr><th scope="row">UVB zone</th><td>{ZONES[sp.fergusonZone]}</td></tr>}
+          {uvi && <tr><th scope="row">UV index</th><td>{uvi[0]} across the gradient; {uvi[1]} at the basking spot</td></tr>}
+        </tbody>
+      </table></div>
+      {sp.fergusonZone ? <p>UV index figures come from the Ferguson zone assigned to this species in Baines et al. (2016). Bulb percentage alone doesn't set UVI: distance, mesh and reflectors change it a lot, so check the basking spot with a UV meter.</p> : null}
+
+      <h2>Substrate</h2>
+      <p><strong>Suitable:</strong> {sp.substrateDepth?.rec ?? sp.substrate}</p>
+      {sp.substrateDepth && <p><strong>Depth:</strong> {sp.substrateDepth.depthNote}</p>}
+      {sp.substrateDepth && <p><strong>Avoid:</strong> {sp.substrateDepth.avoid}</p>}
+      {sp.substrateDepth && <p><a href={`/reptile-substrate-calculator/?species=${sp.key}`}>Work out how many bags you need →</a></p>}
+
+      <AdSlot slot="record-mid" />
+
+      <h2>Feeding by life stage</h2>
+      <div class="stage-tabs">
+        {sp.feeding.map((st) => (
+          <section class="stage">
+            <h3>{st.label} <small>{st.age}</small></h3>
+            <dl>
+              <dt>How often</dt><dd>{st.frequency}</dd>
+              <dt>Portion</dt><dd>{st.portion}</dd>
+              <dt>Diet</dt><dd>{st.diet}</dd>
+              <dt>Food</dt><dd>{st.prey}</dd>
+              <dt>Supplements</dt><dd>{st.supplements}</dd>
+            </dl>
+            <p class="mt-sm">{st.notes}</p>
+          </section>
+        ))}
+      </div>
+
+      <GearPicks title={`Setup checklist for a ${sp.common.toLowerCase()}`} intro="Product types sized from the numbers on this page." items={gearFor(sp)} />
+      <Printable title={`${sp.common} care sheet, printable`} text="A one-page version of this sheet to keep by the enclosure." />
+      <Faq items={faqFor(sp)} />
+      <Sources sources={sourcesFor(sp)} method="Enclosure minimums use the habitat formula behind the enclosure calculator (adult length × a per-species multiplier). Feeding schedules are labeled with their own source in each stage; where sources disagree, the more conservative figure is used." />
+      <Updated />
+    </article>
+    <aside>
+      <div class="aside-box">
+        <h2>Calculators</h2>
+        <ul>
+          <li><a href={`/reptile-enclosure-calculator/?species=${sp.key}`}>Enclosure size</a></li>
+          <li><a href={`/reptile-feeding-calculator/?species=${sp.key}`}>Feeding schedule</a></li>
+          {sp.substrateDepth && <li><a href={`/reptile-substrate-calculator/?species=${sp.key}`}>Substrate volume</a></li>}
+          <li><a href="/reptile-electricity-calculator/">Electricity cost</a></li>
+        </ul>
+      </div>
+      <div class="aside-box">
+        <h2>Related care sheets</h2>
+        <ul>{related.map((r) => <li><a href={`/species/${r.slug}/`}>{r.common}</a></li>)}</ul>
+      </div>
+    </aside>
+  </div>
+</div>

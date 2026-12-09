@@ -1,0 +1,25 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../layouts/Base.astro';
+import { ROUTES } from '@site/routes';
+import type { Route } from '../lib/types';
+
+export const getStaticPaths = (() => ROUTES.map((route: Route) => ({ params: { slug: route.slug }, props: { route } }))) satisfies GetStaticPaths;
+
+const { route } = Astro.props as { route: Route };
+const Page = route.component;
+const path = `/${route.slug}/`;
+---
+<Base
+  title={route.title}
+  description={route.description}
+  path={path}
+  crumb={route.crumb}
+  parents={route.parents}
+  schema={route.schema ?? []}
+  scripts={route.scripts ?? []}
+  ogImage={route.ogImage}
+  ogType={route.kind === 'record' ? 'article' : 'website'}
+>
+  <Page route={route} {...(route.props ?? {})} />
+</Base>

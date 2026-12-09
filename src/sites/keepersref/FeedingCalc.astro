@@ -1,0 +1,77 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import GearPicks from '../../components/GearPicks.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import Updated from '../../components/Updated.astro';
+import { SPECIES, GROUP_LABEL } from './data/species';
+import type { Route } from '../../lib/types';
+interface Props { route: Route }
+const { route } = Astro.props;
+const data = Object.fromEntries(SPECIES.map((s) => [s.key, { common: s.common, latin: s.latin, slug: s.slug, stages: s.feeding }]));
+---
+<div class="wrap page-head">
+  <Crumbs crumb={route.crumb} />
+  <p class="eyebrow">Calculator · No. II</p>
+  <h1>{route.h1}</h1>
+  <p class="lede">How often to feed, how much, what prey size and when to dust with calcium, by species and life stage. Each schedule names its veterinary or specialist source.</p>
+</div>
+<div class="wrap calc-layout">
+  <form class="calc" id="feed-form" novalidate>
+    <script type="application/json" id="kr-data" set:html={JSON.stringify(data)} />
+    <fieldset>
+      <legend>Step 1 · Species</legend>
+      <div class="field">
+        <label for="species">Species</label>
+        <select id="species" name="species">
+          <option value="">Choose a species</option>
+          {(['lizard', 'snake', 'turtle'] as const).map((g) => (
+            <optgroup label={GROUP_LABEL[g]}>{SPECIES.filter((s) => s.group === g).map((s) => <option value={s.key}>{s.common}</option>)}</optgroup>
+          ))}
+        </select>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Step 2 · Life stage</legend>
+      <div class="seg" id="stages" role="radiogroup" aria-label="Life stage"></div>
+      <small class="note">Stages appear once you choose a species.</small>
+    </fieldset>
+  </form>
+  <section class="result" id="result" data-empty aria-live="polite">
+    <div class="result-empty">Choose a species to see its feeding schedule.</div>
+    <div class="result-body">
+      <div class="headline"><span class="k" id="r-title"></span><div class="v v-md" id="r-freq"></div><p id="r-age"></p></div>
+      <div class="table-wrap"><table><tbody>
+        <tr><th scope="row">Portion</th><td id="r-portion"></td></tr>
+        <tr><th scope="row">Diet balance</th><td id="r-diet"></td></tr>
+        <tr><th scope="row">Food and prey size</th><td id="r-prey"></td></tr>
+        <tr><th scope="row">Supplements</th><td id="r-supp"></td></tr>
+      </tbody></table></div>
+      <div class="callout" id="r-notes"></div>
+      <p class="note">Source: <span id="r-src"></span></p>
+      <p id="r-link"></p>
+    </div>
+  </section>
+</div>
+<div class="narrow">
+  <AdSlot slot="tool-below" />
+  <GearPicks title="Feeding supplies" items={[
+    { name: 'Calcium powder with D3, and one without', why: 'Most schedules alternate them; D3-free for animals under strong UVB.', query: 'reptile calcium powder with D3' },
+    { name: 'Reptile multivitamin powder', why: 'Dusted on a lighter schedule than calcium.', query: 'reptile multivitamin powder' },
+    { name: 'Feeding tongs, 10–12 in', why: 'For insects and thawed rodents; keeps strikes off your fingers.', query: 'reptile feeding tongs 12 inch' },
+    { name: 'Digital kitchen scale (grams)', why: 'Weigh snakes and prey to keep meals at the right percentage of body weight.', query: 'digital gram scale' },
+  ]} />
+  <Faq items={[
+    { q: 'Why does the schedule change with age?', a: 'Growing animals need far more protein and calcium per gram of body weight. Most species eat daily as babies and drop to a few meals a week (lizards) or every one to three weeks (snakes) as adults.' },
+    { q: 'My snake refused a meal. Is that a problem?', a: 'Often not. Many adult snakes fast seasonally or before a shed. Weigh the animal; steady weight loss beyond about 10% is the point to call a reptile vet.' },
+    { q: 'How big should feeder insects be?', a: 'A common rule for lizards is no wider than the space between the eyes. For snakes, prey roughly as wide as the widest part of the body.' },
+  ]} />
+  <Sources sources={[
+    { label: 'NC State Veterinary Hospital, exotic animal medicine: bearded dragon feeding guidance.', url: 'https://hospital.cvm.ncsu.edu/' },
+    { label: 'ReptiFiles feeding guides and care sheets (M. Healey).', url: 'https://reptifiles.com/' },
+    { label: 'Zilla Reptile: How often should I feed my reptile pet?', url: 'https://zillarules.com/' },
+    { label: 'Luiselli, L., Akani, G.C. & Capizzi, D. (1998). Food habits of a population of forest-dwelling ball pythons in southern Nigeria. Herpetological Journal 8(2), 89–93.' },
+  ]} method="Each life stage shows the source it came from. Veterinary hospital guidance is used first, specialist references second, manufacturer guidance only as a cross-check." />
+  <Updated />
+</div>

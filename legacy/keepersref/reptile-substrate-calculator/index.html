@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Substrate Depth & Volume Calculator — Keeper's Reference</title>
+<meta name="description" content="Calculate how much substrate your reptile enclosure needs. Species-specific depth recommendations, bag counts, and substrate type guidance — sourced from husbandry literature.">
+<link rel="canonical" href="https://keepersref.com/reptile-substrate-calculator">
+<meta property="og:title" content="Reptile Substrate Calculator — Keeper's Reference">
+<meta property="og:description" content="How deep, how many bags, and which substrate type. Species-specific recommendations sourced from husbandry literature.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://keepersref.com/reptile-substrate-calculator">
+<meta name="theme-color" content="#1C1610">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..900;1,8..60,300..900&family=Courier+Prime:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark: #1C1610;
+    --ink: #1C1610;
+    --ink-mid: #3D3020;
+    --ink-fade: #7E7468;
+    --ink-muted: #9E9488;
+    --rust: #B85C38;
+    --rust-mid: #9B4A2A;
+    --rust-light: #E8D4C8;
+    --sand: #D4C8B8;
+    --cream: #F6F1E7;
+    --paper: #EDE6D4;
+    --paper-dark: #E4DDD0;
+    --rule: #D4C8B8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  .site-header { background: var(--dark); }
+  .header-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 11px 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  .site-wordmark {
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 1rem;
+    color: #EDE6D8;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .site-wordmark span { font-style: italic; color: #7A6F5E; }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .nav-link {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: #5A5040;
+    text-decoration: none;
+    padding: 4px 8px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .nav-link:hover { color: #A0917E; }
+  .nav-link.active { color: #D4C8B8; }
+  .nav-link.coming { color: #3A3028; cursor: default; }
+  .nav-sep {
+    color: #3A3028;
+    font-size: 10px;
+    font-family: 'Courier Prime', monospace;
+  }
+
+  /* ── Page wrap ── */
+  .page-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2.25rem 1.25rem 4rem;
+  }
+
+  /* ── Page header ── */
+  .page-header {
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 1.75rem;
+  }
+  .page-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 0.4rem;
+  }
+  h1 {
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+  .page-intro {
+    font-size: 0.9rem;
+    color: var(--ink-fade);
+    font-style: italic;
+    line-height: 1.6;
+    max-width: 560px;
+  }
+
+  /* ── Form card ── */
+  .form-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--rust);
+    border-radius: 2px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .form-section-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .form-row {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .form-row.cols-2 { grid-template-columns: 1fr 1fr; }
+  .form-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .form-row.cols-2-1 { grid-template-columns: 2fr 1fr; }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+  label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-mid);
+  }
+  label .label-note {
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--ink-fade);
+    font-size: 9px;
+  }
+
+  select, input[type="number"] {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 0.9rem;
+    color: var(--ink);
+    background: var(--cream);
+    border: 1px solid var(--sand);
+    border-radius: 2px;
+    padding: 8px 10px;
+    width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  select:focus, input[type="number"]:focus {
+    outline: none;
+    border-color: var(--rust);
+  }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%239E9488'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 28px;
+  }
+
+  /* Unit toggle */
+  .unit-toggle {
+    display: flex;
+    border: 1px solid var(--sand);
+    border-radius: 2px;
+    overflow: hidden;
+    width: fit-content;
+    margin-bottom: 1.25rem;
+  }
+  .unit-btn {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    padding: 6px 14px;
+    border: none;
+    cursor: pointer;
+    background: var(--cream);
+    color: var(--ink-muted);
+    transition: background 0.15s, color 0.15s;
+  }
+  .unit-btn.active {
+    background: var(--dark);
+    color: #D4C8B8;
+  }
+
+  /* Depth recommendation */
+  .depth-rec {
+    display: none;
+    margin-top: 4px;
+    font-family: 'Courier Prime', monospace;
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    color: var(--rust);
+    line-height: 1.5;
+  }
+  .depth-rec.visible { display: block; }
+
+  /* Calculate button */
+  .calc-btn {
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--dark);
+    color: #D4C8B8;
+    border: none;
+    border-radius: 2px;
+    padding: 12px 28px;
+    cursor: pointer;
+    transition: background 0.15s;
+    margin-top: 0.25rem;
+  }
+  .calc-btn:hover { background: var(--rust); }
+
+  /* ── Results ── */
+  .results-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--dark);
+    border-radius: 2px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    display: none;
+  }
+  .results-card.visible { display: block; }
+
+  .results-heading {
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 1.25rem;
+    color: var(--ink);
+  }
+
+  .volume-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 1.25rem;
+  }
+  .volume-cell {
+    background: var(--paper-dark);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 0.85rem 0.75rem;
+    text-align: center;
+  }
+  .volume-value {
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 1.4rem;
+    color: var(--rust);
+    display: block;
+    line-height: 1.1;
+  }
+  .volume-unit {
+    font-family: 'Courier Prime', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    display: block;
+    margin-top: 3px;
+  }
+
+  .bags-result {
+    background: var(--dark);
+    border-radius: 2px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+  .bags-count {
+    font-family: 'IM Fell English', Georgia, serif;
+    font-size: 2.4rem;
+    color: var(--rust);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .bags-text { flex: 1; min-width: 160px; }
+  .bags-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: #A0917E;
+    line-height: 1.4;
+  }
+  .bags-note {
+    font-family: 'Courier Prime', monospace;
+    font-size: 9px;
+    color: #4A4036;
+    margin-top: 5px;
+    line-height: 1.5;
+  }
+
+  /* Species notes */
+  .species-notes {
+    display: none;
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+  .species-notes.visible { display: block; }
+  .notes-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 0.6rem;
+  }
+  .notes-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .notes-cell {
+    background: var(--paper-dark);
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    padding: 0.75rem;
+  }
+  .notes-cell-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .notes-cell-label.rec { color: var(--rust); }
+  .notes-cell-label.avoid { color: var(--ink-muted); }
+  .notes-cell p {
+    font-size: 0.8rem;
+    color: var(--ink-mid);
+    line-height: 1.55;
+  }
+
+  /* Source note */
+  .source-note {
+    font-family: 'Courier Prime', monospace;
+    font-size: 9px;
+    color: var(--ink-muted);
+    line-height: 1.65;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  /* ── Footer ── */
+  .site-footer { background: var(--dark); }
+  .footer-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .footer-inner p {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    color: #4A4036;
+    letter-spacing: 0.06em;
+  }
+
+  @media (max-width: 560px) {
+    .form-row.cols-2,
+    .form-row.cols-3,
+    .form-row.cols-2-1 { grid-template-columns: 1fr; }
+    .volume-grid { grid-template-columns: repeat(2, 1fr); }
+    .notes-row { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="site-wordmark">Keeper<span>'s Reference</span></a>
+    <nav class="nav-links">
+      <a href="/reptile-enclosure-calculator" class="nav-link">Enclosure</a>
+      <span class="nav-sep">/</span>
+      <a href="/reptile-feeding-calculator" class="nav-link">Feeding</a>
+      <span class="nav-sep">/</span>
+      <a href="/reptile-substrate-calculator" class="nav-link active">Substrate</a>
+      <span class="nav-sep">/</span>
+      <span class="nav-link coming">Electricity — soon</span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="page-wrap">
+
+    <div class="page-header">
+      <div class="page-label">Calculator · Substrate</div>
+      <h1>Substrate Depth<br>&amp; Volume</h1>
+      <p class="page-intro">Enter your enclosure dimensions and select a species to get depth recommendations, total volume, and bag count — with a 10% buffer built in. Adjust the depth freely for your setup.</p>
+    </div>
+
+    <div class="form-card">
+      <div class="form-section-label">Enclosure &amp; substrate</div>
+
+      <div class="unit-toggle">
+        <button class="unit-btn active" data-unit="in" onclick="setUnit('in')">Inches</button>
+        <button class="unit-btn" data-unit="cm" onclick="setUnit('cm')">Centimetres</button>
+      </div>
+
+      <div class="form-row cols-2">
+        <div class="form-group">
+          <label for="species">Species <span class="label-note">— optional, loads depth rec</span></label>
+          <select id="species" onchange="onSpeciesChange()">
+            <option value="">— Select species —</option>
+            <option value="ball_python">Ball Python</option>
+            <option value="boa">Boa Constrictor (Red-tailed)</option>
+            <option value="corn_snake">Corn Snake</option>
+            <option value="king_snake">King / Milk Snake</option>
+            <option value="kenyan_sand_boa">Kenyan Sand Boa</option>
+            <option value="western_hognose">Western Hognose Snake</option>
+            <option value="bearded_dragon">Bearded Dragon</option>
+            <option value="blue_tongue_skink">Blue-tongued Skink</option>
+            <option value="crested_gecko">Crested Gecko</option>
+            <option value="leopard_gecko">Leopard Gecko</option>
+            <option value="veiled_chameleon">Veiled Chameleon</option>
+            <option value="green_iguana">Green Iguana</option>
+            <option value="ackie_monitor">Ackie Monitor</option>
+            <option value="savannah_monitor">Savannah Monitor</option>
+            <option value="tegu">Argentine B&amp;W Tegu</option>
+            <option value="russian_tortoise">Russian Tortoise</option>
+            <option value="hermanns_tortoise">Hermann's Tortoise</option>
+            <option value="sulcata_tortoise">Sulcata Tortoise</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="substrate_type">Substrate type</label>
+          <select id="substrate_type" onchange="onSubstrateChange()">
+            <option value="coco_coir">Coconut Coir</option>
+            <option value="cypress">Cypress Mulch</option>
+            <option value="topsoil">Topsoil (additive-free)</option>
+            <option value="play_sand">Play Sand</option>
+            <option value="aspen">Aspen Bedding</option>
+            <option value="excavator">Excavator Clay</option>
+            <option value="bioactive">Bioactive Mix (ABG-style)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row cols-3">
+        <div class="form-group">
+          <label for="enc_length">Length <span id="unit_label_l">(inches)</span></label>
+          <input type="number" id="enc_length" min="1" step="0.5" placeholder="48">
+        </div>
+        <div class="form-group">
+          <label for="enc_width">Width <span id="unit_label_w">(inches)</span></label>
+          <input type="number" id="enc_width" min="1" step="0.5" placeholder="24">
+        </div>
+        <div class="form-group">
+          <label for="depth">Depth <span id="unit_label_d">(inches)</span></label>
+          <input type="number" id="depth" min="0.5" step="0.5" placeholder="4">
+          <span class="depth-rec" id="depth_rec"></span>
+        </div>
+      </div>
+
+      <div class="form-row cols-2-1">
+        <div class="form-group">
+          <label for="pkg_size">Package size</label>
+          <select id="pkg_size"></select>
+        </div>
+        <div></div>
+      </div>
+
+      <button class="calc-btn" onclick="calculate()">Calculate volume →</button>
+    </div>
+
+    <div class="results-card" id="results">
+      <div class="results-heading">Volume needed</div>
+
+      <div class="volume-grid">
+        <div class="volume-cell">
+          <span class="volume-value" id="res_liters">—</span>
+          <span class="volume-unit">litres</span>
+        </div>
+        <div class="volume-cell">
+          <span class="volume-value" id="res_quarts">—</span>
+          <span class="volume-unit">quarts</span>
+        </div>
+        <div class="volume-cell">
+          <span class="volume-value" id="res_cuft">—</span>
+          <span class="volume-unit">cu ft</span>
+        </div>
+        <div class="volume-cell">
+          <span class="volume-value" id="res_cubin">—</span>
+          <span class="volume-unit">cu in</span>
+        </div>
+      </div>
+
+      <div class="bags-result">
+        <span class="bags-count" id="res_bags">—</span>
+        <div class="bags-text">
+          <div class="bags-label" id="res_bags_label">bags needed</div>
+          <div class="bags-note" id="res_bags_note"></div>
+        </div>
+      </div>
+
+      <div class="species-notes" id="species_notes">
+        <div class="notes-label" id="species_notes_heading">Species notes</div>
+        <div class="notes-row">
+          <div class="notes-cell">
+            <div class="notes-cell-label rec">Recommended substrates</div>
+            <p id="notes_rec"></p>
+          </div>
+          <div class="notes-cell">
+            <div class="notes-cell-label avoid">Avoid</div>
+            <p id="notes_avoid"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="source-note" id="source_note_text"></div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>&copy; 2025 Keeper's Reference &middot; keepersref.com</p>
+    <p>Independent &middot; No brand affiliations</p>
+  </div>
+</footer>
+
+<script>
+// ── Species data ──────────────────────────────────────────────────────
+
+const SPECIES = {
+  ball_python: {
+    name: 'Ball Python',
+    depthIn: 6,
+    depthNote: 'Min. 4–6 in (10–15 cm) — deeper is better for thermoregulating burrows.',
+    rec: 'Coconut coir, cypress mulch, topsoil, or bioactive mix. Loose, lightly moist substrate supports natural burrowing behaviour.',
+    avoid: 'Cedar or pine shavings (phenols are toxic). Dry substrates that cause chronic dehydration.',
+    source: 'Stahl, S.J. (2013). Ball Python Care. Vet Clin Exot Anim. Burrowing behaviour is identified as the primary welfare driver for substrate depth selection.',
+  },
+  boa: {
+    name: 'Boa Constrictor',
+    depthIn: 6,
+    depthNote: 'Min. 4–6 in (10–15 cm).',
+    rec: 'Coconut coir, cypress mulch, topsoil, or bioactive mix. Slightly moist preferred.',
+    avoid: 'Cedar, pine, or any aromatic wood shavings. Overly dry substrates.',
+    source: 'Boa constrictor substrate guidance consistent across BSAVA Manual of Reptiles and keeper-literature consensus.',
+  },
+  corn_snake: {
+    name: 'Corn Snake',
+    depthIn: 4,
+    depthNote: 'Min. 3–4 in (8–10 cm) — corn snakes are active burrowers.',
+    rec: 'Aspen bedding is widely regarded as the benchmark substrate for corn snakes. Coconut coir and cypress mulch are also suitable.',
+    avoid: 'Cedar, pine (toxic). Excessively moist substrate promotes scale rot. Sand.',
+    source: 'Palika, L. (2010). Corn Snakes as Pets. Aspen bedding for corn snakes is near-universal across herpetological society care guides.',
+  },
+  king_snake: {
+    name: 'King / Milk Snake',
+    depthIn: 3,
+    depthNote: 'Min. 3–4 in (8–10 cm).',
+    rec: 'Aspen bedding, coconut coir, or cypress mulch.',
+    avoid: 'Cedar, pine. Persistently damp substrates.',
+    source: 'De Vosjoli, P. (1990). The General Care and Maintenance of Kingsnakes and Milk Snakes. Advanced Vivarium Systems.',
+  },
+  kenyan_sand_boa: {
+    name: 'Kenyan Sand Boa',
+    depthIn: 6,
+    depthNote: 'Min. 6 in (15 cm) — KSBs are obligate burrowers. 8–10 in is strongly preferred.',
+    rec: 'Dry aspen, coconut coir, or a 50:50 sand–coir mix. Species is adapted to semi-arid substrate.',
+    avoid: 'Damp or wet substrates (raises respiratory infection risk). Cypress mulch (retains too much moisture).',
+    source: 'McCurley, K. (2006). The Complete Kenyan Sand Boa. ECO Herpetological. Obligate burrowing is cited as the single most critical husbandry consideration.',
+  },
+  western_hognose: {
+    name: 'Western Hognose Snake',
+    depthIn: 6,
+    depthNote: 'Min. 6 in (15 cm) — active burrowers; insufficient depth causes stress.',
+    rec: 'Dry aspen, coconut coir, or a sandy loam mix. Slight aridity is preferred.',
+    avoid: 'Damp or wet substrates. High-moisture substrates such as cypress mulch in already-humid setups.',
+    source: 'Hognose burrowing behaviour documented by Platt (1969) in Herpetologica. Substrate depth requirements consistent across keeper literature.',
+  },
+  bearded_dragon: {
+    name: 'Bearded Dragon',
+    depthIn: 4,
+    depthNote: 'Min. 3–4 in (8–10 cm) for adults. Tile or slate is a valid non-particulate alternative.',
+    rec: 'For adults: 70:30 topsoil–play sand mix, or excavator clay. For juveniles under 6 months: non-particulate substrate (tile, slate, or paper towel) to eliminate impaction risk.',
+    avoid: 'Loose sand alone at any age (impaction risk). Walnut shell, gravel, or calcium sand.',
+    source: 'Doneley, B. (2006). Caring for the Bearded Dragon. Vet Clin Exot Anim 9(3):439–447. Impaction from loose substrate is identified as the primary substrate-related welfare risk in juveniles.',
+  },
+  blue_tongue_skink: {
+    name: 'Blue-tongued Skink',
+    depthIn: 6,
+    depthNote: 'Min. 6 in (15 cm) — BTS are active burrowers and use depth for thermoregulation.',
+    rec: 'Coconut coir, topsoil, cypress mulch, or a coir–topsoil bioactive mix. A slight humidity gradient is preferred.',
+    avoid: 'Heavily sand-based substrates. Excessively dry conditions. Cedar or pine shavings.',
+    source: 'BTS substrate requirements consistent across BSAVA Manual of Reptiles and Australasian keeper literature. Burrowing depth cited as a primary welfare consideration.',
+  },
+  crested_gecko: {
+    name: 'Crested Gecko',
+    depthIn: 2,
+    depthNote: 'Min. 2 in (5 cm). Cresties are arboreal; substrate primarily functions for humidity retention and bioactive culture.',
+    rec: 'Coconut coir or bioactive ABG mix. Substrate should hold moderate moisture without staying waterlogged.',
+    avoid: 'Dry substrates that cannot hold humidity. Loose, dusty substrates.',
+    source: 'McKeown, S. (2009). Crested Gecko husbandry. Humidity maintenance via substrate is consistent with ABG bioactive mix recommendations.',
+  },
+  leopard_gecko: {
+    name: 'Leopard Gecko',
+    depthIn: 3,
+    depthNote: 'Min. 2–3 in (5–8 cm) for naturalistic setups. Tile or slate is an equally valid alternative.',
+    rec: 'For adults: excavator clay or a 60:40 excavator clay–play sand mix. Solid substrate (tile, slate) is equally valid.',
+    avoid: 'Loose sand alone at any age (impaction risk). Walnut shell, gravel, calcium sand.',
+    source: 'Tremper, R. (2009). Leopard Gecko: Your Happy, Healthy Pet. Impaction from loose substrate is well-documented; excavator clay in naturalistic setups cited by Lemm (2006).',
+  },
+  veiled_chameleon: {
+    name: 'Veiled Chameleon',
+    depthIn: 2,
+    depthNote: 'Min. 2 in (5 cm). Chameleons are arboreal; substrate is secondary to ventilation and climbing structure. Females require 12+ in of moist sand-soil for egg deposition.',
+    rec: 'Coconut coir or bioactive mix. For gravid females: add a separate laying bin with 12+ in of moist 50:50 sand–topsoil.',
+    avoid: 'Loose, dusty substrates. Substrate that cannot hold humidity at the base of the enclosure.',
+    source: 'Ferguson, G.W. et al. (2003). Chameleon husbandry. BSAVA Manual of Reptiles notes egg-laying substrate depth requirements for female veileds.',
+  },
+  green_iguana: {
+    name: 'Green Iguana',
+    depthIn: 4,
+    depthNote: 'Min. 4–6 in (10–15 cm). Substrate is less critical than thermal gradient, UV provision, and vertical space.',
+    rec: 'Coconut coir, topsoil, or cypress mulch. Paper towel or reptile carpet are also acceptable.',
+    avoid: 'Cedar, pine. Gravel or substrate with large particulate.',
+    source: 'De Vosjoli, P. (1992). The Green Iguana Manual. Advanced Vivarium Systems. General substrate guidance consistent with BSAVA recommendations.',
+  },
+  ackie_monitor: {
+    name: 'Ackie Monitor',
+    depthIn: 12,
+    depthNote: 'Min. 12 in (30 cm) — ackies are dedicated burrowers. 18–24 in is strongly preferred and considered best practice.',
+    rec: 'Sandy loam (70:30 topsoil–play sand), coconut coir–topsoil mix, or excavator clay. Substrate must be deep and firm enough to hold burrow tunnels.',
+    avoid: 'Pure sand (collapses; no tunnel integrity). Cedar or pine.',
+    source: 'Bennett, D. (2000). Australasian Monitors in Captivity. Viper Press. Burrowing depth is cited as the single most welfare-critical substrate parameter for ackies.',
+  },
+  savannah_monitor: {
+    name: 'Savannah Monitor',
+    depthIn: 24,
+    depthNote: 'Min. 24 in (60 cm) — an absolute welfare requirement. Animals denied burrowing depth show stereotypic behaviours and elevated stress indicators.',
+    rec: 'Topsoil, bioactive coir–topsoil mix, or excavator clay. Substrate must hold burrow tunnels without collapsing.',
+    avoid: 'Newspaper or paper towel as primary substrate. Pure sand. Any depth under 12 in, even short-term.',
+    source: 'Bennett, D. (1998). Monitor Lizards: Natural History, Biology & Husbandry. Chimaira. Burrowing depth requirements also supported by Pianka et al. (2004) and welfare literature on Varanus exanthematicus.',
+  },
+  tegu: {
+    name: 'Argentine B&W Tegu',
+    depthIn: 12,
+    depthNote: 'Min. 12–18 in (30–46 cm). Tegus are powerful burrowers and require depth for brumation.',
+    rec: 'Topsoil, coconut coir, cypress mulch, or a bioactive mix. Substrate must hold burrow tunnels.',
+    avoid: 'Cedar, pine. Excessively dry or excessively wet substrate.',
+    source: 'Salvator merianae burrowing and brumation behaviour documented across keeper literature and USARK/herpetological society care guides.',
+  },
+  russian_tortoise: {
+    name: 'Russian Tortoise',
+    depthIn: 6,
+    depthNote: 'Min. 6–8 in (15–20 cm). Russian tortoises are obligate burrowers; denying depth is a direct welfare issue.',
+    rec: 'Excavator clay, 50:50 topsoil–play sand, or sandy loam. Substrate must be firm enough to hold burrow tunnels.',
+    avoid: 'Damp or humid substrates (species is arid-adapted). Loose sand alone. Coconut coir alone (retains too much moisture).',
+    source: 'Highfield, A.C. (1996). Practical Encyclopedia of Keeping and Breeding Tortoises. Carapace Press. Burrowing behaviour and substrate depth requirements discussed at length.',
+  },
+  hermanns_tortoise: {
+    name: "Hermann's Tortoise",
+    depthIn: 4,
+    depthNote: 'Min. 4–6 in (10–15 cm).',
+    rec: 'Topsoil–coir mix, play sand–topsoil mix, or a dry bark substrate blend. Moderate aridity preferred.',
+    avoid: 'Persistently damp substrates. Cedar, pine.',
+    source: "Highfield, A.C. (1996). Practical Encyclopedia. Mediterranean tortoise husbandry consensus from the Tortoise Trust.",
+  },
+  sulcata_tortoise: {
+    name: 'Sulcata Tortoise',
+    depthIn: 12,
+    depthNote: 'Min. 12–18 in (30–46 cm) indoors. Outdoor enclosures should allow 36 in+ to accommodate full burrow systems.',
+    rec: 'Excavator clay, sandy loam (topsoil–play sand mix), or dry topsoil. Must be firm enough to hold tunnels.',
+    avoid: 'Damp substrates of any kind (sulcatas are arid savannah animals). Coconut coir alone. Pure sand.',
+    source: 'Highfield, A.C. (1996); Bartlett, R.D. & P. (1996). Tortoises. Barron\'s. Burrowing for thermoregulation is critical to sulcata welfare and is well-documented.',
+  },
+};
+
+// ── Substrate data ────────────────────────────────────────────────────
+
+const SUBSTRATES = {
+  coco_coir: {
+    name: 'Coconut Coir',
+    unit: 'brick/bag',
+    packages: [
+      { name: '10-qt brick (~9.5 L expanded)', liters: 9.5 },
+      { name: '25-qt brick (~23.7 L expanded)', liters: 23.7 },
+      { name: '72-qt compressed block (~68 L expanded)', liters: 68.1 },
+    ],
+    note: null,
+  },
+  cypress: {
+    name: 'Cypress Mulch',
+    unit: 'bag',
+    packages: [
+      { name: '8-qt bag (~7.6 L)', liters: 7.6 },
+      { name: '24-qt bag (~22.7 L)', liters: 22.7 },
+      { name: '2 cu ft bag (~56.6 L)', liters: 56.6 },
+    ],
+    note: null,
+  },
+  topsoil: {
+    name: 'Topsoil',
+    unit: 'bag',
+    packages: [
+      { name: '0.5 cu ft bag (~14.2 L)', liters: 14.2 },
+      { name: '1 cu ft bag (~28.3 L)', liters: 28.3 },
+      { name: '1.5 cu ft bag (~42.5 L)', liters: 42.5 },
+    ],
+    note: null,
+  },
+  play_sand: {
+    name: 'Play Sand',
+    unit: 'bag',
+    packages: [
+      { name: '50 lb bag (~18.9 L)', liters: 18.9 },
+      { name: '100 lb bag (~37.9 L)', liters: 37.9 },
+    ],
+    note: null,
+  },
+  aspen: {
+    name: 'Aspen Bedding',
+    unit: 'bag',
+    packages: [
+      { name: '8-qt bag (~7.6 L)', liters: 7.6 },
+      { name: '26-qt bag (~24.6 L)', liters: 24.6 },
+      { name: '56-qt bag (~53 L)', liters: 53.0 },
+    ],
+    note: null,
+  },
+  excavator: {
+    name: 'Excavator Clay',
+    unit: 'bag',
+    packages: [
+      { name: '2 lb bag (~0.9 L)', liters: 0.9 },
+      { name: '10 lb bag (~4.5 L)', liters: 4.5 },
+      { name: '25 lb bag (~11.3 L)', liters: 11.3 },
+    ],
+    note: 'Excavator clay volumes are approximate — bags are sold by weight and settled volume varies.',
+  },
+  bioactive: {
+    name: 'Bioactive Mix (ABG-style)',
+    unit: 'bag',
+    packages: [
+      { name: '8-qt bag (~7.6 L)', liters: 7.6 },
+      { name: '24-qt bag (~22.7 L)', liters: 22.7 },
+      { name: '2 cu ft bag (~56.6 L)', liters: 56.6 },
+    ],
+    note: null,
+  },
+};
+
+// ── State ─────────────────────────────────────────────────────────────
+
+let currentUnit = 'in';
+
+// ── Unit toggle ───────────────────────────────────────────────────────
+
+function setUnit(unit) {
+  const oldUnit = currentUnit;
+  currentUnit = unit;
+
+  document.querySelectorAll('.unit-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.unit === unit);
+  });
+
+  const labelIn = unit === 'in' ? '(inches)' : '(cm)';
+  document.getElementById('unit_label_l').textContent = labelIn;
+  document.getElementById('unit_label_w').textContent = labelIn;
+  document.getElementById('unit_label_d').textContent = labelIn;
+
+  // Convert any existing dimension values
+  ['enc_length', 'enc_width', 'depth'].forEach(id => {
+    const el = document.getElementById(id);
+    const val = parseFloat(el.value);
+    if (!isNaN(val) && val > 0) {
+      if (unit === 'cm' && oldUnit === 'in') {
+        el.value = Math.round(val * 2.54 * 10) / 10;
+      } else if (unit === 'in' && oldUnit === 'cm') {
+        el.value = Math.round(val / 2.54 * 10) / 10;
+      }
+    }
+  });
+
+  // Refresh depth recommendation text (not the value — user may have customised)
+  const speciesKey = document.getElementById('species').value;
+  if (speciesKey) {
+    const sp = SPECIES[speciesKey];
+    const displayDepth = unit === 'in' ? sp.depthIn : Math.round(sp.depthIn * 2.54);
+    const rec = document.getElementById('depth_rec');
+    rec.textContent = `Recommended minimum: ${displayDepth} ${unit} — ${sp.depthNote}`;
+  }
+}
+
+// ── Species change ────────────────────────────────────────────────────
+
+function onSpeciesChange() {
+  const speciesKey = document.getElementById('species').value;
+  const rec = document.getElementById('depth_rec');
+  const depthInput = document.getElementById('depth');
+
+  if (!speciesKey) {
+    rec.textContent = '';
+    rec.classList.remove('visible');
+    return;
+  }
+
+  const sp = SPECIES[speciesKey];
+  const displayDepth = currentUnit === 'in' ? sp.depthIn : Math.round(sp.depthIn * 2.54);
+
+  rec.textContent = `Recommended minimum: ${displayDepth} ${currentUnit} — ${sp.depthNote}`;
+  rec.classList.add('visible');
+
+  // Auto-fill depth with species recommendation
+  depthInput.value = displayDepth;
+}
+
+// ── Substrate change ──────────────────────────────────────────────────
+
+function onSubstrateChange() {
+  const key = document.getElementById('substrate_type').value;
+  const sel = document.getElementById('pkg_size');
+  const sub = SUBSTRATES[key];
+  sel.innerHTML = '';
+  sub.packages.forEach((pkg, i) => {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = pkg.name;
+    sel.appendChild(opt);
+  });
+}
+
+// ── Calculate ─────────────────────────────────────────────────────────
+
+function calculate() {
+  const L = parseFloat(document.getElementById('enc_length').value);
+  const W = parseFloat(document.getElementById('enc_width').value);
+  const D = parseFloat(document.getElementById('depth').value);
+
+  if (!L || !W || !D || L <= 0 || W <= 0 || D <= 0) {
+    alert('Please enter length, width, and depth to calculate.');
+    return;
+  }
+
+  // Convert to inches
+  const toIn = currentUnit === 'in' ? 1 : 1 / 2.54;
+  const Li = L * toIn;
+  const Wi = W * toIn;
+  const Di = D * toIn;
+
+  const cubicInches = Li * Wi * Di;
+  const cubicFeet   = cubicInches / 1728;
+  const liters      = cubicInches * 0.016387064;
+  const quarts      = liters * 1.056688;
+
+  // Bags
+  const subKey  = document.getElementById('substrate_type').value;
+  const pkgIdx  = parseInt(document.getElementById('pkg_size').value);
+  const sub     = SUBSTRATES[subKey];
+  const pkg     = sub.packages[pkgIdx];
+
+  const litersBuffered = liters * 1.1;
+  const bagsNeeded     = Math.ceil(litersBuffered / pkg.liters);
+
+  // Populate volume cells
+  document.getElementById('res_liters').textContent = liters.toFixed(1);
+  document.getElementById('res_quarts').textContent = quarts.toFixed(1);
+  document.getElementById('res_cuft').textContent   = cubicFeet.toFixed(2);
+  document.getElementById('res_cubin').textContent  = Math.round(cubicInches);
+
+  // Bags result
+  document.getElementById('res_bags').textContent = bagsNeeded;
+  document.getElementById('res_bags_label').textContent = `× ${pkg.name}`;
+
+  let bagNote = `Volume with 10% buffer: ${litersBuffered.toFixed(1)} L — round up if you're close.`;
+  if (sub.note) bagNote += ` ${sub.note}`;
+  document.getElementById('res_bags_note').textContent = bagNote;
+
+  // Species notes
+  const speciesKey      = document.getElementById('species').value;
+  const speciesNotesEl  = document.getElementById('species_notes');
+
+  if (speciesKey) {
+    const sp = SPECIES[speciesKey];
+    document.getElementById('species_notes_heading').textContent = `${sp.name} — substrate notes`;
+    document.getElementById('notes_rec').textContent   = sp.rec;
+    document.getElementById('notes_avoid').textContent = sp.avoid;
+    document.getElementById('source_note_text').innerHTML =
+      `<strong>Source:</strong> ${sp.source}`;
+    speciesNotesEl.classList.add('visible');
+  } else {
+    speciesNotesEl.classList.remove('visible');
+    document.getElementById('source_note_text').innerHTML = '';
+  }
+
+  const card = document.getElementById('results');
+  card.classList.add('visible');
+  card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ── Init ──────────────────────────────────────────────────────────────
+
+onSubstrateChange();
+</script>
+
+</body>
+</html>

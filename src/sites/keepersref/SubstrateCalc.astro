@@ -1,0 +1,88 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import GearPicks from '../../components/GearPicks.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import Updated from '../../components/Updated.astro';
+import raw from './data/keepers.json';
+import { SPECIES } from './data/species';
+import type { Route } from '../../lib/types';
+interface Props { route: Route }
+const { route } = Astro.props;
+const subs = raw.substrateSpecies as Record<string, { name: string; depthIn: number; depthNote: string; rec: string; avoid: string; source: string }>;
+// Care-sheet keys that differ from the substrate table's keys.
+const alias: Record<string, string> = { boa_constrictor: 'boa', hognose: 'western_hognose', chameleon_veiled: 'veiled_chameleon', monitor_savannah: 'savannah_monitor', sulcata: 'sulcata_tortoise' };
+const slugOf = Object.fromEntries(SPECIES.map((s) => [alias[s.key] ?? s.key, s.slug]));
+const data = { species: Object.fromEntries(Object.entries(subs).map(([k, v]) => [k, { ...v, slug: slugOf[k] ?? null }])), alias, substrates: raw.substrates };
+const sorted = Object.entries(subs).sort((a, b) => a[1].name.localeCompare(b[1].name));
+---
+<div class="wrap page-head">
+  <Crumbs crumb={route.crumb} />
+  <p class="eyebrow">Calculator · No. III</p>
+  <h1>{route.h1}</h1>
+  <p class="lede">How many liters, and how many bags or bricks, to fill your enclosure to the depth your species needs to dig and hold humidity.</p>
+</div>
+<div class="wrap calc-layout">
+  <form class="calc" id="sub-form" novalidate>
+    <script type="application/json" id="kr-data" set:html={JSON.stringify(data)} />
+    <fieldset>
+      <legend>Step 1 · Species (optional)</legend>
+      <div class="field">
+        <label for="species">Species</label>
+        <select id="species" name="species">
+          <option value="">Skip, I know my depth</option>
+          {sorted.map(([k, v]) => <option value={k}>{v.name}</option>)}
+        </select>
+        <small>Sets a recommended depth.</small>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Step 2 · Enclosure floor and depth</legend>
+      <div class="seg mb-sm" role="radiogroup" aria-label="Units">
+        <label><input type="radio" name="unit" value="in" checked /><span>inches</span></label>
+        <label><input type="radio" name="unit" value="cm" /><span>cm</span></label>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="L">Length</label><input id="L" type="number" min="1" value="48" inputmode="decimal" /></div>
+        <div class="field"><label for="W">Depth</label><input id="W" type="number" min="1" value="24" inputmode="decimal" /></div>
+        <div class="field"><label for="D">Substrate</label><input id="D" type="number" min="0.5" step="0.5" value="4" inputmode="decimal" /></div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Step 3 · Product</legend>
+      <div class="row2">
+        <div class="field"><label for="type">Substrate</label><select id="type">{Object.entries(raw.substrates).map(([k, v]) => <option value={k}>{(v as { name: string }).name}</option>)}</select></div>
+        <div class="field"><label for="pkg">Package</label><select id="pkg"></select></div>
+      </div>
+    </fieldset>
+    <button class="btn" type="submit">Calculate substrate</button>
+  </form>
+  <section class="result" id="result" data-empty aria-live="polite">
+    <div class="result-empty">Enter your enclosure to see how much substrate to buy.</div>
+    <div class="result-body">
+      <div class="headline"><span class="k">You need</span><div class="v" id="r-bags"></div><p id="r-bagnote"></p></div>
+      <div class="stats">
+        <div class="stat"><span class="k">Liters</span><span class="v" id="r-l"></span></div>
+        <div class="stat"><span class="k">Quarts</span><span class="v" id="r-q"></span></div>
+        <div class="stat"><span class="k">Cubic feet</span><span class="v" id="r-cf"></span></div>
+      </div>
+      <div id="r-species"></div>
+    </div>
+  </section>
+</div>
+<div class="narrow">
+  <AdSlot slot="tool-below" />
+  <GearPicks title="Substrates and tools" items={[
+    { name: 'Compressed coconut coir bricks', why: 'Cheapest by volume; expands with water and holds humidity.', query: 'coconut coir brick reptile' },
+    { name: 'Cypress mulch', why: 'Holds moisture for ball pythons, boas and tropical species.', query: 'cypress mulch reptile bedding' },
+    { name: 'Bioactive substrate mix', why: 'Soil, bark and charcoal blend for planted, self-cleaning setups.', query: 'bioactive reptile substrate mix' },
+    { name: 'Excavator clay', why: 'Holds burrow shapes for uromastyx, monitors and other diggers.', query: 'excavator clay reptile' },
+  ]} />
+  <Faq items={[
+    { q: 'Why add 10% to the volume?', a: 'Loose substrate settles once it is pressed down and moistened. The calculator adds a 10% buffer so you are not short a bag.' },
+    { q: 'What substrate should I avoid?', a: 'Cedar and pine shavings release aromatic oils (phenols) that irritate reptiles. Avoid calcium sand and walnut shell as well; neither holds a burrow or humidity well.' },
+  ]} />
+  <Sources sources={[{ label: 'Species depth guidance as cited per species in the results (veterinary literature, field studies and keeper references).' }, { label: 'ReptiFiles species care guides.', url: 'https://reptifiles.com/' }]} method="Volume = length × depth × substrate depth. Cubic inches × 0.016387 = liters. Bags = (liters × 1.1) ÷ package volume, rounded up." />
+  <Updated />
+</div>

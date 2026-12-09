@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free flock feed calculator for backyard chickens and poultry. Get daily, weekly, and monthly feed consumption and cost estimates by bird type, age, and production stage.">
+  <title>Flock Feed Calculator — Backyard Provisioner</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .cost-input-row {
+      display: flex;
+      gap: var(--sp-sm);
+      align-items: flex-end;
+    }
+    .cost-input-row .field-group { flex: 1; }
+    .cost-input-row .field-group:last-child { flex: 0 0 80px; }
+
+    .feed-bar-wrap {
+      background: var(--straw);
+      border-radius: var(--radius);
+      height: 10px;
+      overflow: hidden;
+    }
+    .feed-bar {
+      height: 100%;
+      background: var(--sage);
+      border-radius: var(--radius);
+    }
+
+    .cost-highlight {
+      background: var(--straw);
+      border: 1px solid var(--sage-light);
+      border-radius: var(--radius);
+      padding: var(--sp-md);
+      text-align: center;
+    }
+    .cost-highlight__value {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--umber);
+      line-height: 1;
+    }
+    .cost-highlight__label {
+      font-size: 0.68rem;
+      letter-spacing: var(--track-wider);
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-top: var(--sp-xs);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="accent-bar"></div>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="index.html" class="site-logo">
+        <span class="site-logo__name">Backyard Provisioner</span>
+        <span class="site-logo__tagline">Small-Scale Food Production Reference</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Tools</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-content">
+
+    <div class="page-hero">
+      <p class="page-hero__label">Flock Reference Tool</p>
+      <h1 class="page-hero__title">Flock Feed Calculator</h1>
+      <p class="page-hero__desc">Calculate daily, weekly, and monthly feed consumption for your flock — and estimate monthly feed cost based on your local bag price. Based on USDA and university extension service feed consumption data.</p>
+    </div>
+
+    <div class="calc-layout">
+
+      <section class="calc-section" aria-labelledby="s1-head">
+        <div class="calc-section__head" id="s1-head">Step 1 — Flock Composition</div>
+        <div class="calc-section__body">
+          <div class="field-group">
+            <label for="flock-size">Number of Birds</label>
+            <input type="number" id="flock-size" min="1" step="1" placeholder="e.g. 6">
+          </div>
+
+          <div class="field-group">
+            <label>Bird Type</label>
+            <div class="radio-group" role="radiogroup" aria-label="Bird type">
+              <div class="radio-option">
+                <input type="radio" name="bird-type" id="bt-layer" value="layer" checked>
+                <label for="bt-layer">Laying Hen<br><small style="font-size:0.62em;letter-spacing:0">Standard size</small></label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="bird-type" id="bt-bantam" value="bantam">
+                <label for="bt-bantam">Bantam Hen<br><small style="font-size:0.62em;letter-spacing:0">Small breed</small></label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="bird-type" id="bt-heavy" value="heavy">
+                <label for="bt-heavy">Heavy Breed<br><small style="font-size:0.62em;letter-spacing:0">Brahma, Jersey Giant</small></label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="bird-type" id="bt-rooster" value="rooster">
+                <label for="bt-rooster">Rooster<br><small style="font-size:0.62em;letter-spacing:0">Standard</small></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Age / Production Stage</label>
+            <div class="radio-group" role="radiogroup" aria-label="Age and stage">
+              <div class="radio-option">
+                <input type="radio" name="stage" id="st-chick" value="chick">
+                <label for="st-chick">Chicks<br><small style="font-size:0.62em;letter-spacing:0">0 – 8 weeks</small></label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="stage" id="st-pullet" value="pullet">
+                <label for="st-pullet">Pullets<br><small style="font-size:0.62em;letter-spacing:0">8 – 20 weeks</small></label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="stage" id="st-adult" value="adult" checked>
+                <label for="st-adult">Adult Laying<br><small style="font-size:0.62em;letter-spacing:0">20+ weeks</small></label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="stage" id="st-molt" value="molt">
+                <label for="st-molt">Molting<br><small style="font-size:0.62em;letter-spacing:0">Increased protein need</small></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="calc-section" aria-labelledby="s2-head">
+        <div class="calc-section__head" id="s2-head">Step 2 — Feed Price (Optional)</div>
+        <div class="calc-section__body">
+          <div class="cost-input-row">
+            <div class="field-group">
+              <label for="bag-price">Price per bag ($)</label>
+              <input type="number" id="bag-price" min="0" step="0.01" placeholder="e.g. 22.99">
+            </div>
+            <div class="field-group">
+              <label for="bag-lbs">Bag size (lbs)</label>
+              <input type="number" id="bag-lbs" min="1" step="1" placeholder="50" value="50">
+            </div>
+          </div>
+          <p class="section-hint">Leave blank to skip cost estimate.</p>
+        </div>
+      </section>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-calculate" type="button">Calculate Feed Needs</button>
+        <button class="btn btn-secondary" id="btn-reset" type="button">Reset</button>
+      </div>
+
+      <section class="results-panel hidden" id="results-panel" aria-live="polite">
+        <div class="results-panel__head">Results — Feed Consumption</div>
+        <div class="results-panel__body">
+
+          <div class="metric-primary">
+            <div>
+              <span class="metric-primary__value" id="res-daily-lbs">—</span>
+              <span class="metric-primary__unit">lbs/day</span>
+            </div>
+            <div class="metric-primary__label">Daily Feed Consumption</div>
+          </div>
+
+          <div>
+            <div class="result-row">
+              <span class="result-row__label">Per bird per day</span>
+              <span class="result-row__value" id="res-per-bird">—</span>
+            </div>
+            <div class="result-row">
+              <span class="result-row__label">Weekly total</span>
+              <span class="result-row__value" id="res-weekly">—</span>
+            </div>
+            <div class="result-row">
+              <span class="result-row__label">Monthly total (30 days)</span>
+              <span class="result-row__value" id="res-monthly">—</span>
+            </div>
+            <div class="result-row">
+              <span class="result-row__label">Annual total</span>
+              <span class="result-row__value" id="res-annual">—</span>
+            </div>
+            <div class="result-row">
+              <span class="result-row__label">50 lb bags per month</span>
+              <span class="result-row__value" id="res-bags">—</span>
+            </div>
+          </div>
+
+          <div class="cost-highlight" id="cost-section" style="display:none">
+            <div class="cost-highlight__value" id="res-monthly-cost">—</div>
+            <div class="cost-highlight__label">Estimated Monthly Feed Cost</div>
+          </div>
+
+          <div class="info-card" id="stage-note"></div>
+
+          <div class="method-note">
+            <strong>Methodology:</strong> Feed consumption per bird per day: Laying hen = 0.25 lbs (4 oz), Bantam = 0.10 lbs, Heavy breed = 0.33 lbs, Rooster = 0.28 lbs. Stage adjustments: Chick (0–8 wks) = 0.04 lbs, growing pullet (8–20 wks) = 0.15 lbs, molting hen = 0.28 lbs (increased protein demand). Sources: University of Kentucky Cooperative Extension Service (ASC-187); Poultry Production (Ensminger, 1992); USDA Agricultural Handbook No. 8-5.
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__name">Backyard Provisioner</div>
+      <div class="site-footer__attribution">
+        A <a href="https://stratavitae.com" target="_blank" rel="noopener">Strata Vitae</a> Reference Site
+      </div>
+      <p class="site-footer__disclaimer">
+        All calculations are based on published university extension service guidelines and USDA feed consumption data. Actual consumption varies with breed, season, foraging access, and management.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // lbs per bird per day
+    const FEED_RATES = {
+      layer:   { chick: 0.04, pullet: 0.15, adult: 0.25, molt: 0.28 },
+      bantam:  { chick: 0.02, pullet: 0.07, adult: 0.10, molt: 0.12 },
+      heavy:   { chick: 0.05, pullet: 0.18, adult: 0.33, molt: 0.36 },
+      rooster: { chick: 0.04, pullet: 0.16, adult: 0.28, molt: 0.28 },
+    };
+
+    const STAGE_NOTES = {
+      chick:  'Chicks need chick starter (18–20% protein). Feed free-choice; consumption will grow rapidly week by week.',
+      pullet: 'Growing pullets need grower feed (15–17% protein). Switch to layer feed at ~18–20 weeks or when first egg appears.',
+      adult:  'Laying hens need layer feed (16–18% protein) with calcium for strong shells. Offer crushed oyster shell free-choice as a supplement.',
+      molt:   'Molting birds benefit from higher protein (18–20%) to support feather regrowth. Reduce or eliminate oyster shell during molt.',
+    };
+
+    document.getElementById('btn-calculate').addEventListener('click', calculate);
+    document.getElementById('btn-reset').addEventListener('click', reset);
+
+    function calculate() {
+      const n        = parseInt(document.getElementById('flock-size').value);
+      const type     = document.querySelector('input[name="bird-type"]:checked').value;
+      const stage    = document.querySelector('input[name="stage"]:checked').value;
+      const bagPrice = parseFloat(document.getElementById('bag-price').value);
+      const bagLbs   = parseFloat(document.getElementById('bag-lbs').value) || 50;
+
+      if (isNaN(n) || n < 1) return;
+
+      const perBirdDay = FEED_RATES[type][stage];
+      const dailyLbs   = perBirdDay * n;
+      const weeklyLbs  = dailyLbs * 7;
+      const monthlyLbs = dailyLbs * 30;
+      const annualLbs  = dailyLbs * 365;
+      const bagsPerMonth = monthlyLbs / bagLbs;
+
+      document.getElementById('res-daily-lbs').textContent = dailyLbs.toFixed(2);
+      document.getElementById('res-per-bird').textContent  = perBirdDay.toFixed(2) + ' lbs';
+      document.getElementById('res-weekly').textContent    = weeklyLbs.toFixed(1) + ' lbs';
+      document.getElementById('res-monthly').textContent   = monthlyLbs.toFixed(1) + ' lbs';
+      document.getElementById('res-annual').textContent    = Math.round(annualLbs) + ' lbs';
+      document.getElementById('res-bags').textContent      = bagsPerMonth.toFixed(1) + ' bags (' + bagLbs + ' lb)';
+
+      // Cost
+      const costSection = document.getElementById('cost-section');
+      if (!isNaN(bagPrice) && bagPrice > 0) {
+        const pricePerLb     = bagPrice / bagLbs;
+        const monthlyCost    = monthlyLbs * pricePerLb;
+        document.getElementById('res-monthly-cost').textContent = '$' + monthlyCost.toFixed(2);
+        costSection.style.display = 'block';
+      } else {
+        costSection.style.display = 'none';
+      }
+
+      // Stage note
+      const stageNote = document.getElementById('stage-note');
+      stageNote.innerHTML = `<div class="info-card__title">Feed Type Note</div><p>${STAGE_NOTES[stage]}</p>`;
+
+      document.getElementById('results-panel').classList.remove('hidden');
+      document.getElementById('results-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function reset() {
+      document.getElementById('flock-size').value = '';
+      document.getElementById('bag-price').value  = '';
+      document.getElementById('bag-lbs').value    = '50';
+      document.getElementById('bt-layer').checked = true;
+      document.getElementById('st-adult').checked = true;
+      document.getElementById('results-panel').classList.add('hidden');
+    }
+  </script>
+
+</body>
+</html>

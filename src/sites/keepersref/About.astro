@@ -1,0 +1,25 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import Sources from '../../components/Sources.astro';
+import { CORE_SOURCES } from './data/copy';
+import { CONTACT_EMAIL } from '../../config/site';
+import type { Route } from '../../lib/types';
+interface Props { route: Route }
+const { route } = Astro.props;
+---
+<div class="narrow page-head prose">
+  <Crumbs crumb={route.crumb} />
+  <h1>{route.h1}</h1>
+  <p class="lede">Keeper's Reference turns published husbandry standards into numbers you can use, and shows where each number came from.</p>
+  <h2>How sources are ranked</h2>
+  <ol>
+    <li><strong>Peer-reviewed research.</strong> UVB zones and UV index ranges (Ferguson et al. 2010; Baines et al. 2016), field feeding ecology, LED UVB safety (Wunderlich et al. 2024).</li>
+    <li><strong>Institutional guidance.</strong> Zoo associations (BIAZA, AAZK) and veterinary teaching hospitals.</li>
+    <li><strong>Specialist practitioner references.</strong> Care guides that cite primary literature, such as ReptiFiles, used for temperature and humidity ranges and cross-checked against zoo care sheets.</li>
+  </ol>
+  <p>When sources disagree, the page shows the larger enclosure, the more conservative temperature and the less frequent adult feeding. No calculator replaces a reptile-experienced veterinarian.</p>
+  <h2>How the site is paid for</h2>
+  <p>Some product links go to Amazon searches. Once the site joins the Amazon Associates program it may earn a commission on purchases, at no cost to you; the pages say so where it applies. Product suggestions are generic types sized from each species' numbers, never paid placements.</p>
+  {CONTACT_EMAIL && <><h2>Corrections</h2><p>Found an error or a better source? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p></>}
+  <Sources title="Core sources" sources={Object.values(CORE_SOURCES)} />
+</div>

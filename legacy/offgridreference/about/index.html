@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About OffGrid Reference — free, source-backed reference calculators for van builds, overlanders, and off-grid electrical systems.">
+  <title>About — OffGrid Reference</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .about-body { max-width: 60ch; }
+    .about-body p { margin-bottom: var(--sp-md); line-height: 1.7; }
+    .about-body h2 {
+      font-size: 0.72rem;
+      letter-spacing: var(--track-wider);
+      text-transform: uppercase;
+      color: var(--olive-mid);
+      margin-top: var(--sp-xl);
+      margin-bottom: var(--sp-sm);
+      border-bottom: 1px solid var(--khaki);
+      padding-bottom: var(--sp-xs);
+    }
+    .source-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-sm);
+    }
+    .source-list li {
+      font-size: 0.85rem;
+      color: var(--slate-dark);
+      padding-left: var(--sp-md);
+      border-left: 2px solid var(--khaki);
+    }
+    .source-list li strong {
+      display: block;
+      color: var(--olive-mid);
+      font-size: 0.78rem;
+      letter-spacing: var(--track-wide);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="accent-bar"></div>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="index.html" class="site-logo">
+        <span class="site-logo__name">OffGrid Reference</span>
+        <span class="site-logo__tagline">Off-Grid Electrical Reference</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Tools</a>
+        <a href="about.html" aria-current="page">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-content">
+
+    <div class="page-hero">
+      <p class="page-hero__label">About This Site</p>
+      <h1 class="page-hero__title">What Is OffGrid Reference?</h1>
+    </div>
+
+    <div class="about-body">
+
+      <p>OffGrid Reference is a free reference calculator site for people building and living in van conversions, overland rigs, off-grid cabins, and marine applications. Every tool on this site is built around published electrical engineering standards — not rules of thumb picked up from forums.</p>
+
+      <p>The goal is simple: give you a fast, accurate answer on a phone screen when you're in the middle of a build, standing in a parking lot, or trying to figure out why your lights are dimming.</p>
+
+      <h2>How the Calculations Work</h2>
+
+      <p>Each calculator follows published methodology from the sources listed below. Where standards differ (for example, AGM depth-of-discharge guidance from Trojan vs. Victron), we use the more conservative value. Methodology notes are included at the bottom of each results panel so you can check our work.</p>
+
+      <h2>Sources</h2>
+
+      <ul class="source-list">
+        <li>
+          <strong>Victron Energy</strong>
+          Wiring Unlimited — comprehensive guide to off-grid electrical design, battery sizing, and wire selection.
+        </li>
+        <li>
+          <strong>Trojan Battery Company</strong>
+          Application Manual for Renewable Energy Systems — depth-of-discharge guidance for flooded lead-acid and AGM batteries.
+        </li>
+        <li>
+          <strong>ABYC E-11</strong>
+          AC and DC Electrical Systems on Boats — wire gauge, overcurrent protection, and voltage drop standards widely adopted in 12V/24V DC system design.
+        </li>
+        <li>
+          <strong>Battle Born Batteries / Dragonfly Energy</strong>
+          LiFePO₄ application documentation — depth of discharge and cycle life data for lithium iron phosphate chemistry.
+        </li>
+        <li>
+          <strong>NEC Article 690</strong>
+          Solar Photovoltaic Systems — reference for solar array and inverter system requirements.
+        </li>
+      </ul>
+
+      <h2>A Strata Vitae Reference Site</h2>
+
+      <p>OffGrid Reference is published by <a href="https://stratavitae.com" style="color: var(--coral);">Strata Vitae</a>, a reference publishing project. Other sites in the network include <a href="https://anglersindex.com" style="color: var(--coral);">Anglers Index</a> and <a href="https://backyardprovisioner.com" style="color: var(--coral);">Backyard Provisioner</a>.</p>
+
+      <p style="color: var(--slate-light); font-size: 0.82rem;">Calculations are provided for planning purposes only. Always verify critical electrical system components with a qualified electrician or marine electrician before installation.</p>
+
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__name">OffGrid Reference</div>
+      <div class="site-footer__attribution">
+        A <a href="https://stratavitae.com" target="_blank" rel="noopener">Strata Vitae</a> Reference Site
+      </div>
+      <p class="site-footer__disclaimer">
+        Calculations are provided for planning purposes and are based on published electrical engineering standards. Always verify critical system components with a qualified electrician before installation.
+      </p>
+    </div>
+  </footer>
+
+<

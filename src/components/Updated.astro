@@ -1,0 +1,7 @@
+---
+import { CONTACT_EMAIL, UPDATED_LABEL } from '../config/site';
+---
+<p class="updated">
+  Last reviewed {UPDATED_LABEL}.
+  {CONTACT_EMAIL && <>Spot an error? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and it gets checked against the sources.</>}
+</p>
