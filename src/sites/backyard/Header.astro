@@ -1,0 +1,22 @@
+---
+interface Props { path: string }
+const { path } = Astro.props;
+const nav = [
+  { href: '/coop-sizing/', label: 'Coop size' },
+  { href: '/egg-estimator/', label: 'Eggs' },
+  { href: '/feed-calculator/', label: 'Feed' },
+  { href: '/incubation/', label: 'Hatch calendar' },
+  { href: '/hatching/', label: 'Hatch guides' },
+];
+---
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Backyard Provisioner home">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#8e2f1c" /><path d="M12 30h24v6H12z" fill="#d9a23a" /><path d="M14 30 24 19l10 11" fill="none" stroke="#fffaf1" stroke-width="2.5" stroke-linejoin="round" /><ellipse cx="24" cy="27" rx="3.2" ry="4" fill="#fffaf1" /></svg>
+      <span><b>Backyard Provisioner</b><small>Flock math, from the extension office</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+    </nav>
+  </div>
+</header>

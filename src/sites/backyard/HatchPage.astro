@@ -1,0 +1,85 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import GearPicks from '../../components/GearPicks.astro';
+import Printable from '../../components/Printable.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import Updated from '../../components/Updated.astro';
+import { img } from '../../config/site';
+import { HATCH, hatchFacts, fToC, type HatchSpecies } from './data/hatch';
+import { hatchFaq } from './data/copy';
+import { hatchGear } from './data/gear';
+import { SRC } from './data/flock';
+import photos from './data/photos.json';
+import type { Route } from '../../lib/types';
+interface Props { route: Route; sp: HatchSpecies }
+const { route, sp } = Astro.props;
+const f = hatchFacts(sp);
+const P = (photos as Record<string, [string, string]>)[sp.photo ?? ''];
+const candle1 = Math.round(sp.days[0] / 3);
+const others = HATCH.filter((h) => h.slug !== sp.slug).slice(0, 6);
+---
+<div class="wrap">
+  <header class="record-head">
+    <div>
+      <Crumbs parents={route.parents} crumb={route.crumb} />
+      <p class="eyebrow">Hatching guide</p>
+      <h1>{route.h1}</h1>
+      <p class="lede"><strong>{sp.plural.charAt(0).toUpperCase() + sp.plural.slice(1)} take {f.daysLabel} to hatch</strong> at {sp.forcedF} °F in a forced-air incubator. Stop turning after day {sp.stopTurning}.</p>
+      <p><a class="btn" href={`/incubation/?species=${sp.slug}`}>Build my hatch calendar</a></p>
+    </div>
+    {P ? (
+      <figure>
+        <img src={img(sp.photo!)} alt={sp.name} width="1400" height="933" fetchpriority="high" />
+        <figcaption>Photo: <a href={P[1]} rel="noopener">{P[0]}</a> / Unsplash</figcaption>
+      </figure>
+    ) : <div />}
+  </header>
+  <div class="facts">
+    <div class="stat"><span class="k">Incubation</span><span class="v">{f.daysLabel}</span></div>
+    <div class="stat"><span class="k">Forced air</span><span class="v">{sp.forcedF} °F / {fToC(sp.forcedF)} °C</span></div>
+    <div class="stat"><span class="k">Still air</span><span class="v">{sp.stillF[0]}–{sp.stillF[1]} °F</span></div>
+    <div class="stat"><span class="k">Humidity, incubation</span><span class="v">{f.rh[0]}–{f.rh[1]}%</span></div>
+    <div class="stat"><span class="k">Humidity, lockdown</span><span class="v">~{f.rhHatch}%</span></div>
+    <div class="stat"><span class="k">Stop turning</span><span class="v">After day {sp.stopTurning}</span></div>
+  </div>
+  <div class="record">
+    <article class="prose">
+      <h2>Day-by-day schedule</h2>
+      <ol class="timeline">
+        <li><b>Day 0 · Set the eggs</b><span>Clean, uncracked eggs, warmed to room temperature. Start turning at least four times a day.</span></li>
+        <li><b>Day {candle1} · First candling</b><span>Veins and a dark embryo should show. Remove clear eggs and any with a blood ring.</span></li>
+        <li><b>Day {sp.stopTurning} · Lockdown</b><span>Last candling. Stop turning, raise humidity to about {f.rhHatch}%, close the incubator and keep it closed.</span></li>
+        <li><b>Day {sp.days[0]}{sp.days[1] > sp.days[0] ? `–${sp.days[1]}` : ''} · Hatch</b><span>Pipping, then zipping. Leave hatchlings in the incubator until they are dry and fluffy, then move them to a brooder at about 95 °F.</span></li>
+      </ol>
+      <h2>Temperature and humidity</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Stage</th><th>Temperature</th><th>Wet bulb</th><th>Relative humidity</th></tr></thead>
+        <tbody>
+          <tr><td>Day 0 to {sp.stopTurning}</td><td>{sp.forcedF} °F forced air ({sp.stillF[0]}–{sp.stillF[1]} °F still air)</td><td>{sp.wetBulb[0]}–{sp.wetBulb[1]} °F</td><td>{f.rh[0]}–{f.rh[1]}%</td></tr>
+          <tr><td>Lockdown to hatch</td><td>Same, or 0.5–1 °F lower</td><td>{sp.wetBulbHatch} °F</td><td>~{f.rhHatch}%</td></tr>
+        </tbody>
+      </table></div>
+      <p>Mississippi State publishes humidity as wet-bulb temperature. The relative humidity column converts it with the psychrometric equation, for incubators with a percent readout.</p>
+      <h2>Notes for {sp.name.toLowerCase()} eggs</h2>
+      <p>{sp.note}</p>
+      <AdSlot slot="record-mid" />
+      <GearPicks title={`What you need to hatch ${sp.plural}`} items={hatchGear(sp.name)} />
+      <Printable title={`${sp.name} hatch chart, printable`} text="A fill-in calendar for the incubator lid." />
+      <Faq items={hatchFaq(sp)} />
+      <Sources sources={[SRC.msu, SRC.okstate]} method="Period, temperatures, wet-bulb humidity and the stop-turning day are from the Mississippi State table. Candling on about day one-third of the period is common practice. Relative humidity is our conversion from the wet-bulb figures." />
+      <Updated />
+    </article>
+    <aside>
+      <div class="aside-box">
+        <h2>Other hatch guides</h2>
+        <ul>{others.map((o) => <li><a href={`/hatching/${o.slug}/`}>{o.name} ({hatchFacts(o).daysLabel})</a></li>)}</ul>
+      </div>
+      <div class="aside-box">
+        <h2>Calculators</h2>
+        <ul><li><a href={`/incubation/?species=${sp.slug}`}>Hatch calendar</a></li><li><a href="/coop-sizing/">Coop size</a></li><li><a href="/feed-calculator/">Feed</a></li></ul>
+      </div>
+    </aside>
+  </div>
+</div>

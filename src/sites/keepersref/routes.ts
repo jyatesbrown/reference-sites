@@ -9,7 +9,7 @@ import ElectricCalc from './ElectricCalc.astro';
 import SpeciesIndex from './SpeciesIndex.astro';
 import SpeciesPage from './SpeciesPage.astro';
 import About from './About.astro';
-import Privacy from './Privacy.astro';
+import Privacy from '../../components/Privacy.astro';
 
 const JS = (name: string) => [`/sites/keepersref/js/${name}.js`];
 const SPECIES_HUB = { name: 'Care sheets', path: '/species/' };

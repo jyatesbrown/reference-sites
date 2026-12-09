@@ -1,0 +1,91 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import GearPicks from '../../components/GearPicks.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import Updated from '../../components/Updated.astro';
+import { COOP, FOOTPRINTS, nestsFor, SRC } from './data/flock';
+import type { Route } from '../../lib/types';
+interface Props { route: Route }
+const { route } = Astro.props;
+const data = { coop: COOP, footprints: FOOTPRINTS };
+const sizes = [3, 4, 6, 8, 10, 12, 15, 20];
+---
+<div class="wrap page-head">
+  <Crumbs crumb={route.crumb} />
+  <p class="eyebrow">Calculator</p>
+  <h1>{route.h1}</h1>
+  <p class="lede">Indoor floor space, run size, nest boxes and roost length for your flock. You get the extension minimum and a roomier backyard target, so you can see what the bare minimum leaves out.</p>
+</div>
+<div class="wrap calc-layout">
+  <form class="calc" id="coop-form" novalidate>
+    <script type="application/json" id="bp-data" set:html={JSON.stringify(data)} />
+    <fieldset>
+      <legend>Flock</legend>
+      <div class="field"><label for="n">Number of birds</label><input id="n" type="number" min="1" max="200" value="6" inputmode="numeric" /></div>
+      <div class="field"><span class="label" id="type-l">Bird size</span>
+        <div class="seg" role="radiogroup" aria-labelledby="type-l">
+          {Object.entries(COOP).map(([k, v], i) => <label><input type="radio" name="type" value={k} checked={i === 1} /><span>{v.label}</span></label>)}
+        </div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Climate and range</legend>
+      <div class="field"><span class="label" id="cl-l">Winters</span>
+        <div class="seg" role="radiogroup" aria-labelledby="cl-l">
+          <label><input type="radio" name="climate" value="mild" checked /><span>Mild, birds out most days</span></label>
+          <label><input type="radio" name="climate" value="cold" /><span>Snowy, birds shut in for weeks</span></label>
+        </div>
+      </div>
+      <div class="field"><span class="label" id="rn-l">Outdoor access</span>
+        <div class="seg" role="radiogroup" aria-labelledby="rn-l">
+          <label><input type="radio" name="range" value="run" checked /><span>Run only</span></label>
+          <label><input type="radio" name="range" value="partial" /><span>Run plus supervised ranging</span></label>
+          <label><input type="radio" name="range" value="free" /><span>Free range all day</span></label>
+        </div>
+      </div>
+    </fieldset>
+  </form>
+  <section class="result" id="result" data-empty aria-live="polite">
+    <div class="result-empty">Enter your flock to see coop and run sizes.</div>
+    <div class="result-body">
+      <div class="headline"><span class="k">Recommended coop floor</span><div class="v" id="r-room"></div><p id="r-roomnote"></p></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th></th><th class="num">Extension minimum</th><th class="num">Roomier target</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Coop floor</th><td class="num" id="r-min-in"></td><td class="num" id="r-room-in"></td></tr>
+          <tr><th scope="row">Outdoor run</th><td class="num" id="r-min-run"></td><td class="num" id="r-room-run"></td></tr>
+        </tbody>
+      </table></div>
+      <div class="stats">
+        <div class="stat"><span class="k">Nest boxes</span><span class="v" id="r-nests"></span></div>
+        <div class="stat"><span class="k">Roost bar</span><span class="v" id="r-roost"></span></div>
+        <div class="stat"><span class="k">Feeder space</span><span class="v" id="r-feeder"></span></div>
+      </div>
+      <p><strong>Coop footprints that fit the roomier target:</strong> <span id="r-foot"></span></p>
+    </div>
+  </section>
+</div>
+<div class="narrow">
+  <AdSlot slot="tool-below" />
+  <h2>Coop size by flock size</h2>
+  <p>Standard laying hens, roomier target (4 sq ft indoors, 10 sq ft of run per bird) beside the Penn State minimum (1.5 and 8).</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Hens</th><th class="num">Coop, roomier</th><th class="num">Coop, minimum</th><th class="num">Run, roomier</th><th class="num">Nest boxes</th></tr></thead>
+    <tbody>{sizes.map((n) => <tr><td>{n}</td><td class="num">{n * 4} sq ft</td><td class="num">{Math.ceil(n * 1.5)} sq ft</td><td class="num">{n * 10} sq ft</td><td class="num">{nestsFor(n)}</td></tr>)}</tbody>
+  </table></div>
+  <GearPicks title="Coop gear sized for small flocks" items={[
+    { name: 'Roll-away or standard nest boxes, 12 × 12 in', why: 'Penn State: at least 12 inches square; two for the first four hens.', query: 'chicken nesting box 12x12' },
+    { name: 'Hanging feeder and waterer', why: 'Keeps feed off the floor; about 3 inches of feeder edge per standard bird.', query: 'hanging chicken feeder waterer set' },
+    { name: '1/2-inch galvanized hardware cloth', why: 'Chicken wire keeps chickens in; hardware cloth keeps raccoons out.', query: '1/2 inch hardware cloth 19 gauge' },
+    { name: 'Automatic coop door', why: 'Closes at dusk if you are late home. Predators come at dusk and dawn.', query: 'automatic chicken coop door' },
+  ]} />
+  <Faq items={[
+    { q: 'How much space does a chicken need in a coop?', a: 'Penn State Extension lists 1.5 square feet per laying hen indoors and 8 in the run as a minimum (2 and 10 for large breeds, 1 and 4 for bantams). Many backyard keepers plan about 4 square feet indoors per standard hen, and more where birds are shut in for snowy weeks.' },
+    { q: 'How many nest boxes do I need?', a: 'Two for the first four hens, then one more for every four after that (Penn State). Hens share, so more boxes rarely help.' },
+    { q: 'How much roost space per chicken?', a: 'About 6 inches per standard bird and 4 per bantam (Penn State); Utah State gives 6 to 10. Heavy breeds want the top of that range.' },
+  ]} />
+  <Sources sources={[SRC.psu, SRC.usu]} method="Extension minimum = Penn State Table 1 per-bird figures × flock size. Roomier target = 4 sq ft indoors per standard hen (2 bantam, 5 large), raised to 6 / 3 / 7 for snowy winters; run 10 / 6 / 12 sq ft, halved with supervised ranging and dropped with full free range. The roomier target is a common backyard planning figure, not an extension standard." />
+  <Updated />
+</div>

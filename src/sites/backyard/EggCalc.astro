@@ -1,0 +1,73 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import GearPicks from '../../components/GearPicks.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import Updated from '../../components/Updated.astro';
+import { AGE, BREEDS, SEASON, SRC } from './data/flock';
+import type { Route } from '../../lib/types';
+interface Props { route: Route }
+const { route } = Astro.props;
+const data = { breeds: BREEDS, age: AGE, season: SEASON };
+---
+<div class="wrap page-head">
+  <Crumbs crumb={route.crumb} />
+  <p class="eyebrow">Calculator</p>
+  <h1>{route.h1}</h1>
+  <p class="lede">A realistic weekly, monthly and yearly egg count for your flock, adjusted for breed, hen age, season and added light. Planning estimates, not promises: individual hens vary a lot.</p>
+</div>
+<div class="wrap calc-layout">
+  <form class="calc" id="egg-form" novalidate>
+    <script type="application/json" id="bp-data" set:html={JSON.stringify(data)} />
+    <fieldset>
+      <legend>Flock</legend>
+      <div class="field"><label for="hens">Laying hens</label><input id="hens" type="number" min="1" value="6" inputmode="numeric" /><small>Hens only, no roosters or chicks.</small></div>
+      <div class="field"><label for="breed">Breed group</label>
+        <select id="breed">{BREEDS.map((b, i) => <option value={b.key} selected={i === 1}>{b.label} (~{b.eggs}/yr)</option>)}</select>
+        <small id="breed-ex"></small>
+      </div>
+      <div class="field"><label for="age">Hen age</label><select id="age">{AGE.map((a, i) => <option value={a.key} selected={i === 1}>{a.label}</option>)}</select></div>
+    </fieldset>
+    <fieldset>
+      <legend>Light</legend>
+      <div class="field"><span class="label" id="se-l">Season</span>
+        <div class="seg" role="radiogroup" aria-labelledby="se-l">{SEASON.map((s, i) => <label><input type="radio" name="season" value={s.key} checked={i === 1} /><span>{s.label}</span></label>)}</div>
+      </div>
+      <div class="field"><span class="label" id="li-l">Added light</span>
+        <div class="seg" role="radiogroup" aria-labelledby="li-l">
+          <label><input type="radio" name="light" value="no" checked /><span>Daylight only</span></label>
+          <label><input type="radio" name="light" value="yes" /><span>Timer to 14–16 h</span></label>
+        </div>
+      </div>
+    </fieldset>
+  </form>
+  <section class="result" id="result" data-empty aria-live="polite">
+    <div class="result-empty">Enter your flock to estimate eggs.</div>
+    <div class="result-body">
+      <div class="headline"><span class="k">Eggs this season</span><div class="v" id="r-week"></div><p id="r-note"></p></div>
+      <div class="stats">
+        <div class="stat"><span class="k">Per day</span><span class="v" id="r-day"></span></div>
+        <div class="stat"><span class="k">Dozens a month</span><span class="v" id="r-doz"></span></div>
+        <div class="stat"><span class="k">Per year</span><span class="v" id="r-year"></span></div>
+      </div>
+      <p class="note">Eggs per week across the year:</p>
+      <div class="bars" id="r-bars"></div>
+    </div>
+  </section>
+</div>
+<div class="narrow">
+  <AdSlot slot="tool-below" />
+  <GearPicks title="Keep the eggs coming" items={[
+    { name: 'Coop light on an outlet timer', why: 'Wisconsin Extension: 14–16 hours of light a day keeps hens laying. Add light in the morning so hens roost at dusk naturally.', query: 'chicken coop light timer' },
+    { name: 'Crushed oyster shell', why: 'Free-choice calcium for strong shells, beside layer feed.', query: 'crushed oyster shell chickens' },
+    { name: 'Egg cartons and a countertop egg skelter', why: 'Rotate the oldest eggs out first.', query: 'egg skelter rack' },
+  ]} />
+  <Faq items={[
+    { q: 'How many eggs does a chicken lay a week?', a: 'A good laying hen in her first year lays about five eggs a week in spring and summer, fewer in winter without added light. Production breeds lay more; ornamental breeds far fewer.' },
+    { q: 'Why did my hens stop laying in winter?', a: 'Short days. Oregon State Extension says day length needs to stay above 12 hours; most flocks lay best at 14 to 16 hours. Molt, age and stress also pause laying.' },
+    { q: 'How long do hens keep laying?', a: 'Hens start at 18 to 22 weeks, peak around 35 weeks and decline after two to three years. Most backyard flocks produce for three to four years (Wisconsin Extension).' },
+  ]} />
+  <Sources sources={[SRC.wisc, SRC.osu]} method="Weekly eggs = hens × breed eggs per year ÷ 52 × age factor × season factor. Breed, age and season factors are planning estimates that follow the patterns in the extension sources (first-year peak, decline from year two or three, winter drop without light); they are not measured constants. Added light holds fall and winter at summer levels." />
+  <Updated />
+</div>

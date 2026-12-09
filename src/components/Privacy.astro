@@ -1,8 +1,8 @@
 ---
-import Crumbs from '../../components/Crumbs.astro';
-import { BRAND, CF_ANALYTICS_TOKEN } from '../../config/site';
-import { AFFILIATE_ON } from '../../lib/gear';
-import type { Route } from '../../lib/types';
+import Crumbs from './Crumbs.astro';
+import { BRAND, CF_ANALYTICS_TOKEN } from '../config/site';
+import { AFFILIATE_ON } from '../lib/gear';
+import type { Route } from '../lib/types';
 interface Props { route: Route }
 const { route } = Astro.props;
 ---

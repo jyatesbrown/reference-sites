@@ -1,0 +1,5 @@
+/coop-sizing.html /coop-sizing/ 301
+/egg-estimator.html /egg-estimator/ 301
+/feed-calculator.html /feed-calculator/ 301
+/incubation.html /incubation/ 301
+/about.html /about/ 301

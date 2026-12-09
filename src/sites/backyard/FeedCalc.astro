@@ -1,0 +1,73 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import GearPicks from '../../components/GearPicks.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import Updated from '../../components/Updated.astro';
+import { FEED, STAGE, SRC } from './data/flock';
+import type { Route } from '../../lib/types';
+interface Props { route: Route }
+const { route } = Astro.props;
+const data = { feed: FEED, stage: STAGE };
+const flocks = [3, 6, 10, 15, 25];
+---
+<div class="wrap page-head">
+  <Crumbs crumb={route.crumb} />
+  <p class="eyebrow">Calculator</p>
+  <h1>{route.h1}</h1>
+  <p class="lede">Daily, weekly and monthly feed for your flock by bird type and growth stage, with bags per month and the monthly bill at your feed store's price.</p>
+</div>
+<div class="wrap calc-layout">
+  <form class="calc" id="feed-form" novalidate>
+    <script type="application/json" id="bp-data" set:html={JSON.stringify(data)} />
+    <fieldset>
+      <legend>Flock</legend>
+      <div class="row2">
+        <div class="field"><label for="n">Birds</label><input id="n" type="number" min="1" value="6" inputmode="numeric" /></div>
+        <div class="field"><label for="type">Type</label><select id="type">{Object.entries(FEED).map(([k, v]) => <option value={k}>{v.label}</option>)}</select></div>
+      </div>
+      <div class="field"><label for="stage">Stage</label><select id="stage">{Object.entries(STAGE).map(([k, v]) => <option value={k} selected={k === 'adult'}>{v.label}</option>)}</select></div>
+    </fieldset>
+    <fieldset>
+      <legend>Price (optional)</legend>
+      <div class="row2">
+        <div class="field"><label for="price">Bag price ($)</label><input id="price" type="number" min="0" step="0.01" value="22" inputmode="decimal" /></div>
+        <div class="field"><label for="bag">Bag size (lb)</label><input id="bag" type="number" min="1" value="50" inputmode="numeric" /></div>
+      </div>
+    </fieldset>
+  </form>
+  <section class="result" id="result" data-empty aria-live="polite">
+    <div class="result-empty">Enter your flock to see feed needs.</div>
+    <div class="result-body">
+      <div class="headline"><span class="k">Feed per day</span><div class="v" id="r-day"></div><p id="r-per"></p></div>
+      <div class="stats">
+        <div class="stat"><span class="k">Per week</span><span class="v" id="r-week"></span></div>
+        <div class="stat"><span class="k">Per month</span><span class="v" id="r-month"></span></div>
+        <div class="stat"><span class="k">Bags a month</span><span class="v" id="r-bags"></span></div>
+        <div class="stat"><span class="k">Monthly cost</span><span class="v" id="r-cost"></span></div>
+      </div>
+      <div class="callout" id="r-stage"></div>
+    </div>
+  </section>
+</div>
+<div class="narrow">
+  <AdSlot slot="tool-below" />
+  <h2>Layer feed by flock size</h2>
+  <p>At about 0.25 lb per laying hen per day (Alabama Extension):</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Hens</th><th class="num">Per day</th><th class="num">Per month</th><th class="num">50-lb bags a month</th></tr></thead>
+    <tbody>{flocks.map((n) => <tr><td>{n}</td><td class="num">{(n * 0.25).toFixed(2)} lb</td><td class="num">{Math.round(n * 0.25 * 30)} lb</td><td class="num">{((n * 0.25 * 30) / 50).toFixed(1)}</td></tr>)}</tbody>
+  </table></div>
+  <GearPicks title="Waste less feed" items={[
+    { name: 'Treadle or no-waste feeder', why: 'Spilled and rodent-raided feed can rival what the hens eat.', query: 'no waste chicken feeder' },
+    { name: 'Galvanized feed can with lid', why: 'Keeps a 50 lb bag dry and away from mice.', query: 'galvanized metal trash can feed storage' },
+    { name: 'Layer feed, 16–18% protein', why: 'Complete feed should be most of the diet; treats under 10%.', query: 'layer feed 16% pellets 50 lb' },
+  ]} />
+  <Faq items={[
+    { q: 'How much feed does a chicken eat per day?', a: 'A laying hen eats 100 to 150 grams, about a quarter pound, of feed a day (Alabama Cooperative Extension). Bantams eat roughly half that; large breeds a third more.' },
+    { q: 'How long does a 50 lb bag of feed last?', a: 'About 200 hen-days. Six laying hens go through a 50 lb bag in roughly 33 days.' },
+  ]} />
+  <Sources sources={[SRC.aces]} method="Daily feed = birds × pounds per bird per day. The laying-hen figure (0.25 lb) is from Alabama Extension. Bantam, heavy-breed, rooster, chick, pullet and molt figures are planning estimates scaled from it by body size and growth stage; weigh what your flock eats to refine them." />
+  <Updated />
+</div>

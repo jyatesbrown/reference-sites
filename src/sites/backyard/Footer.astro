@@ -1,0 +1,32 @@
+---
+import { YEAR } from '../../config/site';
+import { HATCH } from './data/hatch';
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-cols">
+      <div>
+        <p class="brand-line">Backyard Provisioner</p>
+        <p>Planning calculators for small flocks, built on university extension guidance and cited on every page.</p>
+      </div>
+      <div>
+        <h2>Calculators</h2>
+        <ul>
+          <li><a href="/coop-sizing/">Coop and run size</a></li>
+          <li><a href="/egg-estimator/">Egg production</a></li>
+          <li><a href="/feed-calculator/">Feed and cost</a></li>
+          <li><a href="/incubation/">Hatch calendar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Hatch guides</h2>
+        <ul>{HATCH.slice(0, 6).map((h) => <li><a href={`/hatching/${h.slug}/`}>{h.name}</a></li>)}<li><a href="/hatching/">All {HATCH.length} species</a></li></ul>
+      </div>
+      <div>
+        <h2>About</h2>
+        <ul><li><a href="/about/">Sources and method</a></li><li><a href="/privacy/">Privacy and disclosures</a></li></ul>
+      </div>
+    </div>
+    <p class="fine">© {YEAR} Backyard Provisioner. Planning guidance, not veterinary advice. Check local ordinances before keeping poultry.</p>
+  </div>
+</footer>
