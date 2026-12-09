@@ -1,0 +1,35 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import { SPECIES, PHOTOS, GROUP_LABEL, minEnclosure, ZONES } from './data/species';
+import { img } from '../../config/site';
+import type { Route } from '../../lib/types';
+interface Props { route: Route }
+const { route } = Astro.props;
+const groups = (['lizard', 'snake', 'turtle'] as const).map((g) => ({ g, items: SPECIES.filter((s) => s.group === g) }));
+---
+<div class="wrap page-head">
+  <Crumbs crumb={route.crumb} />
+  <p class="eyebrow">Care sheets</p>
+  <h1>{route.h1}</h1>
+  <p class="lede">One page per species: enclosure minimums, temperatures, humidity, UVB zone, substrate depth and feeding by life stage, with sources.</p>
+</div>
+<div class="wrap">
+  {groups.map(({ g, items }) => (
+    <>
+      <h2 class="group-label">{GROUP_LABEL[g]}</h2>
+      <div class="grid sp-grid">
+        {items.map((s) => (
+          <a class="card sp-card" href={`/species/${s.slug}/`}>
+            {PHOTOS[s.slug] ? <img src={img(`${s.slug}-sm`)} alt={s.common} width="480" height="320" loading="lazy" /> : <span class="plate">{s.latin}</span>}
+            <div><h3>{s.common}</h3><i>{s.latin}</i></div>
+          </a>
+        ))}
+      </div>
+    </>
+  ))}
+  <h2 class="group-label">Compare at a glance</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Species</th><th>Minimum enclosure (in)</th><th>UVB zone</th><th>Humidity</th></tr></thead>
+    <tbody>{SPECIES.map((s) => { const e = minEnclosure(s); return <tr><td><a href={`/species/${s.slug}/`}>{s.common}</a></td><td>{e.L} × {e.D} × {e.H}</td><td>{s.fergusonZone ? `Zone ${s.fergusonZone}` : 'n/a'}</td><td>{s.humidity.split('(')[0]}</td></tr>; })}</tbody>
+  </table></div>
+</div>

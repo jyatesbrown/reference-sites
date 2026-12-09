@@ -1,0 +1,27 @@
+---
+import { amazon, AFFILIATE_ON, GEAR_REL } from '../lib/gear';
+import type { GearItem } from '../lib/types';
+interface Props { title?: string; intro?: string; items: GearItem[] }
+const { title = 'What to buy', intro, items } = Astro.props;
+---
+{items.length > 0 && (
+  <section class="gear" aria-labelledby="gear-h">
+    <h2 id="gear-h">{title}</h2>
+    {intro && <p class="gear-intro">{intro}</p>}
+    <ul class="gear-list">
+      {items.map((g) => (
+        <li class="gear-item">
+          <div>
+            <strong>{g.name}</strong>
+            <p>{g.why}</p>
+          </div>
+          <a class="gear-link" href={amazon(g.query)} rel={GEAR_REL} target="_blank">Compare options<span class="sr-only"> for {g.name} on Amazon</span></a>
+        </li>
+      ))}
+    </ul>
+    <p class="gear-note">
+      These are product types, not endorsements of a brand. Check the size and rating against your own setup.
+      {AFFILIATE_ON && ' As an Amazon Associate this site earns from qualifying purchases, at no extra cost to you.'}
+    </p>
+  </section>
+)}

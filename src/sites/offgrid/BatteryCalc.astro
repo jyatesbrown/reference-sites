@@ -1,0 +1,97 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import GearPicks from '../../components/GearPicks.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import Updated from '../../components/Updated.astro';
+import { loadData, VAN } from './data/calc';
+import { GEAR, SRC } from './data/copy';
+import type { Route } from '../../lib/types';
+interface Props { route: Route }
+const { route } = Astro.props;
+const data = loadData(VAN, ['12v-compressor-fridge', 'led-lighting', 'roof-vent-fan', 'laptop', 'phone-charging']);
+---
+<div class="wrap page-head">
+  <Crumbs crumb={route.crumb} />
+  <p class="eyebrow">Calculator · Battery</p>
+  <h1>{route.h1}</h1>
+  <p class="lede">List what you run in a day. You get the bank size in amp-hours at your system voltage, adjusted for battery chemistry and the days you want to last without sun, plus a battery layout and a rough solar size.</p>
+</div>
+<div class="wrap calc-layout">
+  <form class="calc" id="batt-form" novalidate>
+    <script type="application/json" id="og-data" set:html={JSON.stringify(data)} />
+    <fieldset>
+      <legend>Step 1 · System</legend>
+      <div class="field"><span class="label" id="v-l">System voltage</span>
+        <div class="seg" role="radiogroup" aria-labelledby="v-l">
+          <label><input type="radio" name="v" value="12" checked /><span>12 V</span></label>
+          <label><input type="radio" name="v" value="24" /><span>24 V</span></label>
+          <label><input type="radio" name="v" value="48" /><span>48 V</span></label>
+        </div>
+      </div>
+      <div class="field"><span class="label" id="c-l">Battery chemistry</span>
+        <div class="seg" role="radiogroup" aria-labelledby="c-l">
+          <label><input type="radio" name="chem" value="lifepo4" checked /><span>LiFePO4 (80% usable)</span></label>
+          <label><input type="radio" name="chem" value="agm" /><span>AGM (50%)</span></label>
+          <label><input type="radio" name="chem" value="flooded" /><span>Flooded (50%)</span></label>
+        </div>
+      </div>
+      <div class="field"><span class="label" id="d-l">Days without charging</span>
+        <div class="seg" role="radiogroup" aria-labelledby="d-l">
+          <label><input type="radio" name="days" value="1" checked /><span>1 day</span></label>
+          <label><input type="radio" name="days" value="2" /><span>2 days</span></label>
+          <label><input type="radio" name="days" value="3" /><span>3 days</span></label>
+        </div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Step 2 · Daily loads</legend>
+      <div class="load-row c3 head-row" aria-hidden="true"><span>Item</span><span>Watts</span><span>Hrs/day</span><span>Type</span><span></span></div>
+      <div class="loads" id="rows"></div>
+      <div class="chips" id="chips"></div>
+      <small>Hours means time actually drawing power. A fridge switched on 24 hours runs its compressor perhaps 8 of them, so the fridge button enters about 8.4. AC loads are divided by 90% inverter efficiency.</small>
+    </fieldset>
+  </form>
+  <section class="result" id="result" data-empty aria-live="polite">
+    <div class="result-empty">Add loads to size your bank.</div>
+    <div class="result-body">
+      <div class="headline"><span class="k">Battery bank needed</span><div class="v" id="r-ah"></div><p id="r-sub"></p></div>
+      <div class="stats">
+        <div class="stat"><span class="k">Daily use</span><span class="v" id="r-wh"></span></div>
+        <div class="stat"><span class="k">Per day at system V</span><span class="v" id="r-ahday"></span></div>
+        <div class="stat"><span class="k">Nominal bank</span><span class="v" id="r-total"></span></div>
+      </div>
+      <p><strong>Layout with 12 V 100 Ah batteries:</strong> <span id="r-config"></span></p>
+      <p class="callout" id="r-warn" hidden>Over about 5 kWh a day, a 24 V or 48 V system halves or quarters the current, so cables, fuses and the inverter get smaller and cheaper.</p>
+      <div class="bars" id="r-bars"></div>
+      <p class="note">Solar to replace this in a day with 4 peak sun hours: about <b id="r-solar"></b>. <a id="r-solar-link" href="/solar-sizing/">Size the array for your location</a>.</p>
+    </div>
+  </section>
+</div>
+<div class="narrow prose">
+  <AdSlot slot="tool-below" />
+  <h2>How battery bank size is worked out</h2>
+  <p>Add up the watt-hours each load uses in a day (watts × hours actually drawing). AC loads go through the inverter, which wastes about a tenth, so their watts are divided by 0.9. Multiply by the days you want to last without charging, then divide by the share of the battery you can safely use.</p>
+  <p class="formula"><code>Ah = (daily Wh × days) ÷ (nominal volts × usable fraction)</code></p>
+  <p>Nominal volts are 12.8, 25.6 and 51.2 for LiFePO4 banks; the calculator uses those for every chemistry, which slightly flatters lead-acid. Lead-acid batteries last far longer if you stop at half charge, which is why AGM and flooded banks need about 60% more amp-hours than lithium for the same loads.</p>
+  <h2>Usable capacity by chemistry</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Chemistry</th><th class="num">Planning usable share</th><th>Usable Wh in a 12 V 100 Ah battery</th></tr></thead>
+    <tbody>
+      <tr><td>LiFePO4</td><td class="num">80%</td><td>about 1,020 Wh</td></tr>
+      <tr><td>AGM</td><td class="num">50%</td><td>about 640 Wh</td></tr>
+      <tr><td>Flooded lead-acid</td><td class="num">50%</td><td>about 640 Wh</td></tr>
+    </tbody>
+  </table></div>
+  <p>These are planning conventions, not limits printed on the battery. Many LiFePO4 makers rate cycle life at 80% to 100% depth of discharge; stopping at 80% leaves a reserve and protects the cells in cold weather.</p>
+  <GearPicks title="Parts for the battery bank" items={GEAR.battery} />
+  <Faq items={[
+    { q: 'How many batteries do I need to run a fridge?', a: 'A typical 12V compressor fridge averages roughly 350–500 Wh a day in mild weather. One 12 V 100 Ah LiFePO4 battery (about 1,000 Wh usable) covers roughly two days of fridge alone, or one day with lights, fans and charging.' },
+    { q: 'Is a 12V, 24V or 48V system better?', a: 'Twelve volts is simplest for vans and small boats, where most appliances are 12V. Above about 2,000 W of inverter or 5 kWh a day, 24 V or 48 V cuts current and cable size sharply. Cabins usually go 48 V.' },
+    { q: 'Can I mix old and new batteries?', a: 'Avoid it. In a parallel or series bank the weakest battery sets the pace and the others get over- or under-charged. Build a bank from identical batteries bought together.' },
+    { q: 'How many days of autonomy do I need?', a: 'One day if you drive or run a generator often, two for a van that sits through cloudy spells, three or more for a cabin that relies on solar alone in winter.' },
+  ]} />
+  <Sources sources={[SRC.doeBatt, SRC.vt]} method="Daily Wh = Σ(watts × hours), AC loads ÷ 0.9. Bank Ah = daily Wh × days ÷ (nominal V × usable share). Usable shares (LiFePO4 80%, lead-acid 50%) are common planning conventions. The solar figure assumes 4 peak sun hours, a 95% MPPT controller, 97% LiFePO4 (85% lead-acid) charge efficiency and an 80% derate for heat, dirt and wiring." />
+  <Updated />
+</div>

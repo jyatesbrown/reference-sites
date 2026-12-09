@@ -1,0 +1,66 @@
+---
+import '../styles/base.css';
+import '@site/theme.css';
+import Header from '@site/Header.astro';
+import Footer from '@site/Footer.astro';
+import { FONTS } from '@site/fonts';
+import { BRAND, CF_ANALYTICS_TOKEN, SITE, ASSET } from '../config/site';
+import { absolute, breadcrumbs, organization, website, type JsonLd } from '../lib/schema';
+import type { Crumb } from '../lib/types';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  crumb: string;
+  parents?: Crumb[];
+  schema?: JsonLd[];
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  scripts?: string[];
+}
+
+const { title: rawTitle, description, path, crumb, parents = [], schema = [], noindex = false, ogType = 'website', ogImage, scripts = [] } = Astro.props;
+// Search results show about 60 characters and already name the site, so long titles drop the brand suffix.
+const title = rawTitle.length > 60 && rawTitle.includes(' | ') ? rawTitle.slice(0, rawTitle.lastIndexOf(' | ')) : rawTitle;
+const canonical = absolute(path);
+const graph = [organization(), ...(path === '/' ? [website()] : [breadcrumbs(path, crumb, parents)]), ...schema];
+const beacon = JSON.stringify({ token: CF_ANALYTICS_TOKEN });
+const og = ogImage ?? `${ASSET}/og.png`;
+---
+
+<!doctype html>
+<html lang="en-US" data-site={SITE.key}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {FONTS.map((font: string) => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}
+    <meta name="description" content={description} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content={SITE.themeColor} />
+    <link rel="icon" href={`${ASSET}/favicon.svg`} type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={BRAND} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={absolute(og)} />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {graph.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
+    {scripts.map((src) => <script is:inline src={src} defer />)}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header path={path} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    {CF_ANALYTICS_TOKEN && <script defer is:inline src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={beacon} />}
+  </body>
+</html>

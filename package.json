@@ -1,0 +1,36 @@
+{
+  "name": "reference-sites",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "build:keepersref": "SITE_KEY=keepersref astro build",
+    "build:backyard": "SITE_KEY=backyard astro build",
+    "build:offgrid": "SITE_KEY=offgrid astro build",
+    "build:all": "node scripts/build-all.mjs",
+    "check:seo": "node scripts/check-seo.mjs",
+    "check:html": "html-validate \"dist*/**/*.html\"",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "indexnow": "node scripts/indexnow.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/fraunces": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource-variable/work-sans": "^5.3.1",
+    "@fontsource/courier-prime": "^5.3.1",
+    "@fontsource/im-fell-english": "^5.3.1",
+    "astro": "^5.18.2"
+  },
+  "devDependencies": {
+    "html-validate": "^11.27.0"
+  }
+}

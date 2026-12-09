@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free solar panel sizing calculator for van builds, overlanders, and off-grid systems. Enter your daily load and peak sun hours to get recommended array wattage and panel count.">
+  <title>Solar Panel Sizing Calculator — OffGrid Reference</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .sun-hours-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--sp-xs);
+    }
+    @media (min-width: 480px) {
+      .sun-hours-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+    .sun-option input[type="radio"] { display: none; }
+    .sun-option label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--sp-sm) var(--sp-xs);
+      background: var(--cream);
+      border: 1px solid var(--khaki);
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: 0.75rem;
+      color: var(--slate-mid);
+      transition: all 0.15s;
+      min-height: 56px;
+      text-align: center;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+    .sun-option label .sun-val {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: var(--olive-mid);
+      display: block;
+    }
+    .sun-option label .sun-unit {
+      font-size: 0.6rem;
+      letter-spacing: var(--track-wide);
+      text-transform: uppercase;
+      color: var(--slate-light);
+    }
+    .sun-option label .sun-desc {
+      font-size: 0.62rem;
+      color: var(--slate-light);
+      margin-top: 2px;
+    }
+    .sun-option input[type="radio"]:checked + label {
+      background: var(--olive-dark);
+      color: var(--cream);
+      border-color: var(--olive-dark);
+    }
+    .sun-option input[type="radio"]:checked + label .sun-val,
+    .sun-option input[type="radio"]:checked + label .sun-unit,
+    .sun-option input[type="radio"]:checked + label .sun-desc {
+      color: var(--khaki);
+    }
+    .sun-option input[type="radio"]:checked + label .sun-val {
+      color: var(--cream);
+    }
+
+    .panel-watt-group {
+      display: flex;
+      gap: var(--sp-xs);
+      flex-wrap: wrap;
+    }
+    .panel-watt-option { flex: 1; min-width: 70px; }
+    .panel-watt-option input[type="radio"] { display: none; }
+    .panel-watt-option label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px var(--sp-xs);
+      background: var(--cream);
+      border: 1px solid var(--khaki);
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: 0.85rem;
+      color: var(--slate-mid);
+      transition: all 0.15s;
+      min-height: 44px;
+      text-align: center;
+    }
+    .panel-watt-option input[type="radio"]:checked + label {
+      background: var(--olive-dark);
+      color: var(--cream);
+      border-color: var(--olive-dark);
+    }
+
+    .efficiency-breakdown {
+      background: var(--khaki-light);
+      border: 1px solid var(--khaki);
+      border-radius: var(--radius);
+      padding: var(--sp-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-sm);
+    }
+    .eff-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+    .eff-row__label { color: var(--slate-mid); }
+    .eff-row__value { font-weight: bold; color: var(--olive-mid); }
+    .eff-row--total {
+      border-top: 1px solid var(--khaki);
+      padding-top: var(--sp-sm);
+      font-size: 0.88rem;
+    }
+    .eff-row--total .eff-row__label { color: var(--slate-dark); font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <div class="accent-bar"></div>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="index.html" class="site-logo">
+        <span class="site-logo__name">OffGrid Reference</span>
+        <span class="site-logo__tagline">Off-Grid Electrical Reference</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Tools</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-content">
+
+    <div class="page-hero">
+      <p class="page-hero__label">Solar Reference Tool</p>
+      <h1 class="page-hero__title">Solar Panel Sizing Calculator</h1>
+      <p class="page-hero__desc">Enter your daily energy need and location's peak sun hours to get a recommended solar array size — accounting for real-world efficiency losses in your charge controller, battery chemistry, and wiring.</p>
+    </div>
+
+    <div class="calc-layout">
+
+      <!-- STEP 1: Daily Energy Need -->
+      <section class="calc-section" aria-labelledby="s1-head">
+        <div class="calc-section__head" id="s1-head">Step 1 — Daily Energy Need</div>
+        <div class="calc-section__body">
+          <div class="field-group">
+            <label for="daily-wh">Daily Load (Wh/day)</label>
+            <input type="number" id="daily-wh" min="1" step="10" placeholder="e.g. 1460">
+          </div>
+          <p class="section-hint">Use your total from the <a href="battery-sizing.html" style="color: var(--coral);">Battery Bank Sizing</a> calculator, or enter manually.</p>
+        </div>
+      </section>
+
+      <!-- STEP 2: Peak Sun Hours -->
+      <section class="calc-section" aria-labelledby="s2-head">
+        <div class="calc-section__head" id="s2-head">Step 2 — Peak Sun Hours</div>
+        <div class="calc-section__body">
+          <p class="section-hint" style="margin-bottom: var(--sp-sm);">Peak sun hours = hours per day when solar irradiance averages 1,000 W/m². This varies by location and season — use a conservative estimate for your worst month.</p>
+          <div class="sun-hours-grid" role="radiogroup" aria-label="Peak sun hours">
+            <div class="sun-option">
+              <input type="radio" name="sun-hours" id="sun2" value="2">
+              <label for="sun2">
+                <span class="sun-val">2</span>
+                <span class="sun-unit">hrs/day</span>
+                <span class="sun-desc">Overcast / Pacific NW</span>
+              </label>
+            </div>
+            <div class="sun-option">
+              <input type="radio" name="sun-hours" id="sun3" value="3">
+              <label for="sun3">
+                <span class="sun-val">3</span>
+                <span class="sun-unit">hrs/day</span>
+                <span class="sun-desc">Partly cloudy / NE</span>
+              </label>
+            </div>
+            <div class="sun-option">
+              <input type="radio" name="sun-hours" id="sun4" value="4" checked>
+              <label for="sun4">
+                <span class="sun-val">4</span>
+                <span class="sun-unit">hrs/day</span>
+                <span class="sun-desc">Good sun / Midwest</span>
+              </label>
+            </div>
+            <div class="sun-option">
+              <input type="radio" name="sun-hours" id="sun5" value="5">
+              <label for="sun5">
+                <span class="sun-val">5</span>
+                <span class="sun-unit">hrs/day</span>
+                <span class="sun-desc">Excellent / Southeast</span>
+              </label>
+            </div>
+            <div class="sun-option">
+              <input type="radio" name="sun-hours" id="sun6" value="6">
+              <label for="sun6">
+                <span class="sun-val">6</span>
+                <span class="sun-unit">hrs/day</span>
+                <span class="sun-desc">Peak / Southwest</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 3: System Configuration -->
+      <section class="calc-section" aria-labelledby="s3-head">
+        <div class="calc-section__head" id="s3-head">Step 3 — System Configuration</div>
+        <div class="calc-section__body">
+
+          <div class="field-group">
+            <label>Charge Controller Type</label>
+            <div class="radio-group" role="radiogroup" aria-label="Charge controller">
+              <div class="radio-option">
+                <input type="radio" name="controller" id="mppt" value="0.95" checked>
+                <label for="mppt">MPPT<br><small style="font-size:0.62em;letter-spacing:0">~95% efficient</small></label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="controller" id="pwm" value="0.75">
+                <label for="pwm">PWM<br><small style="font-size:0.62em;letter-spacing:0">~75% efficient</small></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Battery Chemistry</label>
+            <div class="radio-group" role="radiogroup" aria-label="Battery chemistry">
+              <div class="radio-option">
+                <input type="radio" name="batt-chem" id="lifepo4" value="0.97" checked>
+                <label for="lifepo4">LiFePO₄<br><small style="font-size:0.62em;letter-spacing:0">97% round-trip</small></label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="batt-chem" id="leadacid" value="0.85">
+                <label for="leadacid">AGM / FLA<br><small style="font-size:0.62em;letter-spacing:0">85% round-trip</small></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Panel Wattage (each)</label>
+            <div class="panel-watt-group" role="radiogroup" aria-label="Panel wattage">
+              <div class="panel-watt-option">
+                <input type="radio" name="panel-w" id="p100" value="100">
+                <label for="p100">100 W</label>
+              </div>
+              <div class="panel-watt-option">
+                <input type="radio" name="panel-w" id="p175" value="175">
+                <label for="p175">175 W</label>
+              </div>
+              <div class="panel-watt-option">
+                <input type="radio" name="panel-w" id="p200" value="200" checked>
+                <label for="p200">200 W</label>
+              </div>
+              <div class="panel-watt-option">
+                <input type="radio" name="panel-w" id="p400" value="400">
+                <label for="p400">400 W</label>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Calculate -->
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-calculate" type="button">Calculate Solar Array</button>
+        <button class="btn btn-secondary" id="btn-reset" type="button">Reset</button>
+      </div>
+
+      <!-- RESULTS -->
+      <section class="results-panel hidden" id="results-panel" aria-live="polite">
+        <div class="results-panel__head">Results — Recommended Solar Array</div>
+        <div class="results-panel__body">
+
+          <div class="metric-primary">
+            <div>
+              <span class="metric-primary__value" id="res-watts">—</span>
+              <span class="metric-primary__unit">W</span>
+            </div>
+            <div class="metric-primary__label">Recommended Array Size</div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-secondary">
+              <div class="metric-secondary__value" id="res-panels">—</div>
+              <div class="metric-secondary__label">Panels at <span id="res-panel-w">—</span>W each</div>
+            </div>
+            <div class="metric-secondary">
+              <div class="metric-secondary__value" id="res-min-watts">—</div>
+              <div class="metric-secondary__label">Minimum Array (W)</div>
+            </div>
+            <div class="metric-secondary">
+              <div class="metric-secondary__value" id="res-daily-need">—</div>
+              <div class="metric-secondary__label">Adjusted Daily Need (Wh)</div>
+            </div>
+            <div class="metric-secondary">
+              <div class="metric-secondary__value" id="res-sun">—</div>
+              <div class="metric-secondary__label">Peak Sun Hours Used</div>
+            </div>
+          </div>
+
+          <div>
+            <p class="section-hint" style="margin-bottom: var(--sp-sm);">Efficiency losses applied:</p>
+            <div class="efficiency-breakdown">
+              <div class="eff-row">
+                <span class="eff-row__label">Charge controller</span>
+                <span class="eff-row__value" id="eff-controller">—</span>
+              </div>
+              <div class="eff-row">
+                <span class="eff-row__label">Battery round-trip</span>
+                <span class="eff-row__value" id="eff-battery">—</span>
+              </div>
+              <div class="eff-row">
+                <span class="eff-row__label">Temperature / soiling / wiring derate</span>
+                <span class="eff-row__value">80%</span>
+              </div>
+              <div class="eff-row eff-row--total">
+                <span class="eff-row__label">Combined system efficiency</span>
+                <span class="eff-row__value" id="eff-total">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="method-note">
+            <strong>Methodology:</strong> Adjusted daily energy need = Daily Wh ÷ (controller efficiency × battery round-trip efficiency × 0.80 derate factor). Minimum array watts = Adjusted need ÷ peak sun hours. Recommended array adds 20% margin. Panel count rounded up to nearest whole panel. Battery round-trip efficiency: LiFePO₄ = 97%, AGM/FLA = 85%. System derate of 0.80 accounts for temperature coefficient losses, soiling, and wiring losses (Victron Energy Design Manual).
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__name">OffGrid Reference</div>
+      <div class="site-footer__attribution">
+        A <a href="https://stratavitae.com" target="_blank" rel="noopener">Strata Vitae</a> Reference Site
+      </div>
+      <p class="site-footer__disclaimer">
+        Calculations are provided for planning purposes and are based on published electrical engineering standards. Always verify critical system components with a qualified electrician before installation.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const btnCalc      = document.getElementById('btn-calculate');
+    const btnReset     = document.getElementById('btn-reset');
+    const resultsPanel = document.getElementById('results-panel');
+
+    function calculate() {
+      const dailyWh      = parseFloat(document.getElementById('daily-wh').value);
+      const sunHrs       = parseFloat(document.querySelector('input[name="sun-hours"]:checked').value);
+      const ctrlEff      = parseFloat(document.querySelector('input[name="controller"]:checked').value);
+      const battEff      = parseFloat(document.querySelector('input[name="batt-chem"]:checked').value);
+      const panelW       = parseFloat(document.querySelector('input[name="panel-w"]:checked').value);
+      const DERATE       = 0.80;
+
+      if (isNaN(dailyWh) || dailyWh <= 0) return;
+
+      const combinedEff  = ctrlEff * battEff * DERATE;
+      const adjustedWh   = dailyWh / combinedEff;
+      const minWatts     = adjustedWh / sunHrs;
+      const recWatts     = minWatts * 1.20; // 20% margin
+      const panels       = Math.ceil(recWatts / panelW);
+
+      document.getElementById('res-watts').textContent     = Math.ceil(recWatts);
+      document.getElementById('res-panels').textContent    = panels;
+      document.getElementById('res-panel-w').textContent   = panelW;
+      document.getElementById('res-min-watts').textContent = Math.ceil(minWatts) + ' W';
+      document.getElementById('res-daily-need').textContent= Math.round(adjustedWh) + ' Wh';
+      document.getElementById('res-sun').textContent       = sunHrs + ' hrs';
+      document.getElementById('eff-controller').textContent= (ctrlEff * 100) + '%';
+      document.getElementById('eff-battery').textContent   = (battEff * 100) + '%';
+      document.getElementById('eff-total').textContent     = (combinedEff * 100).toFixed(1) + '%';
+
+      resultsPanel.classList.remove('hidden');
+      resultsPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    btnCalc.addEventListener('click', calculate);
+    btnReset.addEventListener('click', () => {
+      document.getElementById('daily-wh').value = '';
+      document.getElementById('sun4').checked   = true;
+      document.getElementById('mppt').checked   = true;
+      document.getElementById('lifepo4').checked = true;
+      document.getElementById('p200').checked   = true;
+      resultsPanel.classList.add('hidden');
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+---
+import { SITE } from '../config/site';
+interface Props { slot: string }
+const { slot } = Astro.props;
+---
+{SITE.adsEnabled && <aside class="ad-slot" data-slot={slot} aria-label="Advertisement"></aside>}

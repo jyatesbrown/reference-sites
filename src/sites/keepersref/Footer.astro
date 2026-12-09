@@ -1,0 +1,39 @@
+---
+import { YEAR } from '../../config/site';
+import { SPECIES } from './data/species';
+const popular = SPECIES.slice(0, 6);
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-cols">
+      <div>
+        <p class="brand-line">Keeper's Reference</p>
+        <p>Husbandry calculators and care sheets built from zoo, veterinary and peer-reviewed sources, each one cited on the page.</p>
+      </div>
+      <div>
+        <h2>Calculators</h2>
+        <ul>
+          <li><a href="/reptile-enclosure-calculator/">Enclosure size</a></li>
+          <li><a href="/reptile-feeding-calculator/">Feeding schedule</a></li>
+          <li><a href="/reptile-substrate-calculator/">Substrate volume</a></li>
+          <li><a href="/reptile-electricity-calculator/">Electricity cost</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Care sheets</h2>
+        <ul>
+          {popular.map((s) => <li><a href={`/species/${s.slug}/`}>{s.common}</a></li>)}
+          <li><a href="/species/">All {SPECIES.length} species</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>About</h2>
+        <ul>
+          <li><a href="/about/">Sources and method</a></li>
+          <li><a href="/privacy/">Privacy and disclosures</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">© {YEAR} Keeper's Reference. Planning guidance, not veterinary advice. A reptile-experienced vet is the final word on your animal.</p>
+  </div>
+</footer>

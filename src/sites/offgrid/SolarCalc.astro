@@ -1,0 +1,106 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import GearPicks from '../../components/GearPicks.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import Updated from '../../components/Updated.astro';
+import { GEAR, SRC } from './data/copy';
+import type { Route } from '../../lib/types';
+interface Props { route: Route }
+const { route } = Astro.props;
+const loads = [500, 1000, 1500, 2000, 3000, 5000];
+const eff = 0.95 * 0.97 * 0.8;
+---
+<div class="wrap page-head">
+  <Crumbs crumb={route.crumb} />
+  <p class="eyebrow">Calculator · Solar</p>
+  <h1>{route.h1}</h1>
+  <p class="lede">How many watts of panels it takes to put back what you use in a day, for your sun hours, controller and battery type. Coming from the battery calculator? Your daily watt-hours are already filled in.</p>
+</div>
+<div class="wrap calc-layout">
+  <form class="calc" id="solar-form" novalidate>
+    <fieldset>
+      <legend>Step 1 · Energy and sun</legend>
+      <div class="row2">
+        <div class="field"><label for="wh">Daily use (Wh)</label><input id="wh" type="number" min="1" value="1200" inputmode="numeric" /></div>
+        <div class="field"><label for="psh">Peak sun hours</label><input id="psh" type="number" min="0.5" max="9" step="0.1" value="4" inputmode="decimal" /></div>
+      </div>
+      <div class="chips psh-chips">
+        <button type="button" data-psh="2.5">2.5 · northern winter</button>
+        <button type="button" data-psh="4">4 · typical planning</button>
+        <button type="button" data-psh="5.5">5.5 · Southwest summer</button>
+      </div>
+      <small>Peak sun hours are the day's sunlight squeezed into hours of full 1,000 W/m² sun. Look up your own by month in NREL's PVWatts; plan on the worst month you will use the system.</small>
+    </fieldset>
+    <fieldset>
+      <legend>Step 2 · Equipment</legend>
+      <div class="field"><span class="label" id="v-l">Battery voltage</span>
+        <div class="seg" role="radiogroup" aria-labelledby="v-l">
+          <label><input type="radio" name="v" value="12" checked /><span>12 V</span></label>
+          <label><input type="radio" name="v" value="24" /><span>24 V</span></label>
+          <label><input type="radio" name="v" value="48" /><span>48 V</span></label>
+        </div>
+      </div>
+      <div class="field"><span class="label" id="ct-l">Charge controller</span>
+        <div class="seg" role="radiogroup" aria-labelledby="ct-l">
+          <label><input type="radio" name="ctrl" value="mppt" checked /><span>MPPT</span></label>
+          <label><input type="radio" name="ctrl" value="pwm" /><span>PWM</span></label>
+        </div>
+      </div>
+      <div class="field"><span class="label" id="ch-l">Battery</span>
+        <div class="seg" role="radiogroup" aria-labelledby="ch-l">
+          <label><input type="radio" name="chem" value="lifepo4" checked /><span>LiFePO4</span></label>
+          <label><input type="radio" name="chem" value="agm" /><span>AGM</span></label>
+          <label><input type="radio" name="chem" value="flooded" /><span>Flooded</span></label>
+        </div>
+      </div>
+      <div class="field"><span class="label" id="p-l">Panel size</span>
+        <div class="seg" role="radiogroup" aria-labelledby="p-l">
+          <label><input type="radio" name="panel" value="100" /><span>100 W</span></label>
+          <label><input type="radio" name="panel" value="200" checked /><span>200 W</span></label>
+          <label><input type="radio" name="panel" value="400" /><span>400 W</span></label>
+        </div>
+      </div>
+    </fieldset>
+  </form>
+  <section class="result" id="result" data-empty aria-live="polite">
+    <div class="result-empty">Enter daily use and sun hours.</div>
+    <div class="result-body">
+      <div class="headline"><span class="k">Solar array needed</span><div class="v" id="r-w"></div><p id="r-sub"></p></div>
+      <div class="stats">
+        <div class="stat"><span class="k">Panels</span><span class="v" id="r-panels"></span></div>
+        <div class="stat"><span class="k">Controller</span><span class="v" id="r-ctrl"></span></div>
+        <div class="stat"><span class="k">Into battery / day</span><span class="v" id="r-day"></span></div>
+      </div>
+      <div class="eff" role="group" aria-label="Efficiency chain">
+        <div><span>Charge controller</span><span id="e-ctrl"></span></div>
+        <div><span>Battery charging</span><span id="e-batt"></span></div>
+        <div><span>Heat, dirt, wiring, angle</span><span id="e-der"></span></div>
+        <div><span>Overall</span><span id="e-all"></span></div>
+      </div>
+      <p class="note">Controller amps = array watts ÷ battery volts × 1.25. Check its maximum input voltage against your panels' cold-weather open-circuit voltage.</p>
+    </div>
+  </section>
+</div>
+<div class="narrow prose">
+  <AdSlot slot="tool-below" />
+  <h2>The solar sizing formula</h2>
+  <p class="formula"><code>Array W = daily Wh ÷ (peak sun hours × controller × battery × derate)</code></p>
+  <p>Panels are rated in lab conditions they rarely see on a roof. Heat alone cuts output by 10–15% in summer, and dust, shade, wiring losses and a flat mounting angle take more. The 80% derate covers that; an MPPT controller converts about 95% of what the panels make, a PWM controller closer to 75% unless panel voltage closely matches the battery.</p>
+  <h2>Array size by daily use</h2>
+  <p>MPPT controller and LiFePO4 battery ({Math.round(eff * 100)}% overall).</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Daily use</th><th class="num">3 sun hours</th><th class="num">4 sun hours</th><th class="num">5 sun hours</th><th class="num">6 sun hours</th></tr></thead>
+    <tbody>{loads.map((wh) => <tr><td>{wh.toLocaleString()} Wh</td>{[3, 4, 5, 6].map((p) => <td class="num">{(Math.ceil(wh / (p * eff) / 10) * 10).toLocaleString()} W</td>)}</tr>)}</tbody>
+  </table></div>
+  <GearPicks title="Solar charging parts" items={GEAR.solar} />
+  <Faq items={[
+    { q: 'How many solar panels do I need to run a fridge?', a: 'A 12V compressor fridge uses about 350–500 Wh a day. With 4 peak sun hours and an MPPT controller, that is roughly 120–170 W of panels for the fridge alone; most vans fit 200–400 W to cover the fridge plus everything else.' },
+    { q: 'What are peak sun hours?', a: 'The day\'s total sunlight expressed as hours of full-strength (1,000 W/m²) sun. Much of the U.S. sees 4–6 in summer and 2–4 in winter. NREL\'s PVWatts gives monthly figures for any address.' },
+    { q: 'MPPT or PWM?', a: 'MPPT for nearly everything above a single small panel. It turns excess panel voltage into extra current; PWM simply clips it. PWM can be fine for a 100 W panel on a 12V battery that sits on a trickle charge.' },
+    { q: 'Can I size solar for winter?', a: 'Use your location\'s December peak sun hours in the calculator. Many owners size for spring and fall, then cover short winter days with a generator, shore power or alternator charging.' },
+  ]} />
+  <Sources sources={[SRC.pvwatts, SRC.nrelSolar, SRC.doeBatt]} method="Array W = daily Wh ÷ (PSH × controller × battery × 0.8). Controller efficiency 95% MPPT, 75% PWM; battery charge efficiency 97% LiFePO4, 85% lead-acid; 80% derate. These are planning figures; PVWatts models your actual site." />
+  <Updated />
+</div>

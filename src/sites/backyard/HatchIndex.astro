@@ -1,0 +1,31 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import Sources from '../../components/Sources.astro';
+import { img } from '../../config/site';
+import { HATCH, hatchFacts } from './data/hatch';
+import { SRC } from './data/flock';
+import type { Route } from '../../lib/types';
+interface Props { route: Route }
+const { route } = Astro.props;
+---
+<div class="wrap page-head">
+  <Crumbs crumb={route.crumb} />
+  <p class="eyebrow">Hatch guides</p>
+  <h1>{route.h1}</h1>
+  <p class="lede">Incubation period, temperature, humidity and lockdown day for {HATCH.length} poultry and game bird species, with a day-by-day guide for each.</p>
+</div>
+<div class="wrap">
+  <div class="table-wrap"><table>
+    <thead><tr><th>Species</th><th class="num">Days to hatch</th><th class="num">Forced air</th><th class="num">Stop turning</th><th class="num">RH, incubation</th><th class="num">RH, hatch</th></tr></thead>
+    <tbody>{HATCH.map((h) => { const f = hatchFacts(h); return <tr><td><a href={`/hatching/${h.slug}/`}>{h.name}</a></td><td class="num">{f.daysLabel.replace(' days', '')}</td><td class="num">{h.forcedF} °F</td><td class="num">Day {h.stopTurning}</td><td class="num">{f.rh[0]}–{f.rh[1]}%</td><td class="num">~{f.rhHatch}%</td></tr>; })}</tbody>
+  </table></div>
+  <div class="grid">
+    {HATCH.map((h) => (
+      <a class="card photo-card" href={`/hatching/${h.slug}/`}>
+        {h.photo ? <img src={img(`${h.photo}-sm`)} alt={h.name} width="480" height="320" loading="lazy" /> : <span class="plate">{h.name}</span>}
+        <div><h3>{h.name}</h3><span class="days-pill">{hatchFacts(h).daysLabel}</span></div>
+      </a>
+    ))}
+  </div>
+  <div class="narrow"><Sources sources={[SRC.msu, SRC.okstate]} /></div>
+</div>

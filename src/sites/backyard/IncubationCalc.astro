@@ -1,0 +1,61 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import GearPicks from '../../components/GearPicks.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import Updated from '../../components/Updated.astro';
+import { HATCH, hatchFacts, fToC } from './data/hatch';
+import { SRC } from './data/flock';
+import { INCUBATOR_GEAR } from './data/gear';
+import type { Route } from '../../lib/types';
+interface Props { route: Route }
+const { route } = Astro.props;
+const data = HATCH.map((h) => ({ ...h, ...hatchFacts(h), forcedC: fToC(h.forcedF), stillC: h.stillF.map(fToC) }));
+---
+<div class="wrap page-head">
+  <Crumbs crumb={route.crumb} />
+  <p class="eyebrow">Calculator</p>
+  <h1>{route.h1}</h1>
+  <p class="lede">Pick a species and the day you set the eggs. You get candling days, the day to stop turning, the hatch window, and the temperature and humidity for each stage.</p>
+</div>
+<div class="wrap calc-layout">
+  <form class="calc" id="inc-form" novalidate>
+    <script type="application/json" id="bp-data" set:html={JSON.stringify(data)} />
+    <fieldset>
+      <legend>Eggs</legend>
+      <div class="field"><label for="sp">Species</label><select id="sp">{HATCH.map((h) => <option value={h.slug}>{h.name}</option>)}</select></div>
+      <div class="field"><label for="set">Date set</label><input id="set" type="date" /></div>
+      <div class="field"><span class="label" id="inc-l">Incubator</span>
+        <div class="seg" role="radiogroup" aria-labelledby="inc-l">
+          <label><input type="radio" name="inc" value="forced" checked /><span>Forced air (fan)</span></label>
+          <label><input type="radio" name="inc" value="still" /><span>Still air</span></label>
+        </div>
+      </div>
+    </fieldset>
+  </form>
+  <section class="result" id="result" data-empty aria-live="polite">
+    <div class="result-empty">Pick a set date to build your hatch calendar.</div>
+    <div class="result-body">
+      <div class="headline"><span class="k">Expected hatch</span><div class="v v-md" id="r-hatch"></div><p id="r-sub"></p></div>
+      <div class="stats">
+        <div class="stat"><span class="k">Temperature</span><span class="v" id="r-temp"></span></div>
+        <div class="stat"><span class="k">Humidity, incubation</span><span class="v" id="r-rh"></span></div>
+        <div class="stat"><span class="k">Humidity, lockdown</span><span class="v" id="r-rh2"></span></div>
+      </div>
+      <ol class="timeline" id="r-timeline"></ol>
+      <p id="r-link"></p>
+    </div>
+  </section>
+</div>
+<div class="narrow">
+  <AdSlot slot="tool-below" />
+  <GearPicks title="Incubation kit" items={INCUBATOR_GEAR} />
+  <Faq items={[
+    { q: 'What is lockdown?', a: 'The last few days before hatch, when you stop turning, raise humidity and keep the incubator closed so chicks can move into hatching position. For chickens it starts after day 18.' },
+    { q: 'How often should I turn eggs?', a: 'At least four times in 24 hours (Oklahoma State Extension); an odd number of turns by hand means the eggs spend alternate nights on different sides. Stop one to three days before hatch.' },
+    { q: 'Why is still-air temperature higher?', a: 'Without a fan, warm air layers at the top of the incubator. Mississippi State lists still-air temperatures 2 to 3 °F above forced air, measured at the top of the eggs.' },
+  ]} />
+  <Sources sources={[SRC.msu, SRC.okstate]} method="Hatch day = set date + incubation days (day 0 is the set date). Stop turning after the Mississippi State 'stop turning' day. Relative humidity is converted from the published wet-bulb readings with the psychrometric equation at the forced-air temperature. Candling days are common practice, not part of the extension table." />
+  <Updated />
+</div>

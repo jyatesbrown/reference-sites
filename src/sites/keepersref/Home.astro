@@ -1,0 +1,78 @@
+---
+import { SPECIES, PHOTOS, GROUP_LABEL } from './data/species';
+import { img } from '../../config/site';
+import AdSlot from '../../components/AdSlot.astro';
+const tools = [
+  { href: '/reptile-enclosure-calculator/', n: 'I', h: 'Enclosure size', p: 'Minimum length, depth and height from adult body length, habitat and zoo-sector formulas.' },
+  { href: '/reptile-feeding-calculator/', n: 'II', h: 'Feeding schedule', p: 'How often, how much and what prey size, by species and life stage, with supplement timing.' },
+  { href: '/reptile-substrate-calculator/', n: 'III', h: 'Substrate volume', p: 'Liters and bag counts for your enclosure at the depth your species burrows to.' },
+  { href: '/reptile-electricity-calculator/', n: 'IV', h: 'Electricity cost', p: 'Monthly and yearly running cost of heat and UVB at your state’s current EIA rate.' },
+];
+const groups = (['lizard', 'snake', 'turtle'] as const).map((g) => ({ g, items: SPECIES.filter((s) => s.group === g) }));
+const heroCredit = PHOTOS['hero'];
+---
+<section class="kr-hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Husbandry reference · {SPECIES.length} species</p>
+      <h1>Set it up <em>right</em> the first time.</h1>
+      <p class="lede">Enclosure sizes, feeding schedules, UVB zones and substrate depths for the reptiles people actually keep, each figure traced to a zoo, veterinary or peer-reviewed source.</p>
+      <div class="hero-actions">
+        <a class="btn" href="/species/">Find your species</a>
+        <a class="btn ghost" href="/reptile-enclosure-calculator/">Size an enclosure</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>{SPECIES.length}</b><span>care sheets</span></div>
+        <div><b>4</b><span>calculators</span></div>
+        <div><b>3</b><span>evidence tiers, labeled</span></div>
+      </div>
+    </div>
+    <figure>
+      <img src={img('hero')} alt="A planted, naturalistic reptile terrarium lit from above" width="1400" height="933" fetchpriority="high" />
+      {heroCredit && <figcaption>Photo: {heroCredit[0]} / Unsplash</figcaption>}
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <p class="mark">§ 01 · Calculators</p>
+    <div class="section-head"><h2>Four tools, one method</h2><p>Every result shows the formula and the source behind it, so you can check the work.</p></div>
+    <div class="grid">
+      {tools.map((t) => (
+        <a class="card tool-card" href={t.href}><span class="num">{t.n}</span><h3>{t.h}</h3><p>{t.p}</p></a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<AdSlot slot="home-mid" />
+
+<section class="section pt0">
+  <div class="wrap">
+    <p class="mark">§ 02 · Care sheets</p>
+    <div class="section-head"><h2>Species care sheets</h2><p>Enclosure, heat, UVB zone, humidity, substrate and feeding by life stage, on one page per species.</p></div>
+    {groups.map(({ g, items }) => (
+      <>
+        <h3 class="group-label">{GROUP_LABEL[g]}</h3>
+        <div class="grid sp-grid">
+          {items.map((s) => (
+            <a class="card sp-card" href={`/species/${s.slug}/`}>
+              {PHOTOS[s.slug] ? <img src={img(`${s.slug}-sm`)} alt={s.common} width="480" height="320" loading="lazy" /> : <span class="plate">{s.latin}</span>}
+              <div><h3>{s.common}</h3><i>{s.latin}</i></div>
+            </a>
+          ))}
+        </div>
+      </>
+    ))}
+  </div>
+</section>
+
+<section class="section pt0">
+  <div class="narrow">
+    <p class="mark">§ 03 · Method</p>
+    <h2>Three tiers of evidence, labeled on every page</h2>
+    <p>Reptile husbandry advice ranges from peer-reviewed field studies to forum habit. This reference separates them: <strong>peer-reviewed research</strong> (UVB zones from Baines et al. 2016 and Ferguson et al. 2010), <strong>institutional guidance</strong> (zoo associations and veterinary teaching hospitals), and <strong>specialist practitioner references</strong> such as ReptiFiles. Where they disagree, the page says so and errs larger and safer.</p>
+    <p><a href="/about/">Read the full source list and method →</a></p>
+  </div>
+</section>

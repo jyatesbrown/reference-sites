@@ -1,0 +1,19 @@
+---
+import Crumbs from './Crumbs.astro';
+import { BRAND, CF_ANALYTICS_TOKEN } from '../config/site';
+import { AFFILIATE_ON } from '../lib/gear';
+import type { Route } from '../lib/types';
+interface Props { route: Route }
+const { route } = Astro.props;
+---
+<div class="narrow page-head prose">
+  <Crumbs crumb={route.crumb} />
+  <h1>{route.h1}</h1>
+  <p>{BRAND} has no accounts, forms or newsletters. Calculators run entirely in your browser; nothing you type is sent anywhere.</p>
+  <h2>Analytics</h2>
+  <p>{CF_ANALYTICS_TOKEN ? 'The site uses Cloudflare Web Analytics, which counts page views without cookies and without tracking you across sites.' : 'The site does not run analytics scripts. The host keeps standard server logs.'}</p>
+  <h2>Affiliate links</h2>
+  <p>{AFFILIATE_ON ? 'As an Amazon Associate this site earns from qualifying purchases. Amazon may set cookies once you follow a product link.' : 'Product links go to Amazon search results. Amazon may set its own cookies once you follow one.'}</p>
+  <h2>Advertising</h2>
+  <p>The site shows no ads today. If that changes, this page will name the ad network and how to opt out of personalized ads before any ad appears.</p>
+</div>

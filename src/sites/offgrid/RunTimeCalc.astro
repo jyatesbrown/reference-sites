@@ -1,0 +1,85 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import GearPicks from '../../components/GearPicks.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import Updated from '../../components/Updated.astro';
+import { loadData, runTime12 as rt, VAN } from './data/calc';
+import { GEAR, SRC } from './data/copy';
+import type { Route } from '../../lib/types';
+interface Props { route: Route }
+const { route } = Astro.props;
+const data = loadData(VAN, ['12v-compressor-fridge', 'led-lighting', 'roof-vent-fan']);
+const banks = [50, 100, 200, 300, 400];
+const draws = [10, 25, 50, 100, 200, 500];
+---
+<div class="wrap page-head">
+  <Crumbs crumb={route.crumb} />
+  <p class="eyebrow">Calculator · Run time</p>
+  <h1>{route.h1}</h1>
+  <p class="lede">How long your battery bank lasts with what is switched on now, before it reaches the safe floor for its chemistry, with a per-appliance breakdown.</p>
+</div>
+<div class="wrap calc-layout">
+  <form class="calc" id="rt-form" novalidate>
+    <script type="application/json" id="og-data" set:html={JSON.stringify(data)} />
+    <fieldset>
+      <legend>Step 1 · Battery bank</legend>
+      <div class="field"><label for="ah">Capacity (Ah)</label><input id="ah" type="number" min="1" value="200" inputmode="numeric" /></div>
+      <div class="field"><span class="label" id="v-l">Voltage</span>
+        <div class="seg" role="radiogroup" aria-labelledby="v-l">
+          <label><input type="radio" name="v" value="12" checked /><span>12 V</span></label>
+          <label><input type="radio" name="v" value="24" /><span>24 V</span></label>
+          <label><input type="radio" name="v" value="48" /><span>48 V</span></label>
+        </div>
+      </div>
+      <div class="field"><span class="label" id="c-l">Chemistry</span>
+        <div class="seg" role="radiogroup" aria-labelledby="c-l">
+          <label><input type="radio" name="chem" value="lifepo4" checked /><span>LiFePO4 (80%)</span></label>
+          <label><input type="radio" name="chem" value="agm" /><span>AGM (50%)</span></label>
+          <label><input type="radio" name="chem" value="flooded" /><span>Flooded (50%)</span></label>
+        </div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Step 2 · Loads running</legend>
+      <div class="load-row c2 head-row" aria-hidden="true"><span>Item</span><span>Avg W</span><span>Type</span><span></span></div>
+      <div class="loads" id="rows"></div>
+      <div class="chips" id="chips"></div>
+      <small>Average watts: a fridge rated 45 W that runs a third of the time averages about 16 W. Buttons fill that in for you.</small>
+    </fieldset>
+  </form>
+  <section class="result" id="result" data-empty aria-live="polite">
+    <div class="result-empty">Enter your bank and loads.</div>
+    <div class="result-body">
+      <div class="headline"><span class="k">Run time</span><div class="v" id="r-h"></div><p id="r-sub"></p></div>
+      <div class="stats">
+        <div class="stat"><span class="k">Usable energy</span><span class="v" id="r-usable"></span></div>
+        <div class="stat"><span class="k">Total draw</span><span class="v" id="r-w"></span></div>
+        <div class="stat"><span class="k">Battery current</span><span class="v" id="r-a"></span></div>
+      </div>
+      <p class="callout" id="r-warn" hidden>Lead-acid batteries deliver less than their rated capacity at currents above about a tenth of their amp-hour rating (Peukert effect). Expect less run time than shown.</p>
+      <p class="note">Each bar: how long that load alone would run the bank.</p>
+      <div class="bars" id="r-bars"></div>
+    </div>
+  </section>
+</div>
+<div class="narrow prose">
+  <AdSlot slot="tool-below" />
+  <h2>Run-time formula</h2>
+  <p class="formula"><code>Hours = Ah × nominal V × usable share ÷ average DC watts</code></p>
+  <p>AC loads are divided by 0.9 for inverter losses. Average watts matter more than label watts: compressors, heaters and thermostatic loads switch on and off.</p>
+  <h2>12V LiFePO4 run time at a steady draw</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Draw</th>{banks.map((b) => <th class="num">{b} Ah</th>)}</tr></thead>
+    <tbody>{draws.map((w) => <tr><td>{w} W</td>{banks.map((b) => <td class="num">{rt(b, w)}</td>)}</tr>)}</tbody>
+  </table></div>
+  <GearPicks title="Getting more hours out of a bank" items={GEAR.runtime} />
+  <Faq items={[
+    { q: 'How long will a 100Ah battery last?', a: 'A 12 V 100 Ah LiFePO4 battery has about 1,020 Wh usable at 80%. That is about 10 hours at 100 W, a day at 40 W, or two to three days of a compressor fridge alone. A 100 Ah AGM gives about 640 Wh, a bit over 6 hours at 100 W.' },
+    { q: 'How long will a battery run a CPAP?', a: 'A CPAP without its heated humidifier averages 30–40 W; 8 hours uses about 250–320 Wh, so one 100 Ah LiFePO4 battery covers three nights or so. With humidifier and heated tube, plan on twice that.' },
+    { q: 'Why is my real run time shorter?', a: 'Cold batteries hold less, lead-acid loses capacity at high current, inverters draw power even at idle, and labels understate some loads. A shunt battery monitor shows what you actually use.' },
+  ]} />
+  <Sources sources={[SRC.vt, SRC.doeBatt]} method="Usable Wh = Ah × nominal V (12.8, 25.6, 51.2) × usable share (80% LiFePO4, 50% lead-acid). Hours = usable Wh ÷ Σ DC watts (AC ÷ 0.9). Peukert effect is flagged, not modeled." />
+  <Updated />
+</div>

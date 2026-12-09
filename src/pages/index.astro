@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import Home from '@site/Home.astro';
+import { HOME } from '@site/routes';
+---
+<Base title={HOME.title} description={HOME.description} path="/" crumb="Home" schema={HOME.schema ?? []}>
+  <Home />
+</Base>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free wire gauge calculator for 12V, 24V, and 48V DC systems. Enter your current draw and run length to get the correct AWG wire size per ABYC and NEC standards.">
+  <title>Wire Gauge Calculator — OffGrid Reference</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .input-toggle {
+      display: flex;
+      gap: var(--sp-xs);
+      margin-bottom: var(--sp-sm);
+    }
+    .toggle-btn {
+      flex: 1;
+      font-family: var(--font);
+      font-size: 0.78rem;
+      letter-spacing: var(--track-wide);
+      text-transform: uppercase;
+      padding: 8px var(--sp-sm);
+      background: var(--cream);
+      border: 1px solid var(--khaki);
+      border-radius: var(--radius);
+      cursor: pointer;
+      color: var(--slate-mid);
+      transition: all 0.15s;
+      min-height: 40px;
+    }
+    .toggle-btn.active {
+      background: var(--olive-dark);
+      color: var(--cream);
+      border-color: var(--olive-dark);
+    }
+    .input-mode { display: none; }
+    .input-mode.active { display: flex; flex-direction: column; gap: var(--sp-md); }
+
+    .awg-result {
+      text-align: center;
+      padding: var(--sp-lg) var(--sp-md);
+      border-bottom: 1px solid var(--khaki);
+    }
+    .awg-value {
+      font-size: 4rem;
+      font-weight: bold;
+      color: var(--olive-dark);
+      line-height: 1;
+    }
+    .awg-label {
+      font-size: 0.72rem;
+      letter-spacing: var(--track-wider);
+      text-transform: uppercase;
+      color: var(--slate-mid);
+      margin-top: var(--sp-xs);
+    }
+    .awg-sublabel {
+      font-size: 0.82rem;
+      color: var(--slate-mid);
+      margin-top: var(--sp-xs);
+    }
+
+    .upsized-note {
+      background: var(--khaki-light);
+      border: 1px solid var(--khaki);
+      border-left: 3px solid var(--coral);
+      border-radius: var(--radius);
+      padding: var(--sp-sm) var(--sp-md);
+      font-size: 0.82rem;
+      color: var(--slate-dark);
+    }
+    .upsized-note strong { color: var(--olive-mid); }
+
+    .vdrop-bar-wrap {
+      background: var(--khaki-light);
+      border-radius: var(--radius);
+      height: 10px;
+      overflow: hidden;
+      margin-top: var(--sp-xs);
+    }
+    .vdrop-bar {
+      height: 100%;
+      border-radius: var(--radius);
+      background: var(--olive-light);
+      transition: width 0.4s ease;
+    }
+    .vdrop-bar.warn { background: #E6A817; }
+    .vdrop-bar.danger { background: var(--coral); }
+
+    .ampacity-note {
+      background: #FEF3CD;
+      border: 1px solid #E6C84A;
+      border-radius: var(--radius);
+      padding: var(--sp-sm) var(--sp-md);
+      font-size: 0.78rem;
+      color: #7A6000;
+      display: none;
+    }
+    .ampacity-note.visible { display: block; }
+  </style>
+</head>
+<body>
+
+  <div class="accent-bar"></div>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="index.html" class="site-logo">
+        <span class="site-logo__name">OffGrid Reference</span>
+        <span class="site-logo__tagline">Off-Grid Electrical Reference</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Tools</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-content">
+
+    <div class="page-hero">
+      <p class="page-hero__label">Wiring Reference Tool</p>
+      <h1 class="page-hero__title">Wire Gauge Calculator</h1>
+      <p class="page-hero__desc">Enter your current draw and wire run length to get the correct AWG gauge for your DC system. Based on the circular mil formula per ABYC E-11 and NEC standards.</p>
+    </div>
+
+    <div class="calc-layout">
+
+      <!-- STEP 1: Current Input -->
+      <section class="calc-section" aria-labelledby="step1-head">
+        <div class="calc-section__head" id="step1-head">Step 1 — Current Draw</div>
+        <div class="calc-section__body">
+
+          <div>
+            <div class="input-toggle" role="group" aria-label="Input method">
+              <button class="toggle-btn active" id="toggle-amps" type="button">Enter Amps</button>
+              <button class="toggle-btn" id="toggle-watts" type="button">Enter Watts</button>
+            </div>
+
+            <div class="input-mode active" id="mode-amps">
+              <div class="field-group">
+                <label for="input-amps">Current Draw (Amps)</label>
+                <input type="number" id="input-amps" min="0.1" step="0.1" placeholder="e.g. 20">
+              </div>
+            </div>
+
+            <div class="input-mode" id="mode-watts">
+              <div class="field-group">
+                <label for="input-watts">Load (Watts)</label>
+                <input type="number" id="input-watts" min="1" step="1" placeholder="e.g. 240">
+              </div>
+              <div class="field-group">
+                <label>System Voltage (for amp conversion)</label>
+                <div class="radio-group" role="radiogroup">
+                  <div class="radio-option">
+                    <input type="radio" name="conv-voltage" id="cv12" value="12" checked>
+                    <label for="cv12">12 V</label>
+                  </div>
+                  <div class="radio-option">
+                    <input type="radio" name="conv-voltage" id="cv24" value="24">
+                    <label for="cv24">24 V</label>
+                  </div>
+                  <div class="radio-option">
+                    <input type="radio" name="conv-voltage" id="cv48" value="48">
+                    <label for="cv48">48 V</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- STEP 2: Run & Drop -->
+      <section class="calc-section" aria-labelledby="step2-head">
+        <div class="calc-section__head" id="step2-head">Step 2 — Wire Run & Voltage Drop</div>
+        <div class="calc-section__body">
+
+          <div class="field-group">
+            <label for="run-length">One-Way Wire Run Length (feet)</label>
+            <input type="number" id="run-length" min="1" step="1" placeholder="e.g. 10">
+          </div>
+
+          <div class="field-group">
+            <label>Acceptable Voltage Drop</label>
+            <p class="section-hint" style="margin-bottom: var(--sp-sm);">ABYC recommends 3% max for most circuits. Use 2% for critical loads (bilge pumps, navigation). 10% for non-critical lighting is sometimes acceptable.</p>
+            <div class="radio-group" role="radiogroup" aria-label="Voltage drop tolerance">
+              <div class="radio-option">
+                <input type="radio" name="vdrop" id="vd2" value="2">
+                <label for="vd2">2%<br><small style="font-size:0.62em;letter-spacing:0">Critical</small></label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="vdrop" id="vd3" value="3" checked>
+                <label for="vd3">3%<br><small style="font-size:0.62em;letter-spacing:0">Standard</small></label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="vdrop" id="vd5" value="5">
+                <label for="vd5">5%<br><small style="font-size:0.62em;letter-spacing:0">Moderate</small></label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="vdrop" id="vd10" value="10">
+                <label for="vd10">10%<br><small style="font-size:0.62em;letter-spacing:0">Non-critical</small></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Nominal System Voltage</label>
+            <div class="radio-group" role="radiogroup" aria-label="System voltage">
+              <div class="radio-option">
+                <input type="radio" name="sys-voltage" id="sv12" value="12" checked>
+                <label for="sv12">12 V</label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="sys-voltage" id="sv24" value="24">
+                <label for="sv24">24 V</label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="sys-voltage" id="sv48" value="48">
+                <label for="sv48">48 V</label>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Calculate -->
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-calculate" type="button">Calculate Wire Gauge</button>
+        <button class="btn btn-secondary" id="btn-reset" type="button">Reset</button>
+      </div>
+
+      <!-- Ampacity warning -->
+      <div class="ampacity-note" id="ampacity-note">
+        ⚠️ <strong>Verify ampacity:</strong> The calculated gauge is based on voltage drop only. At high current draws, also verify the wire's continuous ampacity rating for your insulation type and installation method (bundled, in conduit, or open air).
+      </div>
+
+      <!-- RESULTS -->
+      <section class="results-panel hidden" id="results-panel" aria-live="polite">
+        <div class="results-panel__head">Results — Recommended Wire Gauge</div>
+        <div class="results-panel__body">
+
+          <div class="awg-result">
+            <div class="awg-value" id="res-awg">—</div>
+            <div class="awg-label">AWG — Recommended Gauge</div>
+            <div class="awg-sublabel" id="res-awg-desc"></div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-secondary">
+              <div class="metric-secondary__value" id="res-amps">—</div>
+              <div class="metric-secondary__label">Current Draw (A)</div>
+            </div>
+            <div class="metric-secondary">
+              <div class="metric-secondary__value" id="res-run">—</div>
+              <div class="metric-secondary__label">Round-Trip Run (ft)</div>
+            </div>
+            <div class="metric-secondary">
+              <div class="metric-secondary__value" id="res-vdrop-v">—</div>
+              <div class="metric-secondary__label">Voltage Drop (V)</div>
+            </div>
+            <div class="metric-secondary">
+              <div class="metric-secondary__value" id="res-vdrop-pct">—</div>
+              <div class="metric-secondary__label">Voltage Drop (%)</div>
+            </div>
+          </div>
+
+          <div>
+            <p class="section-hint" style="margin-bottom: var(--sp-xs);">Voltage drop at recommended gauge:</p>
+            <div class="vdrop-bar-wrap">
+              <div class="vdrop-bar" id="vdrop-bar" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="upsized-note" id="upsized-note" style="display:none">
+            <strong>Consider sizing up to <span id="res-upsized">—</span> AWG</strong> for critical loads, long-term heat reduction, or if this run may carry higher current in the future.
+          </div>
+
+          <div class="method-note">
+            <strong>Methodology:</strong> Required circular mils = (10.75 × I × L) / V<sub>drop</sub>, where 10.75 is the resistivity constant for copper (Ω·CM/ft), I is current in amps, L is one-way run length in feet, and V<sub>drop</sub> is the acceptable voltage drop in volts. The smallest standard AWG gauge with circular mils ≥ the required value is selected. Source: ABYC E-11, NEC Chapter 9 Table 8.
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__name">OffGrid Reference</div>
+      <div class="site-footer__attribution">
+        A <a href="https://stratavitae.com" target="_blank" rel="noopener">Strata Vitae</a> Reference Site
+      </div>
+      <p class="site-footer__disclaimer">
+        Calculations are provided for planning purposes and are based on published electrical engineering standards. Always verify critical system components with a qualified electrician before installation.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // AWG table: sorted smallest to largest (circular mils)
+    const AWG_TABLE = [
+      { awg: '18',  cm: 1624   },
+      { awg: '16',  cm: 2583   },
+      { awg: '14',  cm: 4107   },
+      { awg: '12',  cm: 6530   },
+      { awg: '10',  cm: 10380  },
+      { awg: '8',   cm: 16510  },
+      { awg: '6',   cm: 26240  },
+      { awg: '4',   cm: 41740  },
+      { awg: '2',   cm: 66360  },
+      { awg: '1',   cm: 83690  },
+      { awg: '1/0', cm: 105600 },
+      { awg: '2/0', cm: 133100 },
+      { awg: '3/0', cm: 167800 },
+      { awg: '4/0', cm: 211600 },
+    ];
+
+    // Approximate continuous ampacity (open air, 60°C) for reference
+    const AMPACITY = {
+      '18': 10, '16': 13, '14': 18, '12': 25, '10': 30,
+      '8': 40, '6': 55, '4': 70, '2': 95, '1': 110,
+      '1/0': 125, '2/0': 145, '3/0': 165, '4/0': 195
+    };
+
+    const K = 10.75; // copper resistivity constant (Ω·CM/ft)
+
+    // DOM
+    const btnCalc     = document.getElementById('btn-calculate');
+    const btnReset    = document.getElementById('btn-reset');
+    const resultsPanel= document.getElementById('results-panel');
+    const ampNote     = document.getElementById('ampacity-note');
+    const toggleAmps  = document.getElementById('toggle-amps');
+    const toggleWatts = document.getElementById('toggle-watts');
+    const modeAmps    = document.getElementById('mode-amps');
+    const modeWatts   = document.getElementById('mode-watts');
+
+    let inputMode = 'amps';
+
+    // Toggle input mode
+    toggleAmps.addEventListener('click', () => {
+      inputMode = 'amps';
+      toggleAmps.classList.add('active');
+      toggleWatts.classList.remove('active');
+      modeAmps.classList.add('active');
+      modeWatts.classList.remove('active');
+    });
+    toggleWatts.addEventListener('click', () => {
+      inputMode = 'watts';
+      toggleWatts.classList.add('active');
+      toggleAmps.classList.remove('active');
+      modeWatts.classList.add('active');
+      modeAmps.classList.remove('active');
+    });
+
+    function getAmps() {
+      if (inputMode === 'amps') {
+        return parseFloat(document.getElementById('input-amps').value);
+      } else {
+        const w = parseFloat(document.getElementById('input-watts').value);
+        const v = parseFloat(document.querySelector('input[name="conv-voltage"]:checked').value);
+        return w / v;
+      }
+    }
+
+    function findGauge(requiredCM) {
+      return AWG_TABLE.find(g => g.cm >= requiredCM) || AWG_TABLE[AWG_TABLE.length - 1];
+    }
+
+    function nextGaugeUp(awg) {
+      const idx = AWG_TABLE.findIndex(g => g.awg === awg);
+      return idx < AWG_TABLE.length - 1 ? AWG_TABLE[idx + 1] : null;
+    }
+
+    function calcVdrop(amps, runFt, gaugeCM, sysVoltage) {
+      // R = (K × L × 2) / CM  (round trip)
+      const resistance = (K * runFt * 2) / gaugeCM;
+      const vdrop = amps * resistance;
+      const pct = (vdrop / sysVoltage) * 100;
+      return { vdrop, pct };
+    }
+
+    function calculate() {
+      const amps      = getAmps();
+      const runFt     = parseFloat(document.getElementById('run-length').value);
+      const vdropPct  = parseFloat(document.querySelector('input[name="vdrop"]:checked').value);
+      const sysV      = parseFloat(document.querySelector('input[name="sys-voltage"]:checked').value);
+
+      if (isNaN(amps) || amps <= 0 || isNaN(runFt) || runFt <= 0) return;
+
+      const vdropAllowed = sysV * (vdropPct / 100);
+      const requiredCM   = (K * amps * runFt) / vdropAllowed;
+      const gauge        = findGauge(requiredCM);
+      const { vdrop, pct } = calcVdrop(amps, runFt, gauge.cm, sysV);
+
+      // Display
+      document.getElementById('res-awg').textContent   = gauge.awg;
+      document.getElementById('res-amps').textContent  = amps.toFixed(1) + ' A';
+      document.getElementById('res-run').textContent   = (runFt * 2).toFixed(0) + ' ft';
+      document.getElementById('res-vdrop-v').textContent  = vdrop.toFixed(3) + ' V';
+      document.getElementById('res-vdrop-pct').textContent = pct.toFixed(2) + '%';
+
+      const desc = gauge.awg.includes('/') ? `${gauge.awg} AWG (${gauge.cm.toLocaleString()} CM)` : `${gauge.awg} AWG (${gauge.cm.toLocaleString()} CM)`;
+      document.getElementById('res-awg-desc').textContent = `${gauge.cm.toLocaleString()} circular mils`;
+
+      // Drop bar
+      const bar = document.getElementById('vdrop-bar');
+      const barPct = Math.min(pct / 10 * 100, 100);
+      bar.style.width = barPct + '%';
+      bar.classList.remove('warn', 'danger');
+      if (pct > 5) bar.classList.add('danger');
+      else if (pct > 3) bar.classList.add('warn');
+
+      // Upsize note
+      const upNote   = document.getElementById('upsized-note');
+      const nextGauge = nextGaugeUp(gauge.awg);
+      if (nextGauge && vdropPct >= 3) {
+        document.getElementById('res-upsized').textContent = nextGauge.awg;
+        upNote.style.display = 'block';
+      } else {
+        upNote.style.display = 'none';
+      }
+
+      // Ampacity warning for high currents
+      const ampacity = AMPACITY[gauge.awg] || 999;
+      ampNote.classList.toggle('visible', amps > ampacity * 0.8);
+
+      resultsPanel.classList.remove('hidden');
+      resultsPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    btnCalc.addEventListener('click', calculate);
+    btnReset.addEventListener('click', () => {
+      document.getElementById('input-amps').value  = '';
+      document.getElementById('input-watts').value = '';
+      document.getElementById('run-length').value  = '';
+      document.getElementById('vd3').checked = true;
+      document.getElementById('sv12').checked = true;
+      resultsPanel.classList.add('hidden');
+      ampNote.classList.remove('visible');
+    });
+  </script>
+
+</body>
+</html>

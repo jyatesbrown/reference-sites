@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free battery bank sizing calculator for van builds, overlanders, and off-grid systems. Enter your loads, select your chemistry, and get a recommended capacity in Ah and kWh.">
+  <title>Battery Bank Sizing Calculator — OffGrid Reference</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Page-specific additions */
+    .autonomy-group {
+      display: flex;
+      gap: var(--sp-sm);
+      flex-wrap: wrap;
+    }
+    .autonomy-option {
+      flex: 1;
+      min-width: 60px;
+    }
+    .autonomy-option input[type="radio"] { display: none; }
+    .autonomy-option label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: var(--sp-sm) var(--sp-xs);
+      background: var(--cream);
+      border: 1px solid var(--khaki);
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: 0.88rem;
+      letter-spacing: var(--track-wide);
+      color: var(--slate-mid);
+      transition: all 0.15s;
+      min-height: 48px;
+      text-align: center;
+      line-height: 1.2;
+    }
+    .autonomy-option label span {
+      font-size: 0.62rem;
+      color: var(--slate-light);
+      text-transform: uppercase;
+      letter-spacing: var(--track-wide);
+    }
+    .autonomy-option input[type="radio"]:checked + label {
+      background: var(--olive-dark);
+      color: var(--cream);
+      border-color: var(--olive-dark);
+    }
+    .autonomy-option input[type="radio"]:checked + label span {
+      color: var(--khaki);
+    }
+
+    /* Preset buttons */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-xs);
+    }
+    .btn-preset {
+      font-family: var(--font);
+      font-size: 0.72rem;
+      letter-spacing: var(--track-wide);
+      padding: 6px 10px;
+      background: var(--cream);
+      border: 1px solid var(--khaki);
+      border-radius: var(--radius);
+      color: var(--slate-mid);
+      cursor: pointer;
+      transition: all 0.15s;
+      min-height: 34px;
+    }
+    .btn-preset:hover {
+      background: var(--khaki-light);
+      border-color: var(--olive-light);
+      color: var(--olive-dark);
+    }
+
+    .section-hint {
+      font-size: 0.72rem;
+      color: var(--slate-light);
+      letter-spacing: var(--track-wide);
+      margin-bottom: var(--sp-xs);
+    }
+
+    .warning-banner {
+      background: #FEF3CD;
+      border: 1px solid #E6C84A;
+      border-radius: var(--radius);
+      padding: var(--sp-sm) var(--sp-md);
+      font-size: 0.78rem;
+      color: #7A6000;
+      display: none;
+    }
+    .warning-banner.visible { display: block; }
+
+    @media (max-width: 420px) {
+      .metrics-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="accent-bar"></div>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="index.html" class="site-logo">
+        <span class="site-logo__name">OffGrid Reference</span>
+        <span class="site-logo__tagline">Off-Grid Electrical Reference</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Tools</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-content">
+
+    <div class="page-hero">
+      <p class="page-hero__label">Battery Reference Tool</p>
+      <h1 class="page-hero__title">Battery Bank Sizing Calculator</h1>
+      <p class="page-hero__desc">Enter your loads, choose your system voltage and battery chemistry, and get a recommended bank size — adjusted for depth of discharge and days of autonomy.</p>
+    </div>
+
+    <div class="calc-layout">
+
+      <!-- STEP 1: System Configuration -->
+      <section class="calc-section" aria-labelledby="step1-head">
+        <div class="calc-section__head" id="step1-head">Step 1 — System Configuration</div>
+        <div class="calc-section__body">
+
+          <div class="field-group">
+            <label>System Voltage</label>
+            <div class="radio-group" role="radiogroup" aria-label="System voltage">
+              <div class="radio-option">
+                <input type="radio" name="voltage" id="v12" value="12" checked>
+                <label for="v12">12 V</label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="voltage" id="v24" value="24">
+                <label for="v24">24 V</label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="voltage" id="v48" value="48">
+                <label for="v48">48 V</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Battery Chemistry</label>
+            <div class="radio-group" role="radiogroup" aria-label="Battery chemistry">
+              <div class="radio-option">
+                <input type="radio" name="chemistry" id="chem-lifepo4" value="0.80" checked>
+                <label for="chem-lifepo4">LiFePO₄<br><small style="font-size:0.65em;letter-spacing:0">(Lithium)</small></label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="chemistry" id="chem-agm" value="0.50">
+                <label for="chem-agm">AGM<br><small style="font-size:0.65em;letter-spacing:0">(Sealed Lead)</small></label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="chemistry" id="chem-fla" value="0.50">
+                <label for="chem-fla">FLA<br><small style="font-size:0.65em;letter-spacing:0">(Flooded Lead)</small></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Days of Autonomy</label>
+            <p class="section-hint">How many days without solar/shore power should the bank sustain your loads?</p>
+            <div class="autonomy-group" role="radiogroup" aria-label="Days of autonomy">
+              <div class="autonomy-option">
+                <input type="radio" name="autonomy" id="aut1" value="1" checked>
+                <label for="aut1">1<span>Day</span></label>
+              </div>
+              <div class="autonomy-option">
+                <input type="radio" name="autonomy" id="aut2" value="2">
+                <label for="aut2">2<span>Days</span></label>
+              </div>
+              <div class="autonomy-option">
+                <input type="radio" name="autonomy" id="aut3" value="3">
+                <label for="aut3">3<span>Days</span></label>
+              </div>
+              <div class="autonomy-option">
+                <input type="radio" name="autonomy" id="aut4" value="4">
+                <label for="aut4">4<span>Days</span></label>
+              </div>
+              <div class="autonomy-option">
+                <input type="radio" name="autonomy" id="aut5" value="5">
+                <label for="aut5">5<span>Days</span></label>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- STEP 2: Loads -->
+      <section class="calc-section" aria-labelledby="step2-head">
+        <div class="calc-section__head" id="step2-head">Step 2 — Daily Loads</div>
+        <div class="calc-section__body">
+
+          <div>
+            <p class="section-hint">Add common loads quickly:</p>
+            <div class="preset-row" id="preset-row">
+              <button class="btn-preset" data-name="12V Compressor Fridge" data-watts="45" data-hours="24">Compressor Fridge</button>
+              <button class="btn-preset" data-name="LED Lighting" data-watts="20" data-hours="6">LED Lighting</button>
+              <button class="btn-preset" data-name="Laptop" data-watts="65" data-hours="4">Laptop</button>
+              <button class="btn-preset" data-name="Phone Charging" data-watts="18" data-hours="2">Phone Charging</button>
+              <button class="btn-preset" data-name="Fan" data-watts="30" data-hours="8">Fan</button>
+              <button class="btn-preset" data-name="Water Pump" data-watts="60" data-hours="0.5">Water Pump</button>
+              <button class="btn-preset" data-name="USB Hub" data-watts="25" data-hours="6">USB Hub</button>
+              <button class="btn-preset" data-name="CPAP (no humidifier)" data-watts="30" data-hours="8">CPAP</button>
+              <button class="btn-preset" data-name="Diesel Heater Controller" data-watts="10" data-hours="8">Diesel Heater</button>
+              <button class="btn-preset" data-name="Inverter Standby" data-watts="15" data-hours="24">Inverter Standby</button>
+            </div>
+          </div>
+
+          <table class="appliance-table" aria-label="Appliance loads">
+            <thead>
+              <tr>
+                <th class="col-name">Appliance / Load</th>
+                <th class="col-watts">Watts (W)</th>
+                <th class="col-hours">Hrs / Day</th>
+                <th class="col-del"><span class="visually-hidden">Remove</span></th>
+              </tr>
+            </thead>
+            <tbody id="appliance-body">
+              <!-- Rows injected by JS -->
+            </tbody>
+          </table>
+
+          <div class="btn-row">
+            <button class="btn btn-secondary" id="btn-add-row" type="button">+ Add Load</button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Warning -->
+      <div class="warning-banner" id="warning-banner">
+        ⚠️ Some rows are missing watts or hours values and will be skipped in the calculation.
+      </div>
+
+      <!-- Calculate button -->
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-calculate" type="button">Calculate Battery Bank</button>
+        <button class="btn btn-secondary" id="btn-reset" type="button">Reset</button>
+      </div>
+
+      <!-- RESULTS -->
+      <section class="results-panel hidden" id="results-panel" aria-live="polite" aria-label="Calculator results">
+        <div class="results-panel__head">Results — Recommended Battery Bank</div>
+        <div class="results-panel__body">
+
+          <div class="metric-primary">
+            <div>
+              <span class="metric-primary__value" id="res-ah">—</span>
+              <span class="metric-primary__unit">Ah</span>
+            </div>
+            <div class="metric-primary__label">Recommended Bank Capacity</div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-secondary">
+              <div class="metric-secondary__value" id="res-kwh">—</div>
+              <div class="metric-secondary__label">kWh (Total Bank)</div>
+            </div>
+            <div class="metric-secondary">
+              <div class="metric-secondary__value" id="res-daily-wh">—</div>
+              <div class="metric-secondary__label">Wh / Day (Load)</div>
+            </div>
+            <div class="metric-secondary">
+              <div class="metric-secondary__value" id="res-daily-ah">—</div>
+              <div class="metric-secondary__label">Ah / Day at <span id="res-voltage-label">12</span>V</div>
+            </div>
+            <div class="metric-secondary">
+              <div class="metric-secondary__value" id="res-dod">—</div>
+              <div class="metric-secondary__label">Depth of Discharge</div>
+            </div>
+          </div>
+
+          <div>
+            <p class="section-hint" style="margin-bottom: var(--sp-sm);">Common battery configurations to meet this requirement:</p>
+            <table class="battery-count-table" aria-label="Battery count options">
+              <thead>
+                <tr>
+                  <th>Battery Size</th>
+                  <th>Qty Needed</th>
+                </tr>
+              </thead>
+              <tbody id="battery-count-body">
+              </tbody>
+            </table>
+          </div>
+
+          <div class="method-note">
+            <strong>Methodology:</strong> Daily load (Wh) × days of autonomy ÷ depth of discharge = required bank capacity (Wh). Converted to Ah at your selected system voltage. Battery chemistry depth of discharge values: LiFePO₄ = 80%, AGM = 50%, Flooded Lead-Acid = 50%. Battery count rounded up to the nearest whole unit. Calculations follow published off-grid electrical engineering practice (see: Victron Energy Design Manual; Trojan Battery Application Manual; ABYC E-11).
+          </div>
+
+        </div>
+      </section>
+
+    </div><!-- end calc-layout -->
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__name">OffGrid Reference</div>
+      <div class="site-footer__attribution">
+        A <a href="https://stratavitae.com" target="_blank" rel="noopener">Strata Vitae</a> Reference Site
+      </div>
+      <p class="site-footer__disclaimer">
+        Calculations are provided for planning purposes and are based on published electrical engineering standards. Always verify critical system components with a qualified electrician before installation.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // ─── State ────────────────────────────────────────────────────────────────
+    let rowId = 0;
+
+    // ─── Default rows ─────────────────────────────────────────────────────────
+    const defaults = [
+      { name: '12V Compressor Fridge', watts: 45, hours: 24 },
+      { name: 'LED Lighting',          watts: 20, hours: 6  },
+      { name: 'Laptop',                watts: 65, hours: 4  },
+    ];
+
+    // ─── DOM refs ─────────────────────────────────────────────────────────────
+    const tbody        = document.getElementById('appliance-body');
+    const btnAdd       = document.getElementById('btn-add-row');
+    const btnCalc      = document.getElementById('btn-calculate');
+    const btnReset     = document.getElementById('btn-reset');
+    const resultsPanel = document.getElementById('results-panel');
+    const warningBanner= document.getElementById('warning-banner');
+    const presetRow    = document.getElementById('preset-row');
+
+    // ─── Add appliance row ────────────────────────────────────────────────────
+    function addRow(name = '', watts = '', hours = '') {
+      const id = ++rowId;
+      const tr = document.createElement('tr');
+      tr.dataset.rowId = id;
+      tr.innerHTML = `
+        <td class="col-name">
+          <input type="text" aria-label="Appliance name" placeholder="e.g. Fridge" value="${name}">
+        </td>
+        <td class="col-watts">
+          <input type="number" min="0" step="1" aria-label="Watts" placeholder="W" value="${watts}">
+        </td>
+        <td class="col-hours">
+          <input type="number" min="0" max="24" step="0.5" aria-label="Hours per day" placeholder="Hrs" value="${hours}">
+        </td>
+        <td class="col-del">
+          <button class="btn-del" type="button" aria-label="Remove ${name || 'this load'}">✕</button>
+        </td>
+      `;
+      tr.querySelector('.btn-del').addEventListener('click', () => {
+        tr.remove();
+        clearResults();
+      });
+      tbody.appendChild(tr);
+    }
+
+    // ─── Preset buttons ───────────────────────────────────────────────────────
+    presetRow.querySelectorAll('.btn-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        addRow(btn.dataset.name, btn.dataset.watts, btn.dataset.hours);
+      });
+    });
+
+    // ─── Calculate ────────────────────────────────────────────────────────────
+    function calculate() {
+      const voltage  = parseFloat(document.querySelector('input[name="voltage"]:checked').value);
+      const dod      = parseFloat(document.querySelector('input[name="chemistry"]:checked').value);
+      const autonomy = parseInt(document.querySelector('input[name="autonomy"]:checked').value, 10);
+
+      const rows = tbody.querySelectorAll('tr');
+      let dailyWh = 0;
+      let hasIncomplete = false;
+
+      rows.forEach(tr => {
+        const inputs = tr.querySelectorAll('input');
+        const w = parseFloat(inputs[1].value);
+        const h = parseFloat(inputs[2].value);
+        if (!isNaN(w) && !isNaN(h) && w > 0 && h > 0) {
+          dailyWh += w * h;
+        } else if (inputs[1].value !== '' || inputs[2].value !== '') {
+          hasIncomplete = true;
+        }
+      });
+
+      warningBanner.classList.toggle('visible', hasIncomplete);
+
+      if (dailyWh === 0) {
+        clearResults();
+        return;
+      }
+
+      // Core calculation
+      const dailyAh      = dailyWh / voltage;
+      const requiredWh   = dailyWh * autonomy;
+      const bankWh       = requiredWh / dod;
+      const bankAh       = bankWh / voltage;
+
+      // Display
+      document.getElementById('res-ah').textContent       = Math.ceil(bankAh);
+      document.getElementById('res-kwh').textContent      = (bankWh / 1000).toFixed(2) + ' kWh';
+      document.getElementById('res-daily-wh').textContent = Math.round(dailyWh) + ' Wh';
+      document.getElementById('res-daily-ah').textContent = dailyAh.toFixed(1) + ' Ah';
+      document.getElementById('res-dod').textContent      = (dod * 100) + '%';
+      document.getElementById('res-voltage-label').textContent = voltage;
+
+      // Battery count table
+      const sizes = [100, 200, 300, 400];
+      const countBody = document.getElementById('battery-count-body');
+      countBody.innerHTML = '';
+      sizes.forEach(sz => {
+        const qty = Math.ceil(bankAh / sz);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${sz} Ah</td><td>${qty} × ${sz} Ah = ${qty * sz} Ah total</td>`;
+        countBody.appendChild(tr);
+      });
+
+      resultsPanel.classList.remove('hidden');
+      resultsPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function clearResults() {
+      resultsPanel.classList.add('hidden');
+    }
+
+    // ─── Reset ────────────────────────────────────────────────────────────────
+    function resetAll() {
+      tbody.innerHTML = '';
+      rowId = 0;
+      defaults.forEach(d => addRow(d.name, d.watts, d.hours));
+      // Reset radios
+      document.getElementById('v12').checked       = true;
+      document.getElementById('chem-lifepo4').checked = true;
+      document.getElementById('aut1').checked      = true;
+      clearResults();
+      warningBanner.classList.remove('visible');
+    }
+
+    // ─── Event listeners ──────────────────────────────────────────────────────
+    btnAdd.addEventListener('click', () => addRow());
+    btnCalc.addEventListener('click', calculate);
+    btnReset.addEventListener('click', resetAll);
+
+    // Recalculate on radio change
+    document.querySelectorAll('input[name="voltage"], input[name="chemistry"], input[name="autonomy"]')
+      .forEach(el => el.addEventListener('change', () => {
+        if (!resultsPanel.classList.contains('hidden')) calculate();
+      }));
+
+    // ─── Init ─────────────────────────────────────────────────────────────────
+    defaults.forEach(d => addRow(d.name, d.watts, d.hours));
+  </script>
+
+</body>
+</

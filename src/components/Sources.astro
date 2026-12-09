@@ -1,0 +1,18 @@
+---
+import type { Source } from '../lib/types';
+import { md } from '../lib/md';
+interface Props { sources: Source[]; title?: string; method?: string }
+const { sources, title = 'Sources and method', method } = Astro.props;
+---
+<section class="sources" aria-labelledby="src-h">
+  <h2 id="src-h">{title}</h2>
+  {method && <p class="method" set:html={md(method)} />}
+  <ol>
+    {sources.map((s) => (
+      <li>
+        {s.url ? <a href={s.url} rel="noopener">{s.label}</a> : <span>{s.label}</span>}
+        {s.note && <span class="src-note"> {s.note}</span>}
+      </li>
+    ))}
+  </ol>
+</section>

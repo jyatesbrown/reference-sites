@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free battery run-time estimator for off-grid and van build systems. Enter your battery bank and loads to see exactly how long your power will last.">
+  <title>Run-Time Estimator — OffGrid Reference</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .runtime-primary {
+      text-align: center;
+      padding: var(--sp-lg) var(--sp-md);
+      border-bottom: 1px solid var(--khaki);
+    }
+    .runtime-value {
+      font-size: 3.5rem;
+      font-weight: bold;
+      color: var(--olive-dark);
+      line-height: 1;
+    }
+    .runtime-label {
+      font-size: 0.72rem;
+      letter-spacing: var(--track-wider);
+      text-transform: uppercase;
+      color: var(--slate-mid);
+      margin-top: var(--sp-xs);
+    }
+    .runtime-sub {
+      font-size: 0.88rem;
+      color: var(--slate-mid);
+      margin-top: var(--sp-xs);
+    }
+
+    .appliance-breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: var(--sp-sm);
+    }
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--sp-sm);
+      background: var(--khaki-light);
+      border: 1px solid var(--khaki);
+      border-radius: var(--radius);
+      font-size: 0.85rem;
+    }
+    .breakdown-row__name {
+      color: var(--slate-dark);
+      flex: 1;
+    }
+    .breakdown-row__watts {
+      color: var(--slate-mid);
+      font-size: 0.78rem;
+      margin: 0 var(--sp-sm);
+    }
+    .breakdown-row__time {
+      font-weight: bold;
+      color: var(--olive-mid);
+      white-space: nowrap;
+    }
+
+    .usable-bar-wrap {
+      background: var(--khaki-light);
+      border-radius: var(--radius);
+      height: 12px;
+      overflow: hidden;
+    }
+    .usable-bar {
+      height: 100%;
+      background: var(--olive-light);
+      border-radius: var(--radius);
+      transition: width 0.4s ease;
+    }
+
+    .warning-low {
+      background: #FEF3CD;
+      border: 1px solid #E6C84A;
+      border-radius: var(--radius);
+      padding: var(--sp-sm) var(--sp-md);
+      font-size: 0.78rem;
+      color: #7A6000;
+      display: none;
+    }
+    .warning-low.visible { display: block; }
+  </style>
+</head>
+<body>
+
+  <div class="accent-bar"></div>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="index.html" class="site-logo">
+        <span class="site-logo__name">OffGrid Reference</span>
+        <span class="site-logo__tagline">Off-Grid Electrical Reference</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Tools</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-content">
+
+    <div class="page-hero">
+      <p class="page-hero__label">Power Reference Tool</p>
+      <h1 class="page-hero__title">Run-Time Estimator</h1>
+      <p class="page-hero__desc">Given your battery bank and active loads, see how long your system will run before hitting your chemistry's depth-of-discharge limit — with a per-appliance breakdown.</p>
+    </div>
+
+    <div class="calc-layout">
+
+      <!-- STEP 1: Battery Bank -->
+      <section class="calc-section" aria-labelledby="s1-head">
+        <div class="calc-section__head" id="s1-head">Step 1 — Battery Bank</div>
+        <div class="calc-section__body">
+
+          <div class="field-group">
+            <label for="bank-ah">Battery Bank Capacity (Ah)</label>
+            <input type="number" id="bank-ah" min="1" step="1" placeholder="e.g. 200">
+          </div>
+
+          <div class="field-group">
+            <label>System Voltage</label>
+            <div class="radio-group" role="radiogroup" aria-label="System voltage">
+              <div class="radio-option">
+                <input type="radio" name="voltage" id="v12" value="12" checked>
+                <label for="v12">12 V</label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="voltage" id="v24" value="24">
+                <label for="v24">24 V</label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="voltage" id="v48" value="48">
+                <label for="v48">48 V</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Battery Chemistry</label>
+            <div class="radio-group" role="radiogroup" aria-label="Battery chemistry">
+              <div class="radio-option">
+                <input type="radio" name="chemistry" id="chem-li" value="0.80" checked>
+                <label for="chem-li">LiFePO₄<br><small style="font-size:0.62em;letter-spacing:0">80% DoD</small></label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="chemistry" id="chem-agm" value="0.50">
+                <label for="chem-agm">AGM<br><small style="font-size:0.62em;letter-spacing:0">50% DoD</small></label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="chemistry" id="chem-fla" value="0.50">
+                <label for="chem-fla">FLA<br><small style="font-size:0.62em;letter-spacing:0">50% DoD</small></label>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- STEP 2: Active Loads -->
+      <section class="calc-section" aria-labelledby="s2-head">
+        <div class="calc-section__head" id="s2-head">Step 2 — Active Loads</div>
+        <div class="calc-section__body">
+
+          <p class="section-hint">Enter the appliances that will be running simultaneously.</p>
+
+          <div class="preset-row" id="preset-row">
+            <button class="btn-preset" data-name="12V Compressor Fridge" data-watts="45">Compressor Fridge</button>
+            <button class="btn-preset" data-name="LED Lighting" data-watts="20">LED Lighting</button>
+            <button class="btn-preset" data-name="Laptop" data-watts="65">Laptop</button>
+            <button class="btn-preset" data-name="Fan" data-watts="30">Fan</button>
+            <button class="btn-preset" data-name="Phone Charging" data-watts="18">Phone Charging</button>
+            <button class="btn-preset" data-name="CPAP" data-watts="30">CPAP</button>
+            <button class="btn-preset" data-name="Water Pump" data-watts="60">Water Pump</button>
+            <button class="btn-preset" data-name="Diesel Heater" data-watts="10">Diesel Heater</button>
+          </div>
+
+          <table class="appliance-table" aria-label="Active loads">
+            <thead>
+              <tr>
+                <th class="col-name">Appliance / Load</th>
+                <th class="col-watts">Watts (W)</th>
+                <th class="col-del"><span class="visually-hidden">Remove</span></th>
+              </tr>
+            </thead>
+            <tbody id="appliance-body"></tbody>
+          </table>
+
+          <div class="btn-row">
+            <button class="btn btn-secondary" id="btn-add" type="button">+ Add Load</button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Calculate -->
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-calculate" type="button">Calculate Run Time</button>
+        <button class="btn btn-secondary" id="btn-reset" type="button">Reset</button>
+      </div>
+
+      <div class="warning-low" id="warning-low">
+        ⚠️ Some rows are missing wattage values and will be skipped.
+      </div>
+
+      <!-- RESULTS -->
+      <section class="results-panel hidden" id="results-panel" aria-live="polite">
+        <div class="results-panel__head">Results — Estimated Run Time</div>
+        <div class="results-panel__body">
+
+          <div class="runtime-primary">
+            <div class="runtime-value" id="res-time">—</div>
+            <div class="runtime-label">Total Run Time at Current Load</div>
+            <div class="runtime-sub" id="res-time-sub"></div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-secondary">
+              <div class="metric-secondary__value" id="res-usable-wh">—</div>
+              <div class="metric-secondary__label">Usable Energy (Wh)</div>
+            </div>
+            <div class="metric-secondary">
+              <div class="metric-secondary__value" id="res-total-w">—</div>
+              <div class="metric-secondary__label">Total Active Load (W)</div>
+            </div>
+            <div class="metric-secondary">
+              <div class="metric-secondary__value" id="res-usable-ah">—</div>
+              <div class="metric-secondary__label">Usable Capacity (Ah)</div>
+            </div>
+            <div class="metric-secondary">
+              <div class="metric-secondary__value" id="res-dod">—</div>
+              <div class="metric-secondary__label">Depth of Discharge</div>
+            </div>
+          </div>
+
+          <div>
+            <p class="section-hint" style="margin-bottom: var(--sp-sm);">Energy remaining as load runs:</p>
+            <div class="usable-bar-wrap">
+              <div class="usable-bar" id="usable-bar" style="width: 100%"></div>
+            </div>
+          </div>
+
+          <div>
+            <p class="section-hint" style="margin-bottom: var(--sp-sm);">Run time per appliance (running alone):</p>
+            <div class="appliance-breakdown" id="breakdown-list"></div>
+          </div>
+
+          <div class="method-note">
+            <strong>Methodology:</strong> Usable energy (Wh) = Bank capacity (Ah) × system voltage × depth of discharge. Run time (hours) = Usable Wh ÷ total active load (W). Per-appliance run time shows how long the bank would last running that appliance alone at full DoD. DoD values: LiFePO₄ = 80%, AGM = 50%, FLA = 50%.
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__name">OffGrid Reference</div>
+      <div class="site-footer__attribution">
+        A <a href="https://stratavitae.com" target="_blank" rel="noopener">Strata Vitae</a> Reference Site
+      </div>
+      <p class="site-footer__disclaimer">
+        Calculations are provided for planning purposes and are based on published electrical engineering standards. Always verify critical system components with a qualified electrician before installation.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    let rowId = 0;
+    const tbody        = document.getElementById('appliance-body');
+    const btnAdd       = document.getElementById('btn-add');
+    const btnCalc      = document.getElementById('btn-calculate');
+    const btnReset     = document.getElementById('btn-reset');
+    const resultsPanel = document.getElementById('results-panel');
+    const warningLow   = document.getElementById('warning-low');
+
+    const defaults = [
+      { name: '12V Compressor Fridge', watts: 45 },
+      { name: 'LED Lighting',          watts: 20 },
+    ];
+
+    function addRow(name = '', watts = '') {
+      const id = ++rowId;
+      const tr = document.createElement('tr');
+      tr.dataset.rowId = id;
+      tr.innerHTML = `
+        <td class="col-name">
+          <input type="text" aria-label="Appliance name" placeholder="e.g. Fridge" value="${name}">
+        </td>
+        <td class="col-watts">
+          <input type="number" min="0" step="1" aria-label="Watts" placeholder="W" value="${watts}">
+        </td>
+        <td class="col-del">
+          <button class="btn-del" type="button" aria-label="Remove load">✕</button>
+        </td>
+      `;
+      tr.querySelector('.btn-del').addEventListener('click', () => {
+        tr.remove();
+        resultsPanel.classList.add('hidden');
+      });
+      tbody.appendChild(tr);
+    }
+
+    document.querySelectorAll('.btn-preset').forEach(btn => {
+      btn.addEventListener('click', () => addRow(btn.dataset.name, btn.dataset.watts));
+    });
+
+    function formatTime(hours) {
+      if (hours >= 24) {
+        const days  = Math.floor(hours / 24);
+        const hrs   = Math.round(hours % 24);
+        return hrs > 0 ? `${days}d ${hrs}h` : `${days}d`;
+      }
+      const h = Math.floor(hours);
+      const m = Math.round((hours - h) * 60);
+      if (h === 0) return `${m}m`;
+      return m > 0 ? `${h}h ${m}m` : `${h}h`;
+    }
+
+    function calculate() {
+      const bankAh  = parseFloat(document.getElementById('bank-ah').value);
+      const voltage = parseFloat(document.querySelector('input[name="voltage"]:checked').value);
+      const dod     = parseFloat(document.querySelector('input[name="chemistry"]:checked').value);
+
+      if (isNaN(bankAh) || bankAh <= 0) return;
+
+      const usableWh  = bankAh * voltage * dod;
+      const usableAh  = bankAh * dod;
+
+      const rows = tbody.querySelectorAll('tr');
+      let totalW = 0;
+      let hasIncomplete = false;
+      const loadItems = [];
+
+      rows.forEach(tr => {
+        const inputs = tr.querySelectorAll('input');
+        const name   = inputs[0].value || 'Unnamed load';
+        const w      = parseFloat(inputs[1].value);
+        if (!isNaN(w) && w > 0) {
+          totalW += w;
+          loadItems.push({ name, watts: w });
+        } else if (inputs[1].value !== '') {
+          hasIncomplete = true;
+        }
+      });
+
+      warningLow.classList.toggle('visible', hasIncomplete);
+
+      if (totalW === 0) return;
+
+      const runHours = usableWh / totalW;
+
+      // Primary display
+      document.getElementById('res-time').textContent    = formatTime(runHours);
+      document.getElementById('res-time-sub').textContent = `${runHours.toFixed(1)} hours total · ${usableWh.toFixed(0)} Wh ÷ ${totalW} W`;
+      document.getElementById('res-usable-wh').textContent = Math.round(usableWh) + ' Wh';
+      document.getElementById('res-total-w').textContent   = totalW + ' W';
+      document.getElementById('res-usable-ah').textContent = usableAh.toFixed(1) + ' Ah';
+      document.getElementById('res-dod').textContent       = (dod * 100) + '%';
+
+      // Per-appliance breakdown
+      const list = document.getElementById('breakdown-list');
+      list.innerHTML = '';
+      loadItems.forEach(item => {
+        const itemHours = usableWh / item.watts;
+        const div = document.createElement('div');
+        div.className = 'breakdown-row';
+        div.innerHTML = `
+          <span class="breakdown-row__name">${item.name}</span>
+          <span class="breakdown-row__watts">${item.watts} W alone</span>
+          <span class="breakdown-row__time">${formatTime(itemHours)}</span>
+        `;
+        list.appendChild(div);
+      });
+
+      resultsPanel.classList.remove('hidden');
+      resultsPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function reset() {
+      tbody.innerHTML = '';
+      rowId = 0;
+      defaults.forEach(d => addRow(d.name, d.watts));
+      document.getElementById('bank-ah').value = '';
+      document.getElementById('v12').checked   = true;
+      document.getElementById('chem-li').checked = true;
+      resultsPanel.classList.add('hidden');
+      warningLow.classList.remove('visible');
+    }
+
+    btnAdd.addEventListener('click', () => addRow());
+    btnCalc.addEventListener('click', calculate);
+    btnReset.addEventListener('click', reset);
+
+    defaults.forEach(d => addRow(d.name, d.watts));
+  </script>
+
+</body>
+</html>

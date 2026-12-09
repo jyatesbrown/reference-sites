@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free egg production estimator for backyard chickens. Get realistic weekly and annual egg yield estimates by breed, flock age, and season — based on published poultry science.">
+  <title>Egg Production Estimator — Backyard Provisioner</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .breed-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-xs);
+    }
+    @media (min-width: 500px) { .breed-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .breed-option input[type="radio"] { display: none; }
+    .breed-option label {
+      display: flex;
+      flex-direction: column;
+      padding: var(--sp-sm);
+      background: var(--cream);
+      border: 1px solid var(--sage-light);
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: 0.78rem;
+      color: var(--ink-mid);
+      transition: all 0.15s;
+      min-height: 72px;
+      line-height: 1.3;
+    }
+    .breed-option label .b-name {
+      font-weight: bold;
+      color: var(--umber-mid);
+      margin-bottom: 2px;
+      font-size: 0.82rem;
+    }
+    .breed-option label .b-rate {
+      font-size: 0.68rem;
+      color: var(--sage);
+      letter-spacing: var(--track-wide);
+    }
+    .breed-option label .b-examples {
+      font-size: 0.62rem;
+      color: var(--ink-faint);
+      margin-top: 2px;
+    }
+    .breed-option input[type="radio"]:checked + label {
+      background: var(--umber);
+      color: var(--cream);
+      border-color: var(--umber);
+    }
+    .breed-option input[type="radio"]:checked + label .b-name { color: var(--cream); }
+    .breed-option input[type="radio"]:checked + label .b-rate { color: var(--straw); }
+    .breed-option input[type="radio"]:checked + label .b-examples { color: var(--umber-light); }
+
+    .season-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--sp-xs);
+    }
+    .season-option input[type="radio"] { display: none; }
+    .season-option label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: var(--sp-sm) var(--sp-xs);
+      background: var(--cream);
+      border: 1px solid var(--sage-light);
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: 0.72rem;
+      color: var(--ink-light);
+      transition: all 0.15s;
+      min-height: 56px;
+      text-align: center;
+      line-height: 1.2;
+    }
+    .season-option label .s-icon { font-size: 1.2rem; display: block; margin-bottom: 2px; }
+    .season-option input[type="radio"]:checked + label {
+      background: var(--umber);
+      color: var(--cream);
+      border-color: var(--umber);
+    }
+
+    .egg-visual {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      padding: var(--sp-md) 0;
+      border-bottom: 1px solid var(--sage-light);
+    }
+    .egg-icon { font-size: 1.1rem; line-height: 1; }
+    .egg-icon.faded { opacity: 0.2; }
+
+    .seasonal-bar-wrap {
+      background: var(--straw);
+      border-radius: var(--radius);
+      height: 8px;
+      overflow: hidden;
+    }
+    .seasonal-bar {
+      height: 100%;
+      background: var(--sage);
+      border-radius: var(--radius);
+      transition: width 0.4s;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="accent-bar"></div>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="index.html" class="site-logo">
+        <span class="site-logo__name">Backyard Provisioner</span>
+        <span class="site-logo__tagline">Small-Scale Food Production Reference</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Tools</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-content">
+
+    <div class="page-hero">
+      <p class="page-hero__label">Flock Reference Tool</p>
+      <h1 class="page-hero__title">Egg Production Estimator</h1>
+      <p class="page-hero__desc">Get a realistic egg yield estimate for your flock — accounting for breed lay rate, flock age, seasonal light variation, and molt. Based on published poultry science research.</p>
+    </div>
+
+    <div class="calc-layout">
+
+      <section class="calc-section" aria-labelledby="s1-head">
+        <div class="calc-section__head" id="s1-head">Step 1 — Flock</div>
+        <div class="calc-section__body">
+          <div class="field-group">
+            <label for="hen-count">Number of Laying Hens</label>
+            <input type="number" id="hen-count" min="1" step="1" placeholder="e.g. 6">
+          </div>
+          <p class="section-hint">Count only hens — not roosters, chicks, or non-laying birds.</p>
+        </div>
+      </section>
+
+      <section class="calc-section" aria-labelledby="s2-head">
+        <div class="calc-section__head" id="s2-head">Step 2 — Breed Category</div>
+        <div class="calc-section__body">
+          <div class="breed-grid" role="radiogroup" aria-label="Breed category">
+            <div class="breed-option">
+              <input type="radio" name="breed" id="br-production" value="300">
+              <label for="br-production">
+                <span class="b-name">High Production</span>
+                <span class="b-rate">~300 eggs/year</span>
+                <span class="b-examples">Leghorn, ISA Brown, Golden Comet, Sex-link</span>
+              </label>
+            </div>
+            <div class="breed-option">
+              <input type="radio" name="breed" id="br-good" value="260" checked>
+              <label for="br-good">
+                <span class="b-name">Good Layer</span>
+                <span class="b-rate">~260 eggs/year</span>
+                <span class="b-examples">Plymouth Rock, RIR, Australorp, Delaware</span>
+              </label>
+            </div>
+            <div class="breed-option">
+              <input type="radio" name="breed" id="br-moderate" value="200">
+              <label for="br-moderate">
+                <span class="b-name">Moderate Layer</span>
+                <span class="b-rate">~200 eggs/year</span>
+                <span class="b-examples">Orpington, Wyandotte, Sussex, Dominique</span>
+              </label>
+            </div>
+            <div class="breed-option">
+              <input type="radio" name="breed" id="br-heritage" value="150">
+              <label for="br-heritage">
+                <span class="b-name">Heritage / Dual-Purpose</span>
+                <span class="b-rate">~150 eggs/year</span>
+                <span class="b-examples">Buckeye, Chantecler, Java, Old breeds</span>
+              </label>
+            </div>
+            <div class="breed-option">
+              <input type="radio" name="breed" id="br-bantam" value="160">
+              <label for="br-bantam">
+                <span class="b-name">Bantam</span>
+                <span class="b-rate">~160 eggs/year</span>
+                <span class="b-examples">Silkie, Dutch, Serama, Cochin bantam</span>
+              </label>
+            </div>
+            <div class="breed-option">
+              <input type="radio" name="breed" id="br-ornamental" value="80">
+              <label for="br-ornamental">
+                <span class="b-name">Ornamental / Poor Layer</span>
+                <span class="b-rate">~80 eggs/year</span>
+                <span class="b-examples">Polish, Frizzle, Showgirl, Sebright</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="calc-section" aria-labelledby="s3-head">
+        <div class="calc-section__head" id="s3-head">Step 3 — Flock Age</div>
+        <div class="calc-section__body">
+          <div class="radio-group" role="radiogroup" aria-label="Flock age">
+            <div class="radio-option">
+              <input type="radio" name="age" id="age-pullet" value="0">
+              <label for="age-pullet">Pullets<br><small style="font-size:0.62em;letter-spacing:0">Under 20 weeks</small></label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="age" id="age-peak" value="1.0" checked>
+              <label for="age-peak">Year 1<br><small style="font-size:0.62em;letter-spacing:0">20 wks – 18 mo</small></label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="age" id="age-year2" value="0.80">
+              <label for="age-year2">Year 2<br><small style="font-size:0.62em;letter-spacing:0">~80% of peak</small></label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="age" id="age-year3" value="0.65">
+              <label for="age-year3">Year 3<br><small style="font-size:0.62em;letter-spacing:0">~65% of peak</small></label>
+            </div>
+            <div class="radio-option">
+              <input type="radio" name="age" id="age-senior" value="0.50">
+              <label for="age-senior">Year 4+<br><small style="font-size:0.62em;letter-spacing:0">~50% of peak</small></label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="calc-section" aria-labelledby="s4-head">
+        <div class="calc-section__head" id="s4-head">Step 4 — Season</div>
+        <div class="calc-section__body">
+          <p class="section-hint" style="margin-bottom: var(--sp-sm);">Laying is driven by daylight hours. Without supplemental light, production drops significantly in fall and winter.</p>
+          <div class="season-grid" role="radiogroup" aria-label="Season">
+            <div class="season-option">
+              <input type="radio" name="season" id="s-spring" value="1.10">
+              <label for="s-spring"><span class="s-icon">🌸</span>Spring</label>
+            </div>
+            <div class="season-option">
+              <input type="radio" name="season" id="s-summer" value="1.0" checked>
+              <label for="s-summer"><span class="s-icon">☀️</span>Summer</label>
+            </div>
+            <div class="season-option">
+              <input type="radio" name="season" id="s-fall" value="0.75">
+              <label for="s-fall"><span class="s-icon">🍂</span>Fall</label>
+            </div>
+            <div class="season-option">
+              <input type="radio" name="season" id="s-winter" value="0.45">
+              <label for="s-winter"><span class="s-icon">❄️</span>Winter</label>
+            </div>
+          </div>
+          <div class="field-group" style="margin-top: var(--sp-sm);">
+            <label>Supplemental Lighting?</label>
+            <div class="radio-group" role="radiogroup" aria-label="Supplemental light">
+              <div class="radio-option">
+                <input type="radio" name="supp-light" id="sl-no" value="1.0" checked>
+                <label for="sl-no">No supplemental light</label>
+              </div>
+              <div class="radio-option">
+                <input type="radio" name="supp-light" id="sl-yes" value="1.45">
+                <label for="sl-yes">14+ hrs light/day maintained</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-calculate" type="button">Estimate Egg Production</button>
+        <button class="btn btn-secondary" id="btn-reset" type="button">Reset</button>
+      </div>
+
+      <section class="results-panel hidden" id="results-panel" aria-live="polite">
+        <div class="results-panel__head">Results — Estimated Egg Production</div>
+        <div class="results-panel__body">
+
+          <div class="metric-primary">
+            <div>
+              <span class="metric-primary__value" id="res-per-week">—</span>
+              <span class="metric-primary__unit">eggs/week</span>
+            </div>
+            <div class="metric-primary__label">Estimated Weekly Yield (current season)</div>
+          </div>
+
+          <div class="egg-visual" id="egg-visual" aria-hidden="true"></div>
+
+          <div>
+            <div class="result-row">
+              <span class="result-row__label">Per day (average)</span>
+              <span class="result-row__value" id="res-per-day">—</span>
+            </div>
+            <div class="result-row">
+              <span class="result-row__label">Per month (this season)</span>
+              <span class="result-row__value" id="res-per-month">—</span>
+            </div>
+            <div class="result-row">
+              <span class="result-row__label">Dozens per month</span>
+              <span class="result-row__value" id="res-dozens">—</span>
+            </div>
+            <div class="result-row">
+              <span class="result-row__label">Annual estimate</span>
+              <span class="result-row__value" id="res-annual">—</span>
+            </div>
+          </div>
+
+          <div>
+            <p class="section-hint" style="margin-bottom: var(--sp-sm);">Seasonal production relative to peak:</p>
+            <div class="seasonal-bar-wrap">
+              <div class="seasonal-bar" id="seasonal-bar" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="method-note">
+            <strong>Methodology:</strong> Base annual rate from published breed production data (Mercia, 2001; Gentry et al., University of Kentucky). Age multipliers: Year 1 = 100%, Year 2 = 80%, Year 3 = 65%, Year 4+ = 50% (Appleby et al., Poultry Behaviour and Welfare). Seasonal multipliers without supplemental light: Spring = 110%, Summer = 100%, Fall = 75%, Winter = 45% (Jull, 1938; NRC 1994). Supplemental lighting to 14+ hrs/day normalizes production to summer levels. Weekly and monthly figures are averages — individual variation, molt, and health will affect actual output.
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__name">Backyard Provisioner</div>
+      <div class="site-footer__attribution">
+        A <a href="https://stratavitae.com" target="_blank" rel="noopener">Strata Vitae</a> Reference Site
+      </div>
+      <p class="site-footer__disclaimer">
+        All calculations are based on published university extension service guidelines and peer-reviewed poultry science. Individual results will vary.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('btn-calculate').addEventListener('click', calculate);
+    document.getElementById('btn-reset').addEventListener('click', reset);
+
+    function calculate() {
+      const hens       = parseInt(document.getElementById('hen-count').value);
+      const baseRate   = parseFloat(document.querySelector('input[name="breed"]:checked').value);
+      const ageMult    = parseFloat(document.querySelector('input[name="age"]:checked').value);
+      const seasonMult = parseFloat(document.querySelector('input[name="season"]:checked').value);
+      const lightMult  = parseFloat(document.querySelector('input[name="supp-light"]:checked').value);
+
+      if (isNaN(hens) || hens < 1) return;
+      if (ageMult === 0) {
+        document.getElementById('results-panel').classList.remove('hidden');
+        document.getElementById('res-per-week').textContent = '0';
+        document.getElementById('res-per-day').textContent  = '0';
+        document.getElementById('res-per-month').textContent= '0';
+        document.getElementById('res-dozens').textContent   = '0';
+        document.getElementById('res-annual').textContent   = '0 eggs/year';
+        document.getElementById('egg-visual').innerHTML = '<span style="font-size:0.85rem;color:var(--ink-faint)">Pullets are not yet laying.</span>';
+        document.getElementById('seasonal-bar').style.width = '0%';
+        document.getElementById('results-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
+
+      // Effective seasonal multiplier — supplemental light overrides winter/fall drop
+      const effectiveSeason = lightMult > 1 ? Math.max(seasonMult, 1.0) : seasonMult;
+      const peakDailyRate   = baseRate / 365; // eggs per hen per day at peak
+      const currentDailyRate= peakDailyRate * ageMult * effectiveSeason;
+      const perDay  = currentDailyRate * hens;
+      const perWeek = perDay * 7;
+      const perMonth= perDay * 30.4;
+      const annual  = peakDailyRate * ageMult * hens * (
+        // Weighted annual average across seasons
+        lightMult > 1 ? 1.0 : (1.10 * 91 + 1.0 * 92 + 0.75 * 91 + 0.45 * 91) / 365
+      ) * 365;
+
+      document.getElementById('res-per-week').textContent  = perWeek.toFixed(1);
+      document.getElementById('res-per-day').textContent   = perDay.toFixed(1) + ' eggs';
+      document.getElementById('res-per-month').textContent = Math.round(perMonth) + ' eggs';
+      document.getElementById('res-dozens').textContent    = (perMonth / 12).toFixed(1) + ' doz';
+      document.getElementById('res-annual').textContent    = Math.round(annual) + ' eggs/year';
+
+      // Egg visual (up to 28)
+      const visual = document.getElementById('egg-visual');
+      visual.innerHTML = '';
+      const showEggs = Math.min(28, Math.round(perWeek));
+      const totalSlots = Math.min(28, Math.max(showEggs, 14));
+      for (let i = 0; i < totalSlots; i++) {
+        const span = document.createElement('span');
+        span.className = 'egg-icon' + (i >= showEggs ? ' faded' : '');
+        span.textContent = '🥚';
+        visual.appendChild(span);
+      }
+
+      // Seasonal bar
+      document.getElementById('seasonal-bar').style.width = (effectiveSeason * 100) + '%';
+
+      document.getElementById('results-panel').classList.remove('hidden');
+      document.getElementById('results-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function reset() {
+      document.getElementById('hen-count').value = '';
+      document.getElementById('br-good').checked   = true;
+      document.getElementById('age-peak').checked  = true;
+      document.getElementById('s-summer').checked  = true;
+      document.getElementById('sl-no').checked     = true;
+      document.getElementById('results-panel').classList.add('hidden');
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+---
+interface Props { path: string }
+const { path } = Astro.props;
+const nav = [
+  { href: '/species/', label: 'Care sheets' },
+  { href: '/reptile-enclosure-calculator/', label: 'Enclosure' },
+  { href: '/reptile-feeding-calculator/', label: 'Feeding' },
+  { href: '/reptile-substrate-calculator/', label: 'Substrate' },
+  { href: '/reptile-electricity-calculator/', label: 'Power cost' },
+];
+---
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Keeper's Reference home">
+      <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+        <rect x="4" y="4" width="40" height="40" rx="2" />
+        <path d="M10 33c6-2 9-8 14-8s8 5 14 3" />
+        <path d="M14 26c1.5-3 4-4.5 6-4.5" />
+        <circle cx="31" cy="18" r="1.6" fill="currentColor" />
+        <path d="M4 38h40" />
+      </svg>
+      <span><b>Keeper's Reference</b><small>Husbandry, sourced</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+    </nav>
+  </div>
+</header>

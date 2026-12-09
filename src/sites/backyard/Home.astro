@@ -1,0 +1,60 @@
+---
+import { img } from '../../config/site';
+import { HATCH, hatchFacts } from './data/hatch';
+import photos from './data/photos.json';
+import AdSlot from '../../components/AdSlot.astro';
+const P = photos as Record<string, [string, string]>;
+const tools = [
+  { href: '/coop-sizing/', i: '1', h: 'Coop and run size', p: 'Floor space, run, nest boxes and roost length for your flock, with the extension minimum and a roomier target side by side.' },
+  { href: '/egg-estimator/', i: '2', h: 'Egg production', p: 'Eggs per week, month and year by breed group, hen age, season and whether you add light.' },
+  { href: '/feed-calculator/', i: '3', h: 'Feed and cost', p: 'Pounds per day, bags per month and the monthly bill at your local bag price.' },
+  { href: '/incubation/', i: '4', h: 'Hatch calendar', p: 'Pick a species and set date: candling days, lockdown, hatch date, temperature and humidity.' },
+];
+---
+<section class="bp-hero">
+  <img src={img('hero')} alt="Hens coming down a ramp from a blue backyard coop" width="1400" height="933" fetchpriority="high" />
+  <div class="wrap">
+    <p class="eyebrow">Backyard poultry planning</p>
+    <h1>Plan the flock <em>before</em> you build the coop.</h1>
+    <p class="lede">Coop space, eggs, feed costs and hatch dates for small flocks, worked out from university extension guidance and cited on every page.</p>
+    <div class="hero-actions">
+      <a class="btn" href="/coop-sizing/">Size a coop</a>
+      <a class="btn ghost" href="/incubation/">Plan a hatch</a>
+    </div>
+  </div>
+  {P.hero && <span class="credit">Photo: <a href={P.hero[1]} rel="noopener">{P.hero[0]}</a> / Unsplash</span>}
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>Four calculators</h2><p>Each one shows its math and links the extension publication it came from.</p></div>
+    <div class="grid">{tools.map((t) => <a class="card tool-card" href={t.href}><span class="ico">{t.i}</span><h3>{t.h}</h3><p>{t.p}</p></a>)}</div>
+  </div>
+</section>
+
+<AdSlot slot="home-mid" />
+
+<section class="section pt0">
+  <div class="wrap">
+    <div class="section-head"><h2>How long do eggs take to hatch?</h2><p>Day-by-day hatch guides for {HATCH.length} species, from the Mississippi State incubation table.</p></div>
+    <div class="grid">
+      {HATCH.map((h) => (
+        <a class="card photo-card" href={`/hatching/${h.slug}/`}>
+          {h.photo ? <img src={img(`${h.photo}-sm`)} alt={h.name} width="480" height="320" loading="lazy" /> : <span class="plate">{h.name}</span>}
+          <div><h3>{h.name}</h3><span class="days-pill">{hatchFacts(h).daysLabel}</span></div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section pt0">
+  <div class="wrap band">
+    <div>
+      <h2>Sourced, not guessed</h2>
+      <p>Backyard poultry advice is full of round numbers repeated until they sound official. Every figure here links to the extension publication it came from: Penn State and Utah State for housing, Alabama for feed, Wisconsin and Oregon State for laying, Mississippi State and Oklahoma State for incubation. Where a number is our own planning estimate, the page says so.</p>
+      <p><a class="btn" href="/about/">See the sources</a></p>
+    </div>
+    <img src={img('eggs')} alt="A basket of brown, white and blue eggs" width="1400" height="933" loading="lazy" />
+  </div>
+</section>

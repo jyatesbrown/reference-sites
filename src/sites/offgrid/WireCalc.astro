@@ -1,0 +1,88 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import GearPicks from '../../components/GearPicks.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import Updated from '../../components/Updated.astro';
+import { AMPACITY, AWG, K_COPPER } from './data/calc';
+import { GEAR, SRC } from './data/copy';
+import type { Route } from '../../lib/types';
+interface Props { route: Route }
+const { route } = Astro.props;
+const data = { K: K_COPPER, awg: AWG, amp: AMPACITY };
+---
+<div class="wrap page-head">
+  <Crumbs crumb={route.crumb} />
+  <p class="eyebrow">Calculator · Wiring</p>
+  <h1>{route.h1}</h1>
+  <p class="lede">The smallest copper wire that keeps voltage drop within limits and carries the current safely, for 12, 24 and 48 V DC runs. Length is one way, from the source to the load; the math doubles it for the return.</p>
+</div>
+<div class="wrap calc-layout">
+  <form class="calc" id="wire-form" novalidate>
+    <script type="application/json" id="og-data" set:html={JSON.stringify(data)} />
+    <fieldset>
+      <legend>Step 1 · The circuit</legend>
+      <div class="field"><span class="label" id="v-l">System voltage</span>
+        <div class="seg" role="radiogroup" aria-labelledby="v-l">
+          <label><input type="radio" name="v" value="12" checked /><span>12 V</span></label>
+          <label><input type="radio" name="v" value="24" /><span>24 V</span></label>
+          <label><input type="radio" name="v" value="48" /><span>48 V</span></label>
+        </div>
+      </div>
+      <div class="field"><span class="label" id="b-l">Load given in</span>
+        <div class="seg" role="radiogroup" aria-labelledby="b-l">
+          <label><input type="radio" name="by" value="a" checked /><span>Amps</span></label>
+          <label><input type="radio" name="by" value="w" /><span>Watts</span></label>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field" id="amps-f"><label for="amps">Current (A)</label><input id="amps" type="number" min="0.1" step="0.1" value="20" inputmode="decimal" /></div>
+        <div class="field" id="watts-f" hidden><label for="watts">Load (W)</label><input id="watts" type="number" min="1" value="240" inputmode="numeric" /></div>
+        <div class="field"><label for="len">One-way length (ft)</label><input id="len" type="number" min="1" step="0.5" value="15" inputmode="decimal" /></div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Step 2 · Allowed voltage drop</legend>
+      <div class="seg" role="radiogroup" aria-label="Allowed voltage drop">
+        <label><input type="radio" name="drop" value="3" checked /><span>3% · electronics, pumps, chargers</span></label>
+        <label><input type="radio" name="drop" value="10" /><span>10% · lighting, non-critical</span></label>
+      </div>
+      <small>ABYC E-11 uses 3% for critical circuits and 10% for the rest. For inverter and battery cables, aim for 3% or less.</small>
+    </fieldset>
+  </form>
+  <section class="result" id="result" data-empty aria-live="polite">
+    <div class="result-empty">Enter current and length.</div>
+    <div class="result-body">
+      <div class="headline"><span class="k">Minimum wire size</span><div class="v" id="r-awg"></div><p id="r-sub"></p></div>
+      <div class="stats">
+        <div class="stat"><span class="k">Circular mils needed</span><span class="v" id="r-cm"></span></div>
+        <div class="stat"><span class="k">By voltage drop</span><span class="v" id="r-drop"></span></div>
+        <div class="stat"><span class="k">By ampacity</span><span class="v" id="r-amp"></span></div>
+      </div>
+      <p id="r-why"></p>
+      <p class="callout" id="r-fuse"></p>
+    </div>
+  </section>
+</div>
+<div class="narrow prose">
+  <AdSlot slot="tool-below" />
+  <h2>The voltage-drop formula</h2>
+  <p class="formula"><code>CM = {K_COPPER} × amps × round-trip feet ÷ volts dropped</code></p>
+  <p>Circular mils (CM) measure a conductor's cross-section. {K_COPPER} is the resistance constant for copper used in ABYC E-11. Pick the first gauge whose circular mils meet or exceed the result, then check that gauge can carry the current without overheating. The larger of the two wins.</p>
+  <h2>Gauge reference</h2>
+  <div class="table-wrap"><table id="tbl">
+    <thead><tr><th>AWG</th><th class="num">Circular mils</th><th class="num">Ampacity (60 °C)</th></tr></thead>
+    <tbody>{AWG.map((g) => <tr><td data-awg={g.awg}>{g.awg}</td><td class="num">{g.cm.toLocaleString()}</td><td class="num">{AMPACITY[g.awg]} A</td></tr>)}</tbody>
+  </table></div>
+  <p>Ampacity is the NEC Table 310.16 60 °C copper column, the conservative choice when you do not know the insulation rating or terminal temperature, with 18 and 16 AWG capped by NEC 240.4(D). Bundled wires and engine rooms need further derating. See the full <a href="/12v-wire-gauge-chart/">12V wire gauge chart by length and amps</a>.</p>
+  <GearPicks title="Wiring parts" items={GEAR.wire} />
+  <Faq items={[
+    { q: 'What size wire for 12V 20 amps?', a: 'At 3% drop, a 10-foot one-way run needs 8 AWG and a 20-foot run needs 6 AWG. At 10% drop, 12 AWG covers about 18 feet. The longer the run, the thicker the wire; that is why 12V systems keep cable runs short.' },
+    { q: 'Do I measure one way or round trip?', a: 'Enter the one-way distance from the source (battery, fuse block or busbar) to the load. Current flows out and back, so the formula uses twice that.' },
+    { q: 'Why does 24V or 48V use thinner wire?', a: 'Doubling voltage halves current for the same watts, and a 3% drop is twice as many volts. Together that cuts the required cross-section to a quarter.' },
+    { q: 'What fuse size do I need?', a: 'The fuse protects the wire, so it must be rated at or below the wire\'s ampacity, and above the load\'s normal current. Place it as close to the power source as you can.' },
+  ]} />
+  <Sources sources={[SRC.abyc, SRC.nec]} method="CM = 10.75 × I × 2L ÷ (V × drop). Smallest AWG with CM ≥ result and NEC 60 °C ampacity ≥ I. Planning tool only; follow ABYC E-11 for boats and NEC Article 690 / 712 for buildings." />
+  <Updated />
+</div>

@@ -1,0 +1,90 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import GearPicks from '../../components/GearPicks.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import Updated from '../../components/Updated.astro';
+import raw from './data/keepers.json';
+import { SPECIES, GROUP_LABEL, stdInches } from './data/species';
+import { CORE_SOURCES } from './data/copy';
+import type { Route } from '../../lib/types';
+interface Props { route: Route }
+const { route } = Astro.props;
+const data = { species: Object.fromEntries([...raw.species, ...Object.entries(raw.customs).map(([key, v]) => ({ ...(v as object), key }))].map((s: any) => [s.key, { common: s.common, latin: s.latin, habitat: s.habitat, adultLength: s.adultLength, m: [s.lengthMultL, s.lengthMultD, s.lengthMultH], zone: s.fergusonZone, std: s.stdSize, stdIn: stdInches(s.stdSize), temps: s.temps, humidity: s.humidity, slug: s.slug }])), zones: raw.zones };
+const faq = [
+  { q: 'How is the minimum enclosure size calculated?', a: 'Adult body length (snout to tail tip) times a per-species multiplier for each dimension. Terrestrial species get the most floor length, arboreal species the most height, and semi-aquatic species extra length for swimming. The multipliers follow zoo-sector practice and are rounded up, never down.' },
+  { q: 'Is bigger always better?', a: 'Almost always, provided the heat and UVB gradient still reach across the space and the animal can find cover. A bigger enclosure with one tiny basking spot can leave the far end too cold.' },
+  { q: 'Should I measure my own animal?', a: 'Yes. Typical adult lengths are built in, but measuring your own animal (or using the adult size of its locality or morph) gives a more accurate result.' },
+];
+---
+<div class="wrap page-head">
+  <Crumbs crumb={route.crumb} />
+  <p class="eyebrow">Calculator · No. I</p>
+  <h1>{route.h1}</h1>
+  <p class="lede">Minimum length, depth and height for {SPECIES.length} common species (or any species by habitat type), from adult body length and published husbandry standards.</p>
+</div>
+<div class="wrap calc-layout">
+  <form class="calc" id="encl-form" novalidate>
+    <script type="application/json" id="kr-data" set:html={JSON.stringify(data)} />
+    <fieldset>
+      <legend>Step 1 · Species</legend>
+      <div class="field">
+        <label for="species">Species</label>
+        <select id="species" name="species" required>
+          <option value="">Choose a species</option>
+          {(['lizard', 'snake', 'turtle'] as const).map((g) => (
+            <optgroup label={GROUP_LABEL[g]}>{SPECIES.filter((s) => s.group === g).map((s) => <option value={s.key}>{s.common}</option>)}</optgroup>
+          ))}
+          <optgroup label="Not listed"><option value="custom_terrestrial">Other, ground-dwelling</option><option value="custom_arboreal">Other, climbing</option><option value="custom_semi_aquatic">Other, semi-aquatic</option></optgroup>
+        </select>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Step 2 · Adult length</legend>
+      <div class="row2">
+        <div class="field"><label for="length">Snout to tail tip</label><input id="length" name="length" type="number" min="1" step="0.5" inputmode="decimal" /></div>
+        <div class="field"><span class="label" id="unit-l">Unit</span>
+          <div class="seg" role="radiogroup" aria-labelledby="unit-l">
+            <label><input type="radio" name="unit" value="in" checked /><span>in</span></label>
+            <label><input type="radio" name="unit" value="cm" /><span>cm</span></label>
+          </div>
+        </div>
+      </div>
+      <small>Filled in with the typical adult length when you pick a species. Change it to your animal's.</small>
+    </fieldset>
+    <button class="btn" type="submit">Calculate enclosure size</button>
+  </form>
+
+  <section class="result" id="result" data-empty aria-live="polite">
+    <div class="result-empty">Pick a species to see its minimum enclosure.</div>
+    <div class="result-body">
+      <div class="headline">
+        <span class="k" id="r-title">Minimum enclosure</span>
+        <div class="v" id="r-dims"></div>
+        <p id="r-vol"></p>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="k" id="r-stdk">Common size</span><span class="v v-sm" id="r-std"></span></div>
+        <div class="stat"><span class="k">Habitat</span><span class="v" id="r-hab"></span></div>
+        <div class="stat"><span class="k">UVB</span><span class="v v-sm" id="r-zone"></span></div>
+      </div>
+      <div class="table-wrap"><table><tbody>
+        <tr><th scope="row">Temperatures</th><td id="r-temps"></td></tr>
+        <tr><th scope="row">Humidity</th><td id="r-hum"></td></tr>
+      </tbody></table></div>
+      <p id="r-link"></p>
+    </div>
+  </section>
+</div>
+<div class="narrow">
+  <AdSlot slot="tool-below" />
+  <GearPicks title="Enclosure types worth comparing" items={[
+    { name: 'PVC front-opening enclosure', why: 'Holds heat and humidity far better than glass; best for most terrestrial lizards and snakes.', query: 'PVC front opening reptile enclosure 4x2x2' },
+    { name: 'Screen or hybrid tall enclosure', why: 'Airflow for chameleons and other arboreal species that suffer in stagnant air.', query: 'hybrid screen tall reptile enclosure' },
+    { name: 'Glass terrarium with front doors', why: 'Fine for crested geckos and small species in a stable room.', query: 'glass front opening terrarium 18x18x24' },
+  ]} />
+  <Faq items={faq} />
+  <Sources sources={[CORE_SOURCES.biaza, { label: 'American Association of Zoo Keepers (AAZK). Suggested guidelines for reptile enrichment.', url: 'https://aazk.org/' }, CORE_SOURCES.reptifiles, CORE_SOURCES.baines]} method="Minimum length = adult length × species length multiplier; same for depth and height. Volume in US gallons = L × D × H (inches) ÷ 231. Results are minimums for one adult." />
+  <Updated />
+</div>

@@ -1,0 +1,17 @@
+---
+import type { Faq } from '../lib/types';
+import { md } from '../lib/md';
+interface Props { items: Faq[]; title?: string }
+const { items, title = 'Common questions' } = Astro.props;
+---
+{items.length > 0 && (
+  <section class="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">{title}</h2>
+    {items.map((f) => (
+      <details>
+        <summary>{f.q}</summary>
+        <p set:html={md(f.a)} />
+      </details>
+    ))}
+  </section>
+)}
