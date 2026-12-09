@@ -64,6 +64,9 @@ const others = HATCH.filter((h) => h.slug !== sp.slug).slice(0, 6);
       <p>Mississippi State publishes humidity as wet-bulb temperature. The relative humidity column converts it with the psychrometric equation, for incubators with a percent readout.</p>
       <h2>Notes for {sp.name.toLowerCase()} eggs</h2>
       <p>{sp.note}</p>
+      <h2>After the hatch: {sp.young.called}</h2>
+      <p><strong>First feed:</strong> {sp.young.feed}</p>
+      <p>{sp.young.tips}</p>
       <AdSlot slot="record-mid" />
       <GearPicks title={`What you need to hatch ${sp.plural}`} items={hatchGear(sp.name)} />
       <Printable title={`${sp.name} hatch chart, printable`} text="A fill-in calendar for the incubator lid." />

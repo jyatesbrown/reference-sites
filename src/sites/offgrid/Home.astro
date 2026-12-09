@@ -1,0 +1,85 @@
+---
+import { img } from '../../config/site';
+import { APPLIANCES, applianceMath } from './data/appliances';
+import { wattsLabel } from './data/copy';
+import photos from './data/photos.json';
+import AdSlot from '../../components/AdSlot.astro';
+const P = photos as Record<string, [string, string]>;
+const tools = [
+  { href: '/battery-sizing/', c: 'Ah = Wh × days ÷ (V × DoD)', h: 'Battery bank sizing', p: 'List your loads and get the bank in amp-hours at 12, 24 or 48 V, with a battery layout.' },
+  { href: '/solar-sizing/', c: 'W = Wh ÷ (PSH × η)', h: 'Solar array sizing', p: 'Panel watts to refill the bank each day for your sun hours, controller and battery type.' },
+  { href: '/wire-gauge/', c: 'CM = 10.75 × I × 2L ÷ Vd', h: 'DC wire gauge', p: 'Smallest copper wire for the current and run length, checked against voltage drop and ampacity.' },
+  { href: '/inverter-sizing/', c: 'W = 1.25 × Σ running', h: 'Inverter sizing', p: 'Continuous and surge ratings for the AC loads you run together, and the DC current they pull.' },
+  { href: '/run-time/', c: 'h = Wh usable ÷ W', h: 'Run-time estimator', p: 'How long your bank lasts with what is switched on now, load by load.' },
+  { href: '/12v-wire-gauge-chart/', c: 'AWG × A → ft', h: '12V wire gauge chart', p: 'Maximum run lengths by gauge and current at 3% and 10% voltage drop.' },
+];
+const fridge = APPLIANCES.find((a) => a.slug === '12v-compressor-fridge')!;
+const fm = applianceMath(fridge);
+const popular0 = ['12v-compressor-fridge', 'microwave', 'cpap', 'induction-cooktop', 'satellite-internet-dish', 'electric-kettle', 'diesel-heater', 'well-pump'].map((s) => APPLIANCES.find((a) => a.slug === s)!);
+const popular = popular0.map((a) => ({ a, m: applianceMath(a) }));
+---
+<section class="og-hero">
+  {P.hero && <img src={img('hero')} alt={P.hero[2] ?? ''} width="1400" height="933" fetchpriority="high" />}
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Van, boat and cabin power</p>
+      <h1>Size it on paper <em>before</em> you buy the battery.</h1>
+      <p class="lede">Battery banks, solar arrays, wire gauge and inverters for 12, 24 and 48 V systems. Every result shows the formula and the assumptions behind it.</p>
+      <div class="hero-actions">
+        <a class="btn" href="/battery-sizing/">Size a battery bank</a>
+        <a class="btn ghost" href="/appliances/">Appliance watts</a>
+      </div>
+    </div>
+    <div class="readout" role="group" aria-label="Example: a 12V fridge">
+      <div><span>LOAD</span><b>{fridge.name}</b></div>
+      <div><span>RATED</span><b>{wattsLabel(fridge)}</b></div>
+      <div><span>DUTY CYCLE</span><b>~{Math.round(fridge.duty * 100)}%</b></div>
+      <div><span>DAILY</span><b>{Math.round(fm.whDay)} Wh</b></div>
+      <div><span>ON 100 Ah LiFePO4</span><b>{(1024 / fm.whDay).toFixed(1)} days</b></div>
+      <div><span>SOLAR</span><b>{fm.solarW} W</b></div>
+    </div>
+  </div>
+  {P.hero && <span class="credit">Photo: <a href={P.hero[1]} rel="noopener">{P.hero[0]}</a> / Unsplash</span>}
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head"><h2>Calculators</h2><p>Plain formulas, stated assumptions, no sign-up.</p></div>
+    <div class="grid">{tools.map((t) => <a class="card tool-card" href={t.href}><span class="code">{t.c}</span><h3>{t.h}</h3><p>{t.p}</p></a>)}</div>
+  </div>
+</section>
+
+<AdSlot slot="home-mid" />
+
+<section class="section pt0">
+  <div class="wrap">
+    <div class="section-head"><h2>How much power does it use?</h2><p>Watts, daily energy and battery run time for {APPLIANCES.length} appliances.</p></div>
+    <div class="grid">
+      {popular.map(({ a, m }) => (
+        <a class="card" href={`/appliances/${a.slug}/`}>
+          <div class="app-row"><h3>{a.name}<span class={`kind ${a.kind}`}>{a.kind}</span></h3><span class="w">{wattsLabel(a)}</span></div>
+          <p>{Math.round(m.whDay).toLocaleString()} Wh a day · {m.amps12.toFixed(1)} A at 12V</p>
+        </a>
+      ))}
+    </div>
+    <p class="mt-sm"><a href="/appliances/">All {APPLIANCES.length} appliances →</a></p>
+  </div>
+</section>
+
+<section class="section pt0">
+  <div class="wrap band">
+    <div>
+      <h2>Formulas you can check</h2>
+      <p>Off-grid forums are full of rules of thumb that are wrong by a factor of two: fridges sized at label watts around the clock, wire sized for one-way length, solar sized without losses. Each calculator here shows its formula, the efficiency it assumes and where the numbers come from: Virginia Cooperative Extension for appliances, NREL for sun, ABYC and the NEC for wiring.</p>
+      <p><a class="btn" href="/about/">Sources and method</a></p>
+    </div>
+    <div class="readout" role="group" aria-label="Efficiency assumptions">
+      <div><span>INVERTER</span><b>90%</b></div>
+      <div><span>MPPT CONTROLLER</span><b>95%</b></div>
+      <div><span>LiFePO4 CHARGE</span><b>97%</b></div>
+      <div><span>PANEL DERATE</span><b>80%</b></div>
+      <div><span>USABLE: LiFePO4 / LEAD</span><b>80% / 50%</b></div>
+      <div><span>VOLTAGE DROP</span><b>3% / 10%</b></div>
+    </div>
+  </div>
+</section>

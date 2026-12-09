@@ -15,15 +15,15 @@ const JS = (name: string) => [`/sites/backyard/js/${name}.js`];
 const B = 'Backyard Provisioner';
 
 export const HOME = {
-  title: `${B}: Coop, Egg, Feed and Hatch Calculators for Backyard Flocks`,
+  title: `${B}: Coop, Egg, Feed and Hatch Calculators`,
   description: 'Coop and run size, egg production, feed cost and hatch dates for backyard chickens, ducks, quail and more, from university extension guidance.',
 };
 
 const tools: Route[] = [
   { slug: 'coop-sizing', h1: 'Chicken coop size calculator', crumb: 'Coop size', title: `Chicken Coop Size Calculator: Coop, Run, Nest Boxes | ${B}`, description: 'How big a coop and run your flock needs, plus nest boxes and roost length. Extension minimums and a roomier backyard target, side by side.', blurb: 'Coop floor, run, nest boxes and roost length for a flock.', kind: 'tool', component: CoopCalc, scripts: JS('coop') },
   { slug: 'egg-estimator', h1: 'Egg production calculator', crumb: 'Egg production', title: `How Many Eggs Will My Chickens Lay? Egg Calculator | ${B}`, description: 'Estimate eggs per week, month and year by breed group, hen age, season and added light, based on extension guidance on laying.', blurb: 'Eggs per week and year by breed, age, season and light.', kind: 'tool', component: EggCalc, scripts: JS('eggs') },
-  { slug: 'feed-calculator', h1: 'Chicken feed calculator', crumb: 'Feed', title: `Chicken Feed Calculator: Pounds per Day and Monthly Cost | ${B}`, description: 'How much feed your flock eats per day, week and month, how many bags you need and what it costs, by bird type and stage.', blurb: 'Daily and monthly feed and cost for a flock.', kind: 'tool', component: FeedCalc, scripts: JS('feed') },
-  { slug: 'incubation', h1: 'Egg hatching calendar', crumb: 'Hatch calendar', title: `Egg Hatch Date Calculator: Lockdown and Hatch Calendar | ${B}`, description: 'Enter a set date for chicken, duck, quail, turkey, goose or guinea eggs: candling days, lockdown, hatch date, temperature and humidity.', blurb: 'Hatch date, lockdown and incubator settings from a set date.', kind: 'tool', component: IncubationCalc, scripts: JS('incubation') },
+  { slug: 'feed-calculator', h1: 'Chicken feed calculator', crumb: 'Feed', title: `Chicken Feed Calculator: Pounds per Day and Cost | ${B}`, description: 'How much feed your flock eats per day, week and month, how many bags you need and what it costs, by bird type and stage.', blurb: 'Daily and monthly feed and cost for a flock.', kind: 'tool', component: FeedCalc, scripts: JS('feed') },
+  { slug: 'incubation', h1: 'Egg hatching calendar', crumb: 'Hatch calendar', title: `Egg Hatch Date Calculator and Lockdown Calendar | ${B}`, description: 'Enter a set date for chicken, duck, quail, turkey, goose or guinea eggs: candling days, lockdown, hatch date, temperature and humidity.', blurb: 'Hatch date, lockdown and incubator settings from a set date.', kind: 'tool', component: IncubationCalc, scripts: JS('incubation') },
 ];
 for (const t of tools) t.schema = [tool(`/${t.slug}/`, t.h1, t.description)];
 
@@ -36,7 +36,7 @@ const hatch: Route[] = HATCH.map((sp) => {
     h1,
     crumb: sp.name,
     parents: [HUB],
-    title: `${sp.name} Eggs: ${f.daysLabel} to Hatch, Temperature and Humidity | ${B}`,
+    title: `${sp.name} Eggs: ${f.daysLabel} to Hatch, Temp and Humidity | ${B}`,
     description: `${sp.plural.charAt(0).toUpperCase() + sp.plural.slice(1)} hatch in ${f.daysLabel} at ${sp.forcedF} °F. Humidity ${f.rh[0]}–${f.rh[1]}%, lockdown after day ${sp.stopTurning} at ~${f.rhHatch}%. Day-by-day schedule.`,
     blurb: `Incubation period, settings and schedule for ${sp.plural}.`,
     kind: 'record',

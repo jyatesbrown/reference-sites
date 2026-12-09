@@ -1,0 +1,77 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import GearPicks from '../../components/GearPicks.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import Updated from '../../components/Updated.astro';
+import { AC_SURGE, loadData } from './data/calc';
+import { APPLIANCES } from './data/appliances';
+import { GEAR, SRC } from './data/copy';
+import type { Route } from '../../lib/types';
+interface Props { route: Route }
+const { route } = Astro.props;
+const data = { ...loadData(AC_SURGE, ['microwave', 'laptop']), sizes: [300, 600, 1000, 1500, 2000, 3000, 4000, 5000, 6000, 8000] };
+const ac = APPLIANCES.filter((a) => a.kind === 'ac').sort((a, b) => b.watts[1] * b.surge - a.watts[1] * a.surge);
+---
+<div class="wrap page-head">
+  <Crumbs crumb={route.crumb} />
+  <p class="eyebrow">Calculator · Inverter</p>
+  <h1>{route.h1}</h1>
+  <p class="lede">Add the AC appliances you might run at the same time. You get the continuous rating to shop for, the surge it must handle when a motor starts, and the DC current it will pull from the battery.</p>
+</div>
+<div class="wrap calc-layout">
+  <form class="calc" id="inv-form" novalidate>
+    <script type="application/json" id="og-data" set:html={JSON.stringify(data)} />
+    <fieldset>
+      <legend>Step 1 · Battery voltage</legend>
+      <div class="seg" role="radiogroup" aria-label="Battery voltage">
+        <label><input type="radio" name="v" value="12" checked /><span>12 V</span></label>
+        <label><input type="radio" name="v" value="24" /><span>24 V</span></label>
+        <label><input type="radio" name="v" value="48" /><span>48 V</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Step 2 · AC loads running at once</legend>
+      <div class="load-row c2 head-row" aria-hidden="true"><span>Item</span><span>Running W</span><span>Start W</span><span></span></div>
+      <div class="loads" id="rows"></div>
+      <div class="chips" id="chips"></div>
+      <small>Buttons fill in the top of each appliance's typical range and a typical starting surge. Your label's input watts beat our numbers.</small>
+    </fieldset>
+  </form>
+  <section class="result" id="result" data-empty aria-live="polite">
+    <div class="result-empty">Add the loads you run together.</div>
+    <div class="result-body">
+      <div class="headline"><span class="k">Inverter size</span><div class="v" id="r-size"></div><p id="r-sub"></p></div>
+      <div class="stats">
+        <div class="stat"><span class="k">Running load</span><span class="v" id="r-run"></span></div>
+        <div class="stat"><span class="k">Surge needed</span><span class="v" id="r-surge"></span></div>
+        <div class="stat"><span class="k">DC draw at full load</span><span class="v" id="r-amps"></span></div>
+      </div>
+      <p id="r-surgewho"></p>
+      <p class="callout" id="r-warn" hidden>Above 2,000 W on 12 V the battery cables carry over 200 A. A 24 V system halves that.</p>
+      <p class="note"><a id="r-wire" href="/wire-gauge/">Size the inverter cable for this current</a></p>
+    </div>
+  </section>
+</div>
+<div class="narrow prose">
+  <AdSlot slot="tool-below" />
+  <h2>Continuous, surge and headroom</h2>
+  <p>An inverter has two ratings. The continuous rating is what it can deliver for hours; the surge (or peak) rating is what it can deliver for a fraction of a second while a motor or compressor starts. Size the continuous rating at 125% of everything you run together, so it is not working at its limit in a hot cabinet. Then check the surge rating covers the running load plus the largest single starting surge.</p>
+  <p class="formula"><code>Continuous ≥ 1.25 × Σ running W · Surge ≥ Σ running W + largest (start W − running W)</code></p>
+  <h2>Starting surge by appliance</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Appliance</th><th class="num">Running W</th><th class="num">Typical start W</th></tr></thead>
+    <tbody>{ac.map((a) => <tr><td><a href={`/appliances/${a.slug}/`}>{a.name}</a></td><td class="num">{a.watts[0] === a.watts[1] ? a.watts[0] : `${a.watts[0]}–${a.watts[1]}`}</td><td class="num">{a.surge > 1 ? `~${Math.round(a.watts[1] * a.surge).toLocaleString()}` : 'no surge'}</td></tr>)}</tbody>
+  </table></div>
+  <p>Surge multiples are typical planning values; motors and compressors vary widely, and soft-start kits cut them.</p>
+  <GearPicks title="Inverter parts" items={GEAR.inverter} />
+  <Faq items={[
+    { q: 'What size inverter do I need to run a microwave?', a: 'A microwave rated 700–1,000 W of cooking power draws about 1,000–1,500 W from the outlet. A 1,500 W pure sine inverter is the usual minimum; 2,000 W leaves room for a laptop or a fridge at the same time.' },
+    { q: 'Pure sine or modified sine?', a: 'Pure sine. Motors run hotter and noisier on modified sine, and many chargers, CPAPs and induction cooktops misbehave or fail outright.' },
+    { q: 'How much does an inverter draw with nothing plugged in?', a: 'Idle draw runs from under 10 W for small units to 30–50 W for large inverter-chargers, around the clock. Switch it off when not in use, or pick one with a search or eco mode.' },
+    { q: 'Why does the calculator divide by 0.9?', a: 'Inverters are roughly 85–95% efficient at mid load. The DC current figure uses 90%, so a 1,000 W load pulls about 93 A from a 12 V bank.' },
+  ]} />
+  <Sources sources={[SRC.vt, SRC.doeBatt]} method="Running watts: Virginia Cooperative Extension appliance table (top of range) or typical label values. Start watts = running × a typical surge multiple (1.3–3). Continuous = 1.25 × Σ running, rounded up to a common size. DC amps = continuous ÷ (V × 0.9)." />
+  <Updated />
+</div>

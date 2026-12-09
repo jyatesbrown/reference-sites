@@ -21,7 +21,9 @@ interface Props {
   scripts?: string[];
 }
 
-const { title, description, path, crumb, parents = [], schema = [], noindex = false, ogType = 'website', ogImage, scripts = [] } = Astro.props;
+const { title: rawTitle, description, path, crumb, parents = [], schema = [], noindex = false, ogType = 'website', ogImage, scripts = [] } = Astro.props;
+// Search results show about 60 characters and already name the site, so long titles drop the brand suffix.
+const title = rawTitle.length > 60 && rawTitle.includes(' | ') ? rawTitle.slice(0, rawTitle.lastIndexOf(' | ')) : rawTitle;
 const canonical = absolute(path);
 const graph = [organization(), ...(path === '/' ? [website()] : [breadcrumbs(path, crumb, parents)]), ...schema];
 const beacon = JSON.stringify({ token: CF_ANALYTICS_TOKEN });

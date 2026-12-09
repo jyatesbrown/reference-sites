@@ -15,7 +15,7 @@ const JS = (name: string) => [`/sites/keepersref/js/${name}.js`];
 const SPECIES_HUB = { name: 'Care sheets', path: '/species/' };
 
 export const HOME = {
-  title: "Keeper's Reference: Reptile Care Sheets and Husbandry Calculators",
+  title: "Keeper's Reference: Reptile Care Sheets and Calculators",
   description: `Source-cited care sheets for ${SPECIES.length} reptiles plus enclosure, feeding, substrate and electricity calculators. Every figure traced to zoo, veterinary or peer-reviewed sources.`,
 };
 

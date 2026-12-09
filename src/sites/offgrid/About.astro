@@ -1,0 +1,29 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import Sources from '../../components/Sources.astro';
+import { SRC } from './data/copy';
+import { CONTACT_EMAIL } from '../../config/site';
+import type { Route } from '../../lib/types';
+interface Props { route: Route }
+const { route } = Astro.props;
+---
+<div class="narrow page-head prose">
+  <Crumbs crumb={route.crumb} />
+  <h1>{route.h1}</h1>
+  <p class="lede">OffGrid Reference is a set of planning calculators for small DC power systems in vans, boats, trailers and cabins.</p>
+  <h2>Where the numbers come from</h2>
+  <p>Household appliance wattages come from Virginia Cooperative Extension. 12V appliance figures are typical label ranges for each product type. Solar resource guidance points to NREL's PVWatts. Wire sizing uses the ABYC E-11 voltage-drop method and the National Electrical Code ampacity table.</p>
+  <h2>Assumptions</h2>
+  <ul>
+    <li>Inverter efficiency 90%. Real inverters run 85–95% at moderate load and worse when nearly idle.</li>
+    <li>Usable capacity 80% for LiFePO4 and 50% for lead-acid. These are planning conventions, not manufacturer limits.</li>
+    <li>Nominal voltages 12.8, 25.6 and 51.2 V.</li>
+    <li>Solar: MPPT 95%, PWM 75%, charging 97% LiFePO4 or 85% lead-acid, plus an 80% derate for heat, dirt and wiring.</li>
+    <li>Wire: copper, K = 10.75, NEC 60 °C ampacity.</li>
+  </ul>
+  <p>These are planning tools. Have a qualified electrician, or an ABYC-certified marine electrician for boats, check a system before you connect it.</p>
+  <h2>How the site is paid for</h2>
+  <p>Some product links go to Amazon searches. Once the site joins the Amazon Associates program it may earn a commission on purchases at no cost to you; pages say so where it applies. Suggestions are generic product types, never paid placements.</p>
+  {CONTACT_EMAIL && <><h2>Corrections</h2><p>Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p></>}
+  <Sources title="Sources" sources={Object.values(SRC)} />
+</div>

@@ -1,0 +1,23 @@
+---
+interface Props { path: string }
+const { path } = Astro.props;
+const nav = [
+  { href: '/battery-sizing/', label: 'Battery' },
+  { href: '/solar-sizing/', label: 'Solar' },
+  { href: '/wire-gauge/', label: 'Wire' },
+  { href: '/inverter-sizing/', label: 'Inverter' },
+  { href: '/run-time/', label: 'Run time' },
+  { href: '/appliances/', label: 'Appliance watts' },
+];
+---
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="OffGrid Reference home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="6" fill="#0c0e11" stroke="#3a424c" /><path d="M22 6 11 23h8l-2 11 12-18h-8z" fill="#f5a524" /></svg>
+      <span><b>OffGrid Reference</b><small>12 · 24 · 48 V systems</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+    </nav>
+  </div>
+</header>

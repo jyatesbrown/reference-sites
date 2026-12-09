@@ -1,0 +1,71 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import GearPicks from '../../components/GearPicks.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import Updated from '../../components/Updated.astro';
+import { APPLIANCES, applianceMath, type Appliance } from './data/appliances';
+import { SRC, applianceFaq, applianceGear, runLabel, wattsLabel } from './data/copy';
+import type { Route } from '../../lib/types';
+interface Props { route: Route; a: Appliance }
+const { route, a } = Astro.props;
+const m = applianceMath(a);
+const r = (n: number) => Math.round(n).toLocaleString('en-US');
+const others = APPLIANCES.filter((x) => x.group === a.group && x.slug !== a.slug).concat(APPLIANCES.filter((x) => x.group !== a.group)).slice(0, 7);
+const banks = [100, 200, 300].map((b) => { const wh = b * 12.8 * 0.8; return { b, run: runLabel(wh / (m.dcWatts * a.duty)), days: (wh / m.whDay).toFixed(1) }; });
+---
+<div class="wrap">
+  <header class="record-head">
+    <div>
+      <Crumbs parents={route.parents} crumb={route.crumb} />
+      <p class="eyebrow">Appliance power · {a.kind === 'dc' ? '12V DC' : '120V AC via inverter'}</p>
+      <h1>{route.h1}</h1>
+      <p class="lede"><strong>{a.name}: {wattsLabel(a)}</strong>, about {r(m.whDay)} Wh a day in typical use and {m.amps12.toFixed(1)} A from a 12V battery.</p>
+      <p><a class="btn" href="/battery-sizing/">Add it to a battery plan</a></p>
+    </div>
+    <div class="readout" role="group" aria-label="Key figures">
+      <div><span>Planning watts</span><b>{r(a.typical)} W</b></div>
+      <div><span>Daily energy</span><b>{r(m.whDay)} Wh</b></div>
+      <div><span>12V current</span><b>{m.amps12.toFixed(1)} A</b></div>
+      <div><span>On 100 Ah LiFePO4</span><b>{runLabel(m.runHours)}</b></div>
+      <div><span>Solar to cover it</span><b>{r(m.solarW)} W</b></div>
+      {a.kind === 'ac' && <div><span>Inverter</span><b>{r(m.inverterW)} W+</b></div>}
+    </div>
+  </header>
+  <div class="record">
+    <article class="prose">
+      <h2>What it draws</h2>
+      <p>{a.note}</p>
+      <div class="table-wrap"><table>
+        <tbody>
+          <tr><th scope="row">Typical range</th><td>{wattsLabel(a)}{a.source === 'vt' ? ' (Virginia Cooperative Extension)' : ' (typical product labels)'}</td></tr>
+          <tr><th scope="row">Daily use assumed</th><td>{a.hours} h switched on{a.duty < 1 ? `, drawing power about ${Math.round(a.duty * 100)}% of that time` : ''}</td></tr>
+          <tr><th scope="row">From the battery</th><td>{r(m.dcWatts)} W{a.kind === 'ac' ? ' including 10% inverter loss' : ''} · {m.amps12.toFixed(1)} A at 12 V · {(m.dcWatts / 24).toFixed(1)} A at 24 V</td></tr>
+          {a.surge > 1 && <tr><th scope="row">Starting surge</th><td>About {r(m.surgeW)} W for a moment at start-up</td></tr>}
+        </tbody>
+      </table></div>
+      <h2>How long a battery runs it</h2>
+      <p>Continuous running on 12 V LiFePO4 banks at 80% usable{a.duty < 1 ? `; because it cycles, a 24-hour day only uses ${r(m.whDay)} Wh` : ''}.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Bank</th><th class="num">Running time</th><th class="num">Days of typical use</th></tr></thead>
+        <tbody>{banks.map((x) => <tr><td>{x.b} Ah</td><td class="num">{x.run}</td><td class="num">{x.days}</td></tr>)}</tbody>
+      </table></div>
+      <AdSlot slot="record-mid" />
+      <GearPicks title={`Running ${a.phrase} off grid`} items={applianceGear(a.kind)} />
+      <Faq items={applianceFaq(a)} />
+      <Sources sources={a.source === 'vt' ? [SRC.vt, SRC.pvwatts] : [SRC.pvwatts, SRC.doeBatt]} method="Daily Wh = planning W × hours × duty (AC ÷ 0.9). Run time on a 12 V 100 Ah LiFePO4 bank = 1,024 Wh ÷ (DC W × duty). Solar = daily Wh ÷ (4 sun hours × 95% MPPT × 97% battery × 80% derate). Inverter = top of range × 1.25." />
+      <Updated />
+    </article>
+    <aside>
+      <div class="aside-box">
+        <h2>More appliances</h2>
+        <ul>{others.map((o) => <li><a href={`/appliances/${o.slug}/`}>{o.name}</a></li>)}</ul>
+      </div>
+      <div class="aside-box">
+        <h2>Calculators</h2>
+        <ul><li><a href="/battery-sizing/">Battery bank</a></li><li><a href="/run-time/">Run time</a></li><li><a href="/solar-sizing/">Solar array</a></li>{a.kind === 'ac' && <li><a href="/inverter-sizing/">Inverter</a></li>}<li><a href="/wire-gauge/">Wire gauge</a></li></ul>
+      </div>
+    </aside>
+  </div>
+</div>

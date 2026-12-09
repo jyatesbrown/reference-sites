@@ -1,0 +1,2 @@
+# Old OffGrid Reference URLs already used trailing slashes; only the old about page needs a rule.
+/about.html /about/ 301

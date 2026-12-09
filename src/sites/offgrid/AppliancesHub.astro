@@ -1,0 +1,39 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Sources from '../../components/Sources.astro';
+import Updated from '../../components/Updated.astro';
+import { APPLIANCES, GROUPS, applianceMath } from './data/appliances';
+import { SRC, wattsLabel } from './data/copy';
+import type { Route } from '../../lib/types';
+interface Props { route: Route }
+const { route } = Astro.props;
+const r = (n: number) => Math.round(n).toLocaleString('en-US');
+const rows = (g: string) => APPLIANCES.filter((a) => a.group === g).map((a) => ({ a, m: applianceMath(a) }));
+---
+<div class="wrap page-head">
+  <Crumbs crumb={route.crumb} />
+  <p class="eyebrow">Reference · Appliances</p>
+  <h1>{route.h1}</h1>
+  <p class="lede">Watts, daily energy and 12V current for {APPLIANCES.length} appliances people run off grid, with how long each lasts on a 100 Ah lithium battery. Household figures come from Virginia Cooperative Extension; 12V items from typical product labels.</p>
+</div>
+<div class="wrap">
+  {GROUPS.map((g) => (
+    <section>
+      <h2 class="group-h">{g}</h2>
+      <div class="table-wrap"><table class="app-table">
+        <thead><tr><th>Appliance</th><th class="num">Watts</th><th class="num">Wh / day</th><th class="num">Amps at 12V</th><th class="num">Hours on 100 Ah</th></tr></thead>
+        <tbody>{rows(g).map(({ a, m }) => (
+          <tr><td><a href={`/appliances/${a.slug}/`}>{a.name}</a><span class={`kind ${a.kind}`}>{a.kind}</span></td><td class="num">{wattsLabel(a)}</td><td class="num">{r(m.whDay)}</td><td class="num">{m.amps12.toFixed(1)}</td><td class="num">{m.runHours.toFixed(1)}</td></tr>
+        ))}</tbody>
+      </table></div>
+    </section>
+  ))}
+</div>
+<div class="narrow prose">
+  <AdSlot slot="tool-below" />
+  <h2>How to read this table</h2>
+  <p>Wh per day uses the planning wattage, a typical daily run time and, for cycling loads such as fridges, the share of time actually drawing power. AC appliances include a 10% inverter loss. Hours on 100 Ah is continuous running on a 12 V 100 Ah LiFePO4 battery with 80% usable. Plug your own numbers into the <a href="/battery-sizing/">battery calculator</a>.</p>
+  <Sources sources={[SRC.vt]} method="AC wattage ranges: Virginia Cooperative Extension 2901-9014. 12V items: typical label ranges (marked DC). Daily hours and duty cycles are our planning defaults." />
+  <Updated />
+</div>

@@ -1,0 +1,46 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import Updated from '../../components/Updated.astro';
+import { AMPACITY, AWG, maxRun } from './data/calc';
+import { SRC } from './data/copy';
+import type { Route } from '../../lib/types';
+interface Props { route: Route }
+const { route } = Astro.props;
+const amps = [5, 10, 15, 20, 30, 40, 50, 60, 80, 100, 150, 200];
+const gauges = AWG.filter((g) => g.awg !== '18');
+const cell = (cm: number, awg: string, a: number, drop: number) => (AMPACITY[awg] < a ? '–' : String(Math.floor(maxRun(cm, a, 12, drop))));
+---
+<div class="wrap page-head">
+  <Crumbs crumb={route.crumb} />
+  <p class="eyebrow">Reference · Wiring</p>
+  <h1>{route.h1}</h1>
+  <p class="lede">Maximum one-way run in feet for copper wire on a 12V DC system. Find your current in the left column and read across to the first gauge long enough for your run. A dash means the wire is too small to carry that current at all.</p>
+</div>
+<div class="wrap">
+  <h2>3% voltage drop (electronics, pumps, chargers, inverter feeds)</h2>
+  <div class="table-wrap"><table class="chart">
+    <thead><tr><th>Amps</th>{gauges.map((g) => <th class="num">{g.awg}</th>)}</tr></thead>
+    <tbody>{amps.map((a) => <tr><th scope="row">{a} A</th>{gauges.map((g) => <td class:list={['num', { na: cell(g.cm, g.awg, a, 0.03) === '–' }]}>{cell(g.cm, g.awg, a, 0.03)}</td>)}</tr>)}</tbody>
+  </table></div>
+  <h2>10% voltage drop (lighting and non-critical loads)</h2>
+  <div class="table-wrap"><table class="chart">
+    <thead><tr><th>Amps</th>{gauges.map((g) => <th class="num">{g.awg}</th>)}</tr></thead>
+    <tbody>{amps.map((a) => <tr><th scope="row">{a} A</th>{gauges.map((g) => <td class:list={['num', { na: cell(g.cm, g.awg, a, 0.1) === '–' }]}>{cell(g.cm, g.awg, a, 0.1)}</td>)}</tr>)}</tbody>
+  </table></div>
+</div>
+<div class="narrow prose">
+  <AdSlot slot="tool-below" />
+  <h2>How to read the chart</h2>
+  <p>Lengths are one way, in feet, from the battery or fuse block to the load. For 24V systems double every length; for 48V multiply by four. Ampacity limits use the NEC 60 °C copper column, so a dash appears where the wire would overheat even on a short run.</p>
+  <p>For any length and current not in the table, use the <a href="/wire-gauge/">wire gauge calculator</a>.</p>
+  <Faq items={[
+    { q: 'What gauge wire for a 12V fridge?', a: 'A compressor fridge draws about 4–5 A running. At 3% drop, 14 AWG reaches about 13 feet at 5 A and 12 AWG about 21. Fridges cut out at low voltage, so many installers go one size up from the chart.' },
+    { q: 'What size cable for a 2,000 W inverter on 12V?', a: 'About 185 A at full load once inverter losses are counted. Ampacity decides here: 4/0 AWG (195 A at 60 °C) is the smallest gauge in this chart that carries it, and it stays under 3% drop up to about 19 feet one way. Keep the inverter close to the battery anyway, or move to 24V and halve the current.' },
+    { q: 'Is AWG the same as SAE wire size?', a: 'No. SAE automotive wire can have up to about 10% less copper than AWG of the same number. If you buy SAE-rated cable, go one size larger than the chart.' },
+  ]} />
+  <Sources sources={[SRC.abyc, SRC.nec]} method="Max one-way ft = CM × 12 V × drop ÷ (10.75 × amps × 2), rounded down. Dash where NEC 310.16 60 °C ampacity (or 240.4(D) for 16 AWG) is below the current." />
+  <Updated />
+</div>
