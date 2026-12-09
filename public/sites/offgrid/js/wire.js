@@ -17,7 +17,7 @@
     const cm = (data.K * amps * len * 2) / vd;
     const byDrop = data.awg.find((g) => g.cm >= cm);
     const byAmp = data.awg.find((g) => data.amp[g.awg] >= amps);
-    const pick = [byDrop, byAmp].filter(Boolean).sort((a, b) => b.cm - a.cm)[0];
+    const pick = data.awg.find((g) => g.cm >= cm && data.amp[g.awg] >= amps);
     $('tbl').querySelectorAll('td.hit').forEach((c) => c.classList.remove('hit'));
     if (!pick) {
       $('r-awg').innerHTML = 'Beyond 4/0';
@@ -32,7 +32,7 @@
     $('r-cm').textContent = Math.ceil(cm).toLocaleString();
     $('r-drop').textContent = byDrop ? `${byDrop.awg} AWG` : 'Beyond 4/0';
     $('r-amp').textContent = byAmp ? `${byAmp.awg} AWG` : 'Beyond 4/0';
-    $('r-why').textContent = !pick ? '' : pick === byDrop && byDrop !== byAmp ? 'Voltage drop sets the size on this run.' : 'Ampacity sets the size; the drop is fine on a thinner wire.';
+    $('r-why').textContent = !pick ? '' : pick === byDrop && pick === byAmp ? 'Voltage drop and ampacity both land on this size.' : pick !== byAmp ? 'Voltage drop sets the size on this run.' : 'Ampacity sets the size; the drop is fine on a thinner wire.';
     $('r-fuse').textContent = pick ? `Fuse at or below ${data.amp[pick.awg]} A, as close to the source as possible.` : '';
     $('result').removeAttribute('data-empty');
   }

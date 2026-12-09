@@ -46,7 +46,7 @@ const ac = APPLIANCES.filter((a) => a.kind === 'ac').sort((a, b) => b.watts[1] *
       <div class="stats">
         <div class="stat"><span class="k">Running load</span><span class="v" id="r-run"></span></div>
         <div class="stat"><span class="k">Surge needed</span><span class="v" id="r-surge"></span></div>
-        <div class="stat"><span class="k">DC draw at full load</span><span class="v" id="r-amps"></span></div>
+        <div class="stat"><span class="k">DC draw at rated load</span><span class="v" id="r-amps"></span></div>
       </div>
       <p id="r-surgewho"></p>
       <p class="callout" id="r-warn" hidden>Above 2,000 W on 12 V the battery cables carry over 200 A. A 24 V system halves that.</p>
@@ -72,6 +72,6 @@ const ac = APPLIANCES.filter((a) => a.kind === 'ac').sort((a, b) => b.watts[1] *
     { q: 'How much does an inverter draw with nothing plugged in?', a: 'Idle draw runs from under 10 W for small units to 30–50 W for large inverter-chargers, around the clock. Switch it off when not in use, or pick one with a search or eco mode.' },
     { q: 'Why does the calculator divide by 0.9?', a: 'Inverters are roughly 85–95% efficient at mid load. The DC current figure uses 90%, so a 1,000 W load pulls about 93 A from a 12 V bank.' },
   ]} />
-  <Sources sources={[SRC.vt, SRC.doeBatt]} method="Running watts: Virginia Cooperative Extension appliance table (top of range) or typical label values. Start watts = running × a typical surge multiple (1.3–3). Continuous = 1.25 × Σ running, rounded up to a common size. DC amps = continuous ÷ (V × 0.9)." />
+  <Sources sources={[SRC.vt, SRC.doeBatt]} method="Running watts: Virginia Cooperative Extension appliance table (top of range) or typical label values. Start watts = running × a typical surge multiple (1.3–3). Continuous = 1.25 × Σ running, rounded up to a common size. DC amps at full load = chosen inverter rating ÷ (V × 0.9), so cable sized from it covers the inverter running flat out." />
   <Updated />
 </div>

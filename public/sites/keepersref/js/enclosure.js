@@ -25,6 +25,8 @@
     $('r-title').textContent = `Minimum enclosure · ${sp.common}`;
     $('r-dims').innerHTML = `${show(L)} × ${show(D)} × ${show(H)}<small>${unit()}</small>`;
     $('r-vol').textContent = `Length × depth × height. ${unit() === 'in' ? `${L}${ft(L)} long. ` : ''}About ${gal} US gallons of volume.`;
+    const fits = sp.stdIn && sp.stdIn[0] >= L && sp.stdIn[1] >= D && sp.stdIn[2] >= H;
+    $('r-stdk').textContent = !sp.stdIn ? 'Common guidance' : fits ? 'Standard size that fits' : 'Common size (smaller than this minimum)';
     $('r-std').textContent = sp.std;
     $('r-hab').textContent = sp.habitat.charAt(0).toUpperCase() + sp.habitat.slice(1);
     $('r-zone').textContent = sp.zone ? data.zones[sp.zone] : 'Check your species';

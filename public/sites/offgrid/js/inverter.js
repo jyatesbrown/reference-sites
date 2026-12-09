@@ -18,7 +18,7 @@
     const surge = run + (big.s - big.w);
     const cont = run * 1.25;
     const size = data.sizes.find((s) => s >= cont) || Math.ceil(cont / 1000) * 1000;
-    const amps = cont / (v * data.inv);
+    const amps = size / (v * data.inv);
     $('r-size').innerHTML = `${n(size)}<small>W continuous</small>`;
     $('r-sub').textContent = `${n(run)} W running at once, plus 25% headroom = ${n(cont)} W.`;
     $('r-run').textContent = `${n(run)} W`;

@@ -28,6 +28,30 @@ export function minEnclosure(sp: Species) {
   return { L, D, H, gallons: Math.round((L * D * H) / 231) };
 }
 
+/** Parses a common size like "4 × 2 × 2 ft" or "36 × 18 × 18 in" into inches; null for pens, ponds and floor areas. */
+export function stdInches(std: string): [number, number, number] | null {
+  const m = std.match(/^(\d+(?:\.\d+)?) × (\d+(?:\.\d+)?) × (\d+(?:\.\d+)?) (ft|in)\b/);
+  if (!m) return null;
+  const k = m[4] === 'ft' ? 12 : 1;
+  return [+m[1] * k, +m[2] * k, +m[3] * k];
+}
+
+/** How the common size compares with the formula minimum: 'fits', a list of short dimensions, or 'other' (not a box). */
+export function stdFit(sp: Species): { fit: 'fits' | 'short' | 'other'; short: string[] } {
+  const d = stdInches(sp.stdSize);
+  if (!d) return { fit: 'other', short: [] };
+  const e = minEnclosure(sp);
+  const short = (['length', 'depth', 'height'] as const).filter((_, i) => d[i] < [e.L, e.D, e.H][i]);
+  return { fit: short.length ? 'short' : 'fits', short: [...short] };
+}
+
+export function stdSentence(sp: Species): string {
+  const f = stdFit(sp);
+  if (f.fit === 'fits') return `The common standard size that meets it is ${sp.stdSize}.`;
+  if (f.fit === 'short') return `Keepers often use ${sp.stdSize}, which is smaller than this minimum on ${f.short.length > 1 ? `${f.short.slice(0, -1).join(', ')} and ${f.short[f.short.length - 1]}` : f.short[0]}. Go bigger where you can.`;
+  return `Common guidance for this species: ${sp.stdSize}.`;
+}
+
 /** Baines et al. (2016) UV-Tool zone ranges: [general UVI range in the gradient, max UVI at the basking spot]. */
 export const ZONE_UVI: Record<number, [string, string]> = {
   1: ['0–0.7', '0.6–1.4'],
@@ -52,7 +76,9 @@ export function gearFor(sp: Species): GearItem[] {
     items.push({ name: 'Canister filter rated for 2–3× the water volume', why: 'Turtles produce heavy waste; over-size the filter.', query: 'canister filter turtle tank' });
     items.push({ name: 'Basking platform with a dry haul-out', why: `Needed to reach ${sp.temps.split('·')[1]?.trim() ?? 'basking temperatures'}.`, query: 'turtle basking platform above tank' });
   } else {
-    items.push({ name: `${sp.habitat === 'arboreal' ? 'Tall' : 'Front-opening'} enclosure, at least ${Math.ceil(e.L)} × ${Math.ceil(e.D)} × ${Math.ceil(e.H)} in`, why: `Standard size that meets it: ${sp.stdSize}.`, query: `${sp.habitat === 'arboreal' ? 'screen hybrid tall' : 'PVC front opening'} reptile enclosure ${sp.stdSize.split('(')[0].trim()}` });
+    const fit = stdFit(sp).fit;
+    const dims = `${Math.ceil(e.L)} × ${Math.ceil(e.D)} × ${Math.ceil(e.H)}`;
+    items.push({ name: `${sp.habitat === 'arboreal' ? 'Tall' : 'Front-opening'} enclosure, at least ${dims} in`, why: fit === 'fits' ? `Standard size that meets it: ${sp.stdSize}.` : 'Shop by the minimum above; check every dimension against the listing.', query: `${sp.habitat === 'arboreal' ? 'screen hybrid tall' : 'PVC front opening'} reptile enclosure ${fit === 'fits' ? sp.stdSize.split('(')[0].trim() : `${dims} inches`}` });
   }
   if (sp.fergusonZone) items.push(UVB[sp.fergusonZone]);
   if (sp.group === 'snake') items.push({ name: 'Radiant heat panel or deep heat projector', why: 'Overhead heat without visible light, for a warm-hide gradient.', query: 'reptile radiant heat panel' });

@@ -1,5 +1,5 @@
 import type { Faq, Source } from '../../../lib/types';
-import { minEnclosure, ZONE_UVI, ZONES, type Species } from './species';
+import { minEnclosure, ZONE_UVI, ZONES, type Species, stdSentence } from './species';
 
 export const CORE_SOURCES: Record<string, Source> = {
   baines: { label: 'Baines, F.M. et al. (2016). How much UV-B does my reptile need? The UV-Tool. Journal of Zoo and Aquarium Research 4(1), 42–63.', url: 'https://doi.org/10.19227/jzar.v4i1.150', note: 'Peer-reviewed, open access. Source of Ferguson zone assignments and UVI ranges.' },
@@ -32,7 +32,7 @@ export function faqFor(sp: Species): Faq[] {
   const name = sp.common.toLowerCase();
   const adult = sp.feeding[sp.feeding.length - 1];
   const out: Faq[] = [
-    { q: `What size enclosure does an adult ${name} need?`, a: `At least ${e.L} × ${e.D} × ${e.H} inches for a ${sp.adultLength}-inch adult; the common standard size is ${sp.stdSize}. Bigger is better as long as the heat and UVB gradient still reach the far end.` },
+    { q: `What size enclosure does an adult ${name} need?`, a: `At least ${e.L} × ${e.D} × ${e.H} inches for a ${sp.adultLength}-inch adult; ${stdSentence(sp).charAt(0).toLowerCase()}${stdSentence(sp).slice(1, -1)}. Bigger is better as long as the heat and UVB gradient still reach the far end.` },
     { q: `How often should you feed an adult ${name}?`, a: `${adult.frequency}. Portion: ${adult.portion.charAt(0).toLowerCase()}${adult.portion.slice(1)}.` },
     { q: `What temperatures does a ${name} need?`, a: `${sp.temps}. Humidity: ${sp.humidity}.` },
   ];

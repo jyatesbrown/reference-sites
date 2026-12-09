@@ -7,7 +7,7 @@ import Faq from '../../components/Faq.astro';
 import Sources from '../../components/Sources.astro';
 import Updated from '../../components/Updated.astro';
 import { img } from '../../config/site';
-import { gearFor, minEnclosure, PHOTOS, SPECIES, ZONES, ZONE_UVI, type Species } from './data/species';
+import { gearFor, minEnclosure, PHOTOS, SPECIES, ZONES, ZONE_UVI, type Species, stdSentence } from './data/species';
 import { faqFor, sourcesFor } from './data/copy';
 import type { Route } from '../../lib/types';
 
@@ -47,7 +47,7 @@ const uvi = sp.fergusonZone ? ZONE_UVI[sp.fergusonZone] : null;
   <div class="record">
     <article class="prose">
       <h2>Enclosure size</h2>
-      <p>For a {sp.adultLength}-inch adult, the zoo-sector sizing formula gives a minimum of <strong>{e.L} × {e.D} × {e.H} inches</strong> (length × depth × height), about {e.gallons} gallons of volume. The common standard size that meets it is <strong>{sp.stdSize}</strong>.</p>
+      <p>For a {sp.adultLength}-inch adult, the zoo-sector sizing formula gives a minimum of <strong>{e.L} × {e.D} × {e.H} inches</strong> (length × depth × height), about {e.gallons} gallons of volume. {stdSentence(sp)}</p>
       <p>{sp.notes}</p>
       <p><a href={`/reptile-enclosure-calculator/?species=${sp.key}`}>Run the enclosure calculator for your animal's actual length →</a></p>
 

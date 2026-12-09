@@ -6,12 +6,12 @@ import Faq from '../../components/Faq.astro';
 import Sources from '../../components/Sources.astro';
 import Updated from '../../components/Updated.astro';
 import raw from './data/keepers.json';
-import { SPECIES, GROUP_LABEL } from './data/species';
+import { SPECIES, GROUP_LABEL, stdInches } from './data/species';
 import { CORE_SOURCES } from './data/copy';
 import type { Route } from '../../lib/types';
 interface Props { route: Route }
 const { route } = Astro.props;
-const data = { species: Object.fromEntries([...raw.species, ...Object.entries(raw.customs).map(([key, v]) => ({ ...(v as object), key }))].map((s: any) => [s.key, { common: s.common, latin: s.latin, habitat: s.habitat, adultLength: s.adultLength, m: [s.lengthMultL, s.lengthMultD, s.lengthMultH], zone: s.fergusonZone, std: s.stdSize, temps: s.temps, humidity: s.humidity, slug: s.slug }])), zones: raw.zones };
+const data = { species: Object.fromEntries([...raw.species, ...Object.entries(raw.customs).map(([key, v]) => ({ ...(v as object), key }))].map((s: any) => [s.key, { common: s.common, latin: s.latin, habitat: s.habitat, adultLength: s.adultLength, m: [s.lengthMultL, s.lengthMultD, s.lengthMultH], zone: s.fergusonZone, std: s.stdSize, stdIn: stdInches(s.stdSize), temps: s.temps, humidity: s.humidity, slug: s.slug }])), zones: raw.zones };
 const faq = [
   { q: 'How is the minimum enclosure size calculated?', a: 'Adult body length (snout to tail tip) times a per-species multiplier for each dimension. Terrestrial species get the most floor length, arboreal species the most height, and semi-aquatic species extra length for swimming. The multipliers follow zoo-sector practice and are rounded up, never down.' },
   { q: 'Is bigger always better?', a: 'Almost always, provided the heat and UVB gradient still reach across the space and the animal can find cover. A bigger enclosure with one tiny basking spot can leave the far end too cold.' },
@@ -65,7 +65,7 @@ const faq = [
         <p id="r-vol"></p>
       </div>
       <div class="stats">
-        <div class="stat"><span class="k">Standard size that fits</span><span class="v v-sm" id="r-std"></span></div>
+        <div class="stat"><span class="k" id="r-stdk">Common size</span><span class="v v-sm" id="r-std"></span></div>
         <div class="stat"><span class="k">Habitat</span><span class="v" id="r-hab"></span></div>
         <div class="stat"><span class="k">UVB</span><span class="v v-sm" id="r-zone"></span></div>
       </div>
