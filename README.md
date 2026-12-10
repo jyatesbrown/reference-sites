@@ -26,5 +26,7 @@ npm run build:all                    # all three into dist-<key>/, plus HTML, li
 
 ## Cloudflare Pages
 
-One Pages project per site, all on `main`. Build command `npm run build`, output `dist`, env `SITE_KEY=<key>`.
-After each production deploy: `SITE_KEY=<key> npm run indexnow`.
+Projects: `keepersref-pages`, `backyard-provisioner`, `offgrid-reference` (direct upload, production branch `main`).
+`.github/workflows/deploy.yml` builds, checks and deploys all three on every push to main, then submits URLs to IndexNow.
+It needs repo secrets `CLOUDFLARE_API_TOKEN` (Cloudflare Pages: Edit) and `CLOUDFLARE_ACCOUNT_ID`.
+Manual deploy: `SITE_KEY=<key> OUT_DIR=./dist-<key> npx astro build && npx wrangler pages deploy ./dist-<key> --project-name <project> --branch main`.
