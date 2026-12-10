@@ -1,0 +1,51 @@
+# Builds and deploys all three sites to Cloudflare Pages on every push to main, then pings IndexNow.
+# Needs repo secrets CLOUDFLARE_API_TOKEN (Cloudflare Pages: Edit) and CLOUDFLARE_ACCOUNT_ID.
+name: Deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - key: keepersref
+            project: keepersref-pages
+          - key: backyard
+            project: backyard-provisioner
+          - key: offgrid
+            project: offgrid-reference
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build
+        run: npx astro build
+        env:
+          SITE_KEY: ${{ matrix.key }}
+          OUT_DIR: ./dist-${{ matrix.key }}
+      - name: Check
+        run: |
+          npx html-validate "dist-${{ matrix.key }}/**/*.html"
+          node scripts/check-links.mjs dist-${{ matrix.key }}
+          node scripts/check-seo.mjs dist-${{ matrix.key }}
+      - name: Deploy to Cloudflare Pages
+        run: npx wrangler@3 pages deploy ./dist-${{ matrix.key }} --project-name ${{ matrix.project }} --branch main --commit-dirty=true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: IndexNow
+        if: github.event_name == 'push'
+        continue-on-error: true
+        run: sleep 20 && npm run indexnow
+        env:
+          SITE_KEY: ${{ matrix.key }}
