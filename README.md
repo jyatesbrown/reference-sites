@@ -22,6 +22,7 @@ npm run build:all                    # all three into dist-<key>/, plus HTML, li
 - `public/sites/<key>/` holds each site's JS, images, favicon and og.png. The build drops the other sites' folders.
 - `src/sites/<key>/redirects.txt` becomes `_redirects`; the guards integration writes `_headers` with a strict CSP (no inline scripts or style attributes).
 - `src/config/sites.ts` holds per-site settings. Earning hooks stay off until set: `amazonTag` (affiliate links and disclosure), `shopUrl` (printables), `adsEnabled` (ad slots), `contactEmail`.
+- `CONTENT_STANDARD.md` is the standard every new page follows: page template, checklist, author box rules and the monthly AI-visibility test.
 - Sitemap lastmod comes from `src/config/updated.ts`. Bump it only when the content really changes.
 
 ## Cloudflare Pages
