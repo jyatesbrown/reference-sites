@@ -1,0 +1,64 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import GearPicks from '../../components/GearPicks.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Faq from '../../components/Faq.astro';
+import Sources from '../../components/Sources.astro';
+import Updated from '../../components/Updated.astro';
+import { md } from '../../lib/md';
+import { APPLIANCES } from './data/appliances';
+import { POSTS, type Post } from './data/posts';
+import type { Route } from '../../lib/types';
+interface Props { route: Route; post: Post; tools: { slug: string; crumb: string; blurb: string }[] }
+const { route, post, tools } = Astro.props;
+const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const linkedTools = post.tools.map((s) => tools.find((t) => t.slug === s)!).filter(Boolean);
+const apps = post.appliances.map((s) => APPLIANCES.find((a) => a.slug === s)!).filter(Boolean);
+const more = POSTS.filter((p) => p.slug !== post.slug);
+---
+<div class="wrap">
+  <header class="page-head">
+    <Crumbs parents={route.parents} crumb={route.crumb} />
+    <p class="eyebrow">Guide · <time datetime={post.published}>{fmt(post.published)}</time></p>
+    <h1>{post.h1}</h1>
+    <p class="lede">{post.lede}</p>
+  </header>
+  <div class="record">
+    <article class="prose">
+      {post.sections.map((s) => (
+        <section>
+          <h2>{s.h}</h2>
+          {s.blocks.map((b) =>
+            'p' in b ? <p set:html={md(b.p)} />
+            : 'ul' in b ? <ul>{b.ul.map((li) => <li set:html={md(li)} />)}</ul>
+            : 'ol' in b ? <ol>{b.ol.map((li) => <li set:html={md(li)} />)}</ol>
+            : 'callout' in b ? <p class="callout" set:html={md(b.callout)} />
+            : <div class="table-wrap"><table>
+                <thead><tr>{b.table.head.map((h, i) => <th class={b.table.num?.includes(i) ? 'num' : undefined}>{h}</th>)}</tr></thead>
+                <tbody>{b.table.rows.map((row) => <tr>{row.map((c, i) => <td class={b.table.num?.includes(i) ? 'num' : undefined} set:html={md(c)} />)}</tr>)}</tbody>
+              </table></div>
+          )}
+        </section>
+      ))}
+      <AdSlot slot="record-mid" />
+      <section aria-labelledby="calc-h">
+        <h2 id="calc-h">Run your own numbers</h2>
+        <ul class="link-list">{linkedTools.map((t) => <li><a href={`/${t.slug}/`}>{t.crumb} calculator</a>: {t.blurb}</li>)}</ul>
+      </section>
+      <GearPicks title={post.gearTitle} items={post.gear} />
+      {post.faq && <Faq items={post.faq} />}
+      <Sources sources={post.sources} />
+      <Updated date={post.updated} label={fmt(post.updated)} />
+    </article>
+    <aside>
+      <div class="aside-box">
+        <h2>Appliances in this guide</h2>
+        <ul>{apps.map((a) => <li><a href={`/appliances/${a.slug}/`}>{a.name}</a></li>)}</ul>
+      </div>
+      <div class="aside-box">
+        <h2>More guides</h2>
+        <ul>{more.map((p) => <li><a href={`/guides/${p.slug}/`}>{p.h1}</a></li>)}</ul>
+      </div>
+    </aside>
+  </div>
+</div>

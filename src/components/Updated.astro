@@ -1,7 +1,9 @@
 ---
 import { CONTACT_EMAIL, UPDATED_LABEL } from '../config/site';
+interface Props { date?: string; label?: string }
+const { date, label = UPDATED_LABEL } = Astro.props;
 ---
 <p class="updated">
-  Last reviewed {UPDATED_LABEL}.
+  Last reviewed {date ? <time datetime={date}>{label}</time> : label}.
   {CONTACT_EMAIL && <>Spot an error? Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and it gets checked against the sources.</>}
 </p>

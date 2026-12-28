@@ -1,6 +1,6 @@
 import type { Route } from '../../lib/types';
 import { article, dataset, faqPage, itemList, tool } from '../../lib/schema';
-import { APPLIANCES } from './data/appliances';
+import { APPLIANCES, APPLIANCES_REVIEWED } from './data/appliances';
 import { applianceFaq, wattsLabel } from './data/copy';
 import BatteryCalc from './BatteryCalc.astro';
 import SolarCalc from './SolarCalc.astro';
@@ -11,6 +11,10 @@ import RunTimeCalc from './RunTimeCalc.astro';
 import AppliancesHub from './AppliancesHub.astro';
 import AppliancePage from './AppliancePage.astro';
 import About from './About.astro';
+import Post from './Post.astro';
+import GuidesHub from './GuidesHub.astro';
+import GearHub from './GearHub.astro';
+import { POSTS } from './data/posts';
 import Privacy from '../../components/Privacy.astro';
 
 const JS = (name: string) => ['/sites/offgrid/js/loads.js', `/sites/offgrid/js/${name}.js`];
@@ -18,7 +22,7 @@ const B = 'OffGrid Reference';
 
 export const HOME = {
   title: `${B}: Battery, Solar, Wire and Inverter Tools`,
-  description: 'Size battery banks, solar arrays, DC wire and inverters for van, boat and cabin power systems. Formulas and sources on every result.',
+  description: 'Size battery banks, solar arrays, DC wire and inverters for camper, van, boat and cabin power, with guides to camper living. Formula and source on every result.',
 };
 
 const tools: Route[] = [
@@ -44,7 +48,7 @@ const records: Route[] = APPLIANCES.map((a) => {
     kind: 'record',
     component: AppliancePage,
     props: { a },
-    schema: [article(`/appliances/${a.slug}/`, h1, `Power planning figures for ${a.phrase}.`), faqPage(applianceFaq(a))],
+    schema: [article(`/appliances/${a.slug}/`, h1, `Power planning figures for ${a.phrase}.`, APPLIANCES_REVIEWED), faqPage(applianceFaq(a))],
   } satisfies Route;
 });
 
@@ -53,9 +57,30 @@ const hubs: Route[] = [
   { slug: '12v-wire-gauge-chart', h1: '12V wire gauge chart by amps and length', crumb: '12V wire chart', title: `12V Wire Gauge Chart by Amps and Length | ${B}`, description: 'Maximum one-way run in feet for 16 to 4/0 AWG copper wire at 5 to 200 amps on 12V DC, at 3% and 10% voltage drop.', blurb: 'Max run length by AWG and amps at 3% and 10% drop.', kind: 'hub', component: WireChart, schema: [dataset('/12v-wire-gauge-chart/', '12V DC wire gauge chart', 'Maximum one-way copper run length by AWG and current at 3% and 10% voltage drop, limited by NEC 60 °C ampacity.', ['AWG', 'amps', 'length', 'voltage drop'])] },
 ];
 
+const GUIDES = { name: 'Guides', path: '/guides/' };
+const toolLinks = tools.map((t) => ({ slug: t.slug, crumb: t.crumb, blurb: t.blurb }));
+const posts: Route[] = POSTS.map((p) => ({
+  slug: `guides/${p.slug}`,
+  h1: p.h1,
+  crumb: p.h1.length > 40 ? p.h1.replace(/:.*$/, '') : p.h1,
+  parents: [GUIDES],
+  title: p.title.length + B.length + 3 <= 60 ? `${p.title} | ${B}` : p.title,
+  description: p.description,
+  blurb: p.blurb,
+  kind: 'post',
+  component: Post,
+  props: { post: p, tools: toolLinks },
+  schema: [article(`/guides/${p.slug}/`, p.h1, p.description, p.updated, p.published), ...(p.faq ? [faqPage(p.faq)] : [])],
+} satisfies Route));
+
+hubs.push(
+  { slug: 'guides', h1: 'Camper living and off-grid power guides', crumb: 'Guides', title: `Camper Living and Off-Grid Power Guides | ${B}`, description: 'Guides to living in a camper, van or boat: monthly costs against rent, running a laptop and air conditioner, 30 vs 50 amp hookups and finding sites near work.', blurb: 'Camper living costs, power and site guides.', kind: 'hub', component: GuidesHub, schema: [itemList('Guides', POSTS.map((p) => ({ name: p.h1, path: `/guides/${p.slug}/` })))] },
+  { slug: 'gear', h1: 'Off-grid and camper power gear, by job', crumb: 'Gear', title: `Camper and Off-Grid Power Gear Guide | ${B}`, description: 'The parts a camper, van or boat power system needs, by job: shore power protection, batteries, solar, inverters, soft starters and wiring, with what to check on each.', blurb: 'What to buy for each part of the system, and what to check.', kind: 'hub', component: GearHub },
+);
+
 const pages: Route[] = [
-  { slug: 'about', h1: 'Sources and method', crumb: 'About', title: `About, Sources and Assumptions | ${B}`, description: 'Where OffGrid Reference gets its numbers, the efficiencies every calculator assumes, and how the site is paid for.', blurb: 'Sources, assumptions and funding.', kind: 'page', component: About },
-  { slug: 'privacy', h1: 'Privacy and disclosures', crumb: 'Privacy', title: `Privacy and Disclosures | ${B}`, description: 'What OffGrid Reference does and does not collect, and how affiliate links work.', blurb: 'Privacy notice and affiliate disclosure.', kind: 'page', component: Privacy },
+  { slug: 'about', h1: 'Sources and method', crumb: 'About', title: `About, Sources and Assumptions | ${B}`, description: 'Where OffGrid Reference gets its numbers, the efficiencies every calculator assumes, how guides are checked and how the site is paid for.', blurb: 'Sources, assumptions and funding.', kind: 'page', component: About },
+  { slug: 'privacy', h1: 'Privacy and disclosures', crumb: 'Privacy', title: `Privacy and Disclosures | ${B}`, description: 'What OffGrid Reference does and does not collect, how its affiliate links work, and how product suggestions are chosen.', blurb: 'Privacy notice and affiliate disclosure.', kind: 'page', component: Privacy },
 ];
 
-export const ROUTES: Route[] = [...tools, ...hubs, ...records, ...pages];
+export const ROUTES: Route[] = [...tools, ...hubs, ...records, ...posts, ...pages];

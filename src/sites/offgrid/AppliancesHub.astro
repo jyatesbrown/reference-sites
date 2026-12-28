@@ -3,7 +3,7 @@ import Crumbs from '../../components/Crumbs.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import Sources from '../../components/Sources.astro';
 import Updated from '../../components/Updated.astro';
-import { APPLIANCES, GROUPS, applianceMath } from './data/appliances';
+import { APPLIANCES, APPLIANCES_REVIEWED, GROUPS, applianceMath, sourceShort } from './data/appliances';
 import { SRC, wattsLabel } from './data/copy';
 import type { Route } from '../../lib/types';
 interface Props { route: Route }
@@ -15,16 +15,16 @@ const rows = (g: string) => APPLIANCES.filter((a) => a.group === g).map((a) => (
   <Crumbs crumb={route.crumb} />
   <p class="eyebrow">Reference · Appliances</p>
   <h1>{route.h1}</h1>
-  <p class="lede">Watts, daily energy and 12V current for {APPLIANCES.length} appliances people run off grid, with how long each lasts on a 100 Ah lithium battery. Household figures come from Virginia Cooperative Extension; 12V items from typical product labels.</p>
+  <p class="lede">Watts, daily energy and battery current for {APPLIANCES.length} appliances people run off grid, with how long each lasts on a 100 Ah lithium battery. Every row says where its wattage comes from.</p>
 </div>
 <div class="wrap">
   {GROUPS.map((g) => (
     <section>
       <h2 class="group-h">{g}</h2>
       <div class="table-wrap"><table class="app-table">
-        <thead><tr><th>Appliance</th><th class="num">Watts</th><th class="num">Wh / day</th><th class="num">Amps at 12V</th><th class="num">Hours on 100 Ah</th></tr></thead>
+        <thead><tr><th>Appliance</th><th class="num">Rated watts</th><th class="num">From battery</th><th class="num">Use per day</th><th class="num">Wh / day</th><th class="num">Battery amps at 12V</th><th class="num">Hours on 100 Ah</th><th>Source</th></tr></thead>
         <tbody>{rows(g).map(({ a, m }) => (
-          <tr><td><a href={`/appliances/${a.slug}/`}>{a.name}</a><span class={`kind ${a.kind}`}>{a.kind}</span></td><td class="num">{wattsLabel(a)}</td><td class="num">{r(m.whDay)}</td><td class="num">{m.amps12.toFixed(1)}</td><td class="num">{m.runHours.toFixed(1)}</td></tr>
+          <tr><td><a href={`/appliances/${a.slug}/`}>{a.name}</a><span class={`kind ${a.kind}`}>{a.kind}</span></td><td class="num">{wattsLabel(a)}</td><td class="num">{r(m.dcWatts)} W</td><td class="num">{a.hours} h{a.duty < 1 ? ` × ${Math.round(a.duty * 100)}%` : ''}</td><td class="num">{r(m.whDay)}</td><td class="num">{m.amps12.toFixed(1)}</td><td class="num">{m.runHours.toFixed(1)}</td><td>{sourceShort(a)}</td></tr>
         ))}</tbody>
       </table></div>
     </section>
@@ -33,7 +33,15 @@ const rows = (g: string) => APPLIANCES.filter((a) => a.group === g).map((a) => (
 <div class="narrow prose">
   <AdSlot slot="tool-below" />
   <h2>How to read this table</h2>
-  <p>Wh per day uses the planning wattage, a typical daily run time and, for cycling loads such as fridges, the share of time actually drawing power. AC appliances include a 10% inverter loss. Hours on 100 Ah is continuous running on a 12 V 100 Ah LiFePO4 battery with 80% usable. Plug your own numbers into the <a href="/battery-sizing/">battery calculator</a>.</p>
-  <Sources sources={[SRC.vt]} method="AC wattage ranges: Virginia Cooperative Extension 2901-9014. 12V items: typical label ranges (marked DC). Daily hours and duty cycles are our planning defaults." />
-  <Updated />
+  <ul>
+    <li><strong>Rated watts</strong> is the range for the appliance itself. Each page uses one planning figure inside that range.</li>
+    <li><strong>From battery</strong> is what the battery supplies. For AC appliances (marked AC) it is the planning figure divided by 0.9 for inverter loss, so a 1,500 W kettle takes about 1,670 W from the battery. That is why the battery amps can look higher than the label suggests.</li>
+    <li><strong>Use per day</strong> is hours switched on, times the share of that time a cycling load (fridge, heater, compressor) actually draws power. Wh per day = from-battery watts × hours × that share.</li>
+    <li><strong>Battery amps at 12V</strong> = from-battery watts ÷ 12. Size wire and fuses for this current, not the AC label.</li>
+    <li><strong>Hours on 100 Ah</strong> is how long a 12 V 100 Ah LiFePO4 battery with 80% usable (1,024 Wh) lasts with the appliance switched on, cycling at the share shown in Use per day.</li>
+    <li><strong>Source</strong>: VCE is Virginia Cooperative Extension's appliance table. Label means a typical label range for that product type, so check your own. Cited means the sources are on that appliance's page.</li>
+  </ul>
+  <p>Daily hours and duty cycles are planning defaults, not measurements. Plug your own numbers into the <a href="/battery-sizing/">battery calculator</a>, or read the <a href="/guides/">guides</a> for worked examples.</p>
+  <Sources sources={[SRC.vt, ...APPLIANCES.flatMap((a) => a.refs ?? [])]} method="Ranges marked VCE match Virginia Cooperative Extension 2901-9014 (checked December 2026). Label ranges are typical product labels for the item type. Daily hours and duty cycles are our planning defaults." />
+  <Updated date={APPLIANCES_REVIEWED} label="December 28, 2026" />
 </div>
