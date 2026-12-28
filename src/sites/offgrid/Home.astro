@@ -4,6 +4,7 @@ import { APPLIANCES, applianceMath } from './data/appliances';
 import { wattsLabel } from './data/copy';
 import photos from './data/photos.json';
 import AdSlot from '../../components/AdSlot.astro';
+import { POSTS } from './data/posts';
 const P = photos as Record<string, [string, string]>;
 const tools = [
   { href: '/battery-sizing/', c: 'Ah = Wh × days ÷ (V × DoD)', h: 'Battery bank sizing', p: 'List your loads and get the bank in amp-hours at 12, 24 or 48 V, with a battery layout.' },
@@ -63,6 +64,14 @@ const popular = popular0.map((a) => ({ a, m: applianceMath(a) }));
       ))}
     </div>
     <p class="mt-sm"><a href="/appliances/">All {APPLIANCES.length} appliances →</a></p>
+  </div>
+</section>
+
+<section class="section pt0">
+  <div class="wrap">
+    <div class="section-head"><h2>Living in a camper</h2><p>What it costs against rent, what power it takes, and where to park near work.</p></div>
+    <div class="grid">{POSTS.map((p) => <a class="card" href={`/guides/${p.slug}/`}><span class="tag">Guide</span><h3>{p.h1}</h3><p>{p.blurb}</p></a>)}</div>
+    <p class="mt-sm"><a href="/guides/">All guides →</a> · <a href="/gear/">Gear by job →</a></p>
   </div>
 </section>
 

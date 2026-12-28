@@ -12,7 +12,9 @@ const { route } = Astro.props;
   <h1>{route.h1}</h1>
   <p class="lede">OffGrid Reference is a set of planning calculators for small DC power systems in vans, boats, trailers and cabins.</p>
   <h2>Where the numbers come from</h2>
-  <p>Household appliance wattages come from Virginia Cooperative Extension. 12V appliance figures are typical label ranges for each product type. Solar resource guidance points to NREL's PVWatts. Wire sizing uses the ABYC E-11 voltage-drop method and the National Electrical Code ampacity table.</p>
+  <p>Household appliance wattages come from Virginia Cooperative Extension where its table covers the appliance. Other figures are typical label ranges for the product type, or come from the sources named on that page; the appliance table marks which is which on every row. Solar resource guidance points to NREL's PVWatts. Wire sizing uses the ABYC E-11 voltage-drop method and the National Electrical Code ampacity table.</p>
+  <h2>Guides</h2>
+  <p>The <a href="/guides/">guides</a> take their power figures from the same appliance table and calculators, so the numbers agree across the site. Facts from outside the site, such as rent figures, electricity prices and camping rules, link to the government or industry source they come from. Worked examples say plainly when an input is a placeholder rather than an average.</p>
   <h2>Assumptions</h2>
   <ul>
     <li>Inverter efficiency 90%. Real inverters run 85–95% at moderate load and worse when nearly idle.</li>
@@ -23,7 +25,7 @@ const { route } = Astro.props;
   </ul>
   <p>These are planning tools. Have a qualified electrician, or an ABYC-certified marine electrician for boats, check a system before you connect it.</p>
   <h2>How the site is paid for</h2>
-  <p>Some product links go to Amazon searches. Once the site joins the Amazon Associates program it may earn a commission on purchases at no cost to you; pages say so where it applies. Suggestions are generic product types, never paid placements.</p>
+  <p>Product links on the <a href="/gear/">gear page</a>, guides and appliance pages go to Amazon searches. Once the site joins the Amazon Associates program it may earn a commission on purchases at no cost to you; every page with those links will say so next to them. Suggestions are generic product types, never paid placements.</p>
   {CONTACT_EMAIL && <><h2>Corrections</h2><p>Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p></>}
   <Sources title="Sources" sources={Object.values(SRC)} />
 </div>

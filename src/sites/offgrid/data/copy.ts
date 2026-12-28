@@ -7,6 +7,9 @@ export const SRC: Record<string, Source> = {
   nrelSolar: { label: 'NREL. Solar resource maps and data.', url: 'https://www.nrel.gov/gis/solar-resource-maps' },
   nec: { label: 'NFPA 70, National Electrical Code: Table 310.16 (ampacity, 60 °C column) and 240.4(D) (small conductors).', url: 'https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70', note: 'Free read-only access with an NFPA account.' },
   abyc: { label: 'ABYC E-11, AC and DC Electrical Systems on Boats: 3% and 10% voltage-drop limits and K = 10.75 for copper.', url: 'https://abycinc.org/page/standards', note: 'Paid standard; the formula is reproduced widely in marine wiring guides.' },
+  census: { label: 'U.S. Census Bureau. 2024 American Community Survey 1-year estimates: median gross rent $1,487 (rent plus utilities).', url: 'https://www.census.gov/newsroom/press-releases/2025/acs-1-year-estimates.html' },
+  eia: { label: 'U.S. Energy Information Administration. Electric Power Monthly, Table 5.6.A: average residential price, September 2026 (18.17¢/kWh U.S. average).', url: 'https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a' },
+  blm: { label: 'Bureau of Land Management. Camping on public lands (dispersed camping stay limits).', url: 'https://www.blm.gov/programs/recreation/camping', note: 'Generally 14 days in any 28-day period; local rules vary.' },
   doeBatt: { label: 'U.S. Department of Energy. Batteries, charge controllers and inverters for small renewable systems.', url: 'https://www.energy.gov/energysaver/batteries-charge-controllers-and-inverters-small-renewable-electric-systems' },
 };
 
@@ -42,24 +45,40 @@ export const GEAR: Record<string, GearItem[]> = {
   ],
 };
 
+// Camper-specific gear for the gear page and guides.
+GEAR.shore = [
+  { name: '30 amp surge protector or EMS', why: 'Sits between the pedestal and your cord. An EMS also cuts power on low voltage or miswired outlets, the faults that kill air conditioners and converters.', query: '30 amp rv surge protector ems' },
+  { name: '30A to 15A and 50A to 30A adapters', why: 'Lets you plug into a house outlet or a 50 A pedestal. The adapter never adds capacity; you are limited to the smaller of the two.', query: 'rv dogbone adapter 30a 50a 15a' },
+  { name: '30 amp extension cord', why: 'Pedestals are not always where you park. Use a 10 AWG cord rated for 30 A, not a household extension cord.', query: '30 amp rv extension cord 25 ft' },
+  { name: 'Plug-in watt meter', why: 'Measures what an appliance actually draws, so you can replace the planning figures here with your own.', query: 'plug in watt meter kill a watt' },
+];
+GEAR.charging = [
+  { name: 'Portable power station (LiFePO4)', why: 'A battery, inverter and charger in one box. The simplest start if you are not ready to wire a system, but check the inverter rating against your biggest load.', query: 'lifepo4 portable power station' },
+  { name: 'DC-DC charger', why: 'Charges a house battery from the tow vehicle or van alternator while you drive, without overloading a modern smart alternator.', query: 'dc to dc battery charger 12v 30a' },
+  { name: 'Lithium-compatible converter or charger', why: 'Many older RV converters charge at lead-acid voltages. A LiFePO4 profile charges a lithium bank fully and safely on shore power.', query: 'rv converter charger lithium lifepo4' },
+];
+
 export const applianceGear = (kind: 'dc' | 'ac'): GearItem[] => kind === 'ac'
   ? [GEAR.inverter[0], GEAR.battery[0], GEAR.battery[1]]
   : [GEAR.wire[2], GEAR.battery[0], GEAR.battery[1]];
 
 import type { Faq } from '../../../lib/types';
-import { applianceMath, type Appliance } from './appliances';
+import { applianceMath, sourceName, type Appliance } from './appliances';
 
 const r = (n: number) => Math.round(n).toLocaleString('en-US');
 export const wattsLabel = (a: Appliance) => (a.watts[0] === a.watts[1] ? `${r(a.watts[0])} W` : `${r(a.watts[0])}–${r(a.watts[1])} W`);
 export const runLabel = (h: number) => (h >= 48 ? `${(h / 24).toFixed(1)} days` : h >= 1 ? `${h.toFixed(1)} hours` : `${Math.round(h * 60)} minutes`);
 
+/** Battery current at the top of the rated range, for wire and fuse sizing. */
+export const maxAmps = (a: Appliance) => (a.kind === 'ac' ? a.watts[1] / 0.9 : a.watts[1]) / 12;
+
 export function applianceFaq(a: Appliance): Faq[] {
   const m = applianceMath(a);
   const lower = a.name.charAt(0).toLowerCase() + a.name.slice(1);
   const out: Faq[] = [
-    { q: `How many watts does ${a.phrase} use?`, a: `Usually ${wattsLabel(a)}${a.source === 'vt' ? ' (Virginia Cooperative Extension)' : ' by typical product labels'}. Planning figure: ${r(a.typical)} W. Your own label or a plug-in meter is the better number.` },
-    { q: `How long will a 100Ah battery run ${a.phrase}?`, a: `About ${runLabel(m.runHours)} of actual running on a 12 V 100 Ah LiFePO4 battery (roughly 1,020 Wh usable)${a.kind === 'ac' ? ', after 10% inverter loss' : ''}${a.duty < 1 ? `. Because it cycles about ${Math.round(a.duty * 100)}% of the time, clock time is longer` : ''}.` },
-    { q: `How many amps does ${a.phrase} draw on 12V?`, a: `About ${m.amps12.toFixed(1)} A at ${r(a.typical)} W${a.kind === 'ac' ? ' through an inverter' : ''}. Size the wire and fuse for that, or for the start-up current if it is higher.` },
+    { q: `How many watts does ${a.phrase} use?`, a: `Usually ${wattsLabel(a)} (${a.source === 'cited' ? 'see the sources on this page' : sourceName(a)}). Planning figure: ${r(a.typical)} W. Your own label or a plug-in meter is the better number.` },
+    { q: `How long will a 100Ah battery run ${a.phrase}?`, a: `About ${runLabel(m.runHours)} on a 12 V 100 Ah LiFePO4 battery (roughly 1,020 Wh usable)${a.kind === 'ac' ? ', after 10% inverter loss' : ''}${a.duty < 1 ? `. That is clock time with it drawing power about ${Math.round(a.duty * 100)}% of the time; running nonstop it would last about ${runLabel(m.runHours * a.duty)}` : ''}.` },
+    { q: `How many amps does ${a.phrase} draw on 12V?`, a: `About ${m.amps12.toFixed(1)} A from a 12 V battery${a.kind === 'ac' ? `. That is ${r(a.typical)} W on the AC side, which takes about ${r(m.dcWatts)} W from the battery once the inverter's 10% loss is counted` : ` at ${r(a.typical)} W`}. That is a planning figure. For wire and fuses, size for the top of the range (about ${maxAmps(a).toFixed(0)} A at ${r(a.watts[1])} W${a.kind === 'ac' ? ' through the inverter' : ''}), or the inverter's or appliance's maximum DC input current if the maker lists it.` },
   ];
   if (a.kind === 'ac') out.push({ q: `What size inverter for ${a.phrase}?`, a: `At least ${r(m.inverterW)} W continuous (the top of its range plus 25%)${m.surgeW > a.watts[1] ? `, with surge capacity of about ${r(m.surgeW)} W for start-up` : ''}. Pure sine wave.` });
   out.push({ q: `How much solar does ${lower} need?`, a: `At ${r(m.whDay)} Wh a day (${a.hours} h × ${Math.round(a.duty * 100)}% duty), about ${r(m.solarW)} W of panels with 4 peak sun hours and an MPPT controller.` });

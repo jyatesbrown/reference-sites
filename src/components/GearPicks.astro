@@ -1,12 +1,12 @@
 ---
 import { amazon, AFFILIATE_ON, GEAR_REL } from '../lib/gear';
 import type { GearItem } from '../lib/types';
-interface Props { title?: string; intro?: string; items: GearItem[] }
-const { title = 'What to buy', intro, items } = Astro.props;
+interface Props { title?: string; intro?: string; items: GearItem[]; id?: string; note?: boolean }
+const { title = 'What to buy', intro, items, id = 'gear-h', note = true } = Astro.props;
 ---
 {items.length > 0 && (
-  <section class="gear" aria-labelledby="gear-h">
-    <h2 id="gear-h">{title}</h2>
+  <section class="gear" aria-labelledby={id}>
+    <h2 id={id}>{title}</h2>
     {intro && <p class="gear-intro">{intro}</p>}
     <ul class="gear-list">
       {items.map((g) => (
@@ -19,9 +19,9 @@ const { title = 'What to buy', intro, items } = Astro.props;
         </li>
       ))}
     </ul>
-    <p class="gear-note">
+    {note && <p class="gear-note">
       These are product types, not endorsements of a brand. Check the size and rating against your own setup.
       {AFFILIATE_ON && ' As an Amazon Associate this site earns from qualifying purchases, at no extra cost to you.'}
-    </p>
+    </p>}
   </section>
 )}

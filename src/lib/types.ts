@@ -23,7 +23,7 @@ export interface Crumb {
   path: string;
 }
 
-export type RouteKind = 'tool' | 'record' | 'hub' | 'page';
+export type RouteKind = 'tool' | 'record' | 'post' | 'hub' | 'page';
 
 export interface Route {
   /** Path without slashes, e.g. "species/bearded-dragon". */

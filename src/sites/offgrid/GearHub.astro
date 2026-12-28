@@ -1,0 +1,36 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import GearPicks from '../../components/GearPicks.astro';
+import Updated from '../../components/Updated.astro';
+import { AFFILIATE_ON } from '../../lib/gear';
+import { GEAR } from './data/copy';
+import type { Route } from '../../lib/types';
+interface Props { route: Route }
+const { route } = Astro.props;
+const groups = [
+  { key: 'shore', title: 'Shore power and hookups', intro: 'For campgrounds and RV parks. Protects the camper from bad pedestals and lets you plug in anywhere.', calc: null },
+  { key: 'charging', title: 'Charging and starter systems', intro: 'Ways to get power into a battery: a ready-made power station, the alternator while you drive, or shore power.', calc: { href: '/battery-sizing/', label: 'Size the battery first' } },
+  { key: 'battery', title: 'Batteries and protection', intro: 'The bank and the parts that keep it safe and measurable.', calc: { href: '/battery-sizing/', label: 'Battery bank calculator' } },
+  { key: 'solar', title: 'Solar', intro: 'Panels, controller and the connectors between them.', calc: { href: '/solar-sizing/', label: 'Solar array calculator' } },
+  { key: 'inverter', title: 'Inverters and air conditioning', intro: 'Running AC appliances from DC, and starting an air conditioner on limited power.', calc: { href: '/inverter-sizing/', label: 'Inverter calculator' } },
+  { key: 'wire', title: 'Wiring and fusing', intro: 'Cable, terminals and distribution for a safe DC system.', calc: { href: '/wire-gauge/', label: 'Wire gauge calculator' } },
+  { key: 'runtime', title: 'Saving power', intro: 'Small parts that stretch a battery further.', calc: { href: '/run-time/', label: 'Run-time calculator' } },
+];
+---
+<div class="narrow page-head prose">
+  <Crumbs crumb={route.crumb} />
+  <p class="eyebrow">Gear</p>
+  <h1>{route.h1}</h1>
+  <p class="lede">The parts a camper, van or boat power system needs, grouped by job, with what to check before buying each one. Size the system with the calculators first, then shop to the numbers.</p>
+  <p class="callout">{AFFILIATE_ON
+    ? 'Some links on this page are affiliate links. As an Amazon Associate this site earns from qualifying purchases, at no extra cost to you. It does not change what is listed.'
+    : 'Links go to Amazon search results so you can compare brands. The site earns nothing from them today; if that changes, this note will say so.'}</p>
+  {groups.map((g) => (
+    <>
+      <GearPicks id={`gear-${g.key}`} title={g.title} intro={g.intro} items={GEAR[g.key] ?? []} note={false} />
+      {g.calc && <p><a href={g.calc.href}>{g.calc.label} →</a></p>}
+    </>
+  ))}
+  <p class="gear-note">These are product types, not endorsements of a brand. Check ratings against your own setup, and have a qualified electrician check any system before you connect it.</p>
+  <Updated date="2026-12-28" label="December 28, 2026" />
+</div>

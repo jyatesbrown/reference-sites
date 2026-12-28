@@ -1,4 +1,4 @@
-import { BRAND, PUBLISHED, SITE, SITE_URL } from '../config/site';
+import { ASSET, BRAND, PUBLISHED, SITE, SITE_URL } from '../config/site';
 import type { Crumb, Faq } from './types';
 
 export type JsonLd = Record<string, unknown>;
@@ -10,7 +10,7 @@ export const absolute = (path: string) => new URL(path, SITE_URL).href;
 export const plain = (s: string) => s.replace(/\*\*|__|\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/<[^>]+>/g, '');
 
 export function organization(): JsonLd {
-  return { '@context': 'https://schema.org', '@type': 'Organization', '@id': ORG_ID, name: BRAND, url: `${SITE_URL}/` };
+  return { '@context': 'https://schema.org', '@type': 'Organization', '@id': ORG_ID, name: BRAND, url: `${SITE_URL}/`, description: SITE.tagline, logo: absolute(`${ASSET}/og.png`) };
 }
 
 export function website(): JsonLd {
@@ -35,14 +35,14 @@ export function breadcrumbs(path: string, name: string, parents: Crumb[] = []): 
   };
 }
 
-export function article(path: string, headline: string, description: string, modified = PUBLISHED): JsonLd {
+export function article(path: string, headline: string, description: string, modified = PUBLISHED, published = PUBLISHED): JsonLd {
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline,
     description,
     mainEntityOfPage: absolute(path),
-    datePublished: PUBLISHED,
+    datePublished: published,
     dateModified: modified,
     author: { '@id': ORG_ID },
     publisher: { '@id': ORG_ID },

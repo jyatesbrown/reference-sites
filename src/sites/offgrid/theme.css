@@ -97,3 +97,4 @@ td.hit { background: rgba(245, 165, 36, 0.12); color: var(--accent); font-weight
 .chart td.na { color: var(--line-strong); }
 .app-table td:first-child a { font-weight: 600; }
 .group-h { margin-top: 2rem; }
+.card h2.h3 { font-size: 1.2rem; margin-bottom: 0.35rem; }
