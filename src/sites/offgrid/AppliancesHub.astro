@@ -37,7 +37,7 @@ const rows = (g: string) => APPLIANCES.filter((a) => a.group === g).map((a) => (
     <li><strong>Rated watts</strong> is the range for the appliance itself. Each page uses one planning figure inside that range.</li>
     <li><strong>From battery</strong> is what the battery supplies. For AC appliances (marked AC) it is the planning figure divided by 0.9 for inverter loss, so a 1,500 W kettle takes about 1,670 W from the battery. That is why the battery amps can look higher than the label suggests.</li>
     <li><strong>Use per day</strong> is hours switched on, times the share of that time a cycling load (fridge, heater, compressor) actually draws power. Wh per day = from-battery watts × hours × that share.</li>
-    <li><strong>Battery amps at 12V</strong> = from-battery watts ÷ 12. Size wire and fuses for this current, not the AC label.</li>
+    <li><strong>Battery amps at 12V</strong> = from-battery watts ÷ 12, at the planning figure. It is an estimate, not a wire or fuse rating: size cable and fuses for the top of the rated range, or the maker's maximum DC input current, as each appliance page shows.</li>
     <li><strong>Hours on 100 Ah</strong> is how long a 12 V 100 Ah LiFePO4 battery with 80% usable (1,024 Wh) lasts with the appliance switched on, cycling at the share shown in Use per day.</li>
     <li><strong>Source</strong>: VCE is Virginia Cooperative Extension's appliance table. Label means a typical label range for that product type, so check your own. Cited means the sources are on that appliance's page.</li>
   </ul>

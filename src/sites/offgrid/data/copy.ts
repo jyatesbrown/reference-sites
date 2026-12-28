@@ -69,13 +69,16 @@ const r = (n: number) => Math.round(n).toLocaleString('en-US');
 export const wattsLabel = (a: Appliance) => (a.watts[0] === a.watts[1] ? `${r(a.watts[0])} W` : `${r(a.watts[0])}–${r(a.watts[1])} W`);
 export const runLabel = (h: number) => (h >= 48 ? `${(h / 24).toFixed(1)} days` : h >= 1 ? `${h.toFixed(1)} hours` : `${Math.round(h * 60)} minutes`);
 
+/** Battery current at the top of the rated range, for wire and fuse sizing. */
+export const maxAmps = (a: Appliance) => (a.kind === 'ac' ? a.watts[1] / 0.9 : a.watts[1]) / 12;
+
 export function applianceFaq(a: Appliance): Faq[] {
   const m = applianceMath(a);
   const lower = a.name.charAt(0).toLowerCase() + a.name.slice(1);
   const out: Faq[] = [
     { q: `How many watts does ${a.phrase} use?`, a: `Usually ${wattsLabel(a)} (${a.source === 'cited' ? 'see the sources on this page' : sourceName(a)}). Planning figure: ${r(a.typical)} W. Your own label or a plug-in meter is the better number.` },
     { q: `How long will a 100Ah battery run ${a.phrase}?`, a: `About ${runLabel(m.runHours)} on a 12 V 100 Ah LiFePO4 battery (roughly 1,020 Wh usable)${a.kind === 'ac' ? ', after 10% inverter loss' : ''}${a.duty < 1 ? `. That is clock time with it drawing power about ${Math.round(a.duty * 100)}% of the time; running nonstop it would last about ${runLabel(m.runHours * a.duty)}` : ''}.` },
-    { q: `How many amps does ${a.phrase} draw on 12V?`, a: `About ${m.amps12.toFixed(1)} A from a 12 V battery${a.kind === 'ac' ? `. That is ${r(a.typical)} W on the AC side, which takes about ${r(m.dcWatts)} W from the battery once the inverter's 10% loss is counted` : ` at ${r(a.typical)} W`}. Size the wire and fuse for that, or for the start-up current if it is higher.` },
+    { q: `How many amps does ${a.phrase} draw on 12V?`, a: `About ${m.amps12.toFixed(1)} A from a 12 V battery${a.kind === 'ac' ? `. That is ${r(a.typical)} W on the AC side, which takes about ${r(m.dcWatts)} W from the battery once the inverter's 10% loss is counted` : ` at ${r(a.typical)} W`}. That is a planning figure. For wire and fuses, size for the top of the range (about ${maxAmps(a).toFixed(0)} A at ${r(a.watts[1])} W${a.kind === 'ac' ? ' through the inverter' : ''}), or the inverter's or appliance's maximum DC input current if the maker lists it.` },
   ];
   if (a.kind === 'ac') out.push({ q: `What size inverter for ${a.phrase}?`, a: `At least ${r(m.inverterW)} W continuous (the top of its range plus 25%)${m.surgeW > a.watts[1] ? `, with surge capacity of about ${r(m.surgeW)} W for start-up` : ''}. Pure sine wave.` });
   out.push({ q: `How much solar does ${lower} need?`, a: `At ${r(m.whDay)} Wh a day (${a.hours} h × ${Math.round(a.duty * 100)}% duty), about ${r(m.solarW)} W of panels with 4 peak sun hours and an MPPT controller.` });

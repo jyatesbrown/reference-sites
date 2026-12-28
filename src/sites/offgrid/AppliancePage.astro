@@ -6,7 +6,7 @@ import Faq from '../../components/Faq.astro';
 import Sources from '../../components/Sources.astro';
 import Updated from '../../components/Updated.astro';
 import { APPLIANCES, APPLIANCES_REVIEWED, applianceMath, sourceName, type Appliance } from './data/appliances';
-import { SRC, applianceFaq, applianceGear, runLabel, wattsLabel } from './data/copy';
+import { SRC, applianceFaq, applianceGear, maxAmps, runLabel, wattsLabel } from './data/copy';
 import type { Route } from '../../lib/types';
 interface Props { route: Route; a: Appliance }
 const { route, a } = Astro.props;
@@ -42,6 +42,7 @@ const banks = [100, 200, 300].map((b) => { const wh = b * 12.8 * 0.8; return { b
           <tr><th scope="row">Typical range</th><td>{wattsLabel(a)} ({sourceName(a)})</td></tr>
           <tr><th scope="row">Daily use assumed</th><td>{a.hours} h switched on{a.duty < 1 ? `, drawing power about ${Math.round(a.duty * 100)}% of that time` : ''}</td></tr>
           <tr><th scope="row">From the battery</th><td>{r(m.dcWatts)} W{a.kind === 'ac' ? ' including 10% inverter loss' : ''} · {m.amps12.toFixed(1)} A at 12 V · {(m.dcWatts / 24).toFixed(1)} A at 24 V</td></tr>
+          <tr><th scope="row">For wire and fuse sizing</th><td>About {maxAmps(a).toFixed(0)} A at 12 V at the top of the range ({r(a.watts[1])} W{a.kind === 'ac' ? ' through the inverter' : ''}). Use the maker's maximum DC input current if it is higher.</td></tr>
           {a.surge > 1 && <tr><th scope="row">Starting surge</th><td>About {r(m.surgeW)} W for a moment at start-up</td></tr>}
         </tbody>
       </table></div>

@@ -58,6 +58,9 @@ const acShoreWh = ac.a.typical * ac.a.hours * ac.a.duty;
 const smallDailyWh = fridge.m.whDay + laptop.m.whDay + fan.m.whDay + lights.m.whDay + phone.m.whDay;
 const monthKwh = Math.round(((acShoreWh + smallDailyWh + micro.m.whDay * INVERTER_EFF) * 30) / 1000);
 const electric = Math.round((monthKwh * CENTS) / 100);
+// Same loads with the AC switched on all day at the same 60% duty.
+const monthKwh24 = Math.round(((acShoreWh * (24 / ac.a.hours) + smallDailyWh + micro.m.whDay * INVERTER_EFF) * 30) / 1000);
+const electric24 = Math.round((monthKwh24 * CENTS) / 100);
 const example = [
   ['Site, monthly rate', 650],
   ['Electricity, metered', electric],
@@ -108,7 +111,7 @@ export const POSTS: Post[] = [
         blocks: [
           { callout: 'The inputs below are placeholders to show the math, not averages. Replace each one with a real quote for your area.' },
           { table: { head: ['Line', 'Example per month'], num: [1], rows: [...example.map(([k, v]) => [k, `$${r(v)}`]), ['**Total**', `**$${r(exampleTotal)}**`]] } },
-          { p: `The electricity line is the one people guess wrong, so it is worked out here rather than assumed. A 13,500 BTU rooftop air conditioner at about ${r(ac.a.typical)} W, running 60% of an 8-hour day, uses about ${r(acShoreWh / 1000 * 10) / 10} kWh a day on shore power. A 12V fridge, laptop, roof fan, lights and phone add about ${r(smallDailyWh)} Wh. With a little microwave use that is roughly ${monthKwh} kWh a month, or about $${electric} at the U.S. average residential price of ${CENTS}¢ per kWh. Run the AC around the clock in a southern summer and that number doubles.` },
+          { p: `The electricity line is the one people guess wrong, so it is worked out here rather than assumed. A 13,500 BTU rooftop air conditioner at about ${r(ac.a.typical)} W, running 60% of an 8-hour day, uses about ${r(acShoreWh / 1000 * 10) / 10} kWh a day on shore power. A 12V fridge, laptop, roof fan, lights and phone add about ${r(smallDailyWh)} Wh. With a little microwave use that is roughly ${monthKwh} kWh a month, or about $${electric} at the U.S. average residential price of ${CENTS}¢ per kWh. Leave the AC on around the clock at the same 60% duty and it comes to about ${monthKwh24} kWh, or $${electric24}. These figures multiply running amps by volts, which slightly overstates an AC compressor's real watts, so treat them as an upper estimate.` },
           { p: `In this example the month comes to $${r(exampleTotal)}, against $${r(RENT)} for median rent. The gap is real, but it is smaller than the site fee alone suggests, and a nightly-rate park or a move every week can erase it.` },
         ],
       },
@@ -240,12 +243,12 @@ export const POSTS: Post[] = [
           { table: { head: ['Running at the same time', 'Watts', 'On 30 A'], num: [1], rows: [
             [`Air conditioner + fridge, laptop, lights`, r(ac.a.typical + 150), 'Fine'],
             [`Air conditioner + microwave`, r(ac.a.typical + micro.a.typical), 'Fine'],
-            [`Air conditioner + microwave + coffee maker`, r(ac.a.typical + micro.a.typical + coffee.a.typical), 'Trips the breaker'],
+            [`Air conditioner + microwave + coffee maker`, r(ac.a.typical + micro.a.typical + coffee.a.typical), 'Under 3,600 W, but with little headroom; a compressor restart or one more load can trip it'],
             [`Air conditioner + electric kettle`, r(ac.a.typical + kettle.a.typical), 'Fine for a few minutes; over the 80% line'],
             [`Air conditioner + space heater`, r(ac.a.typical + heater.a.typical), 'Over the 80% line for hours; run one or the other'],
-            [`Air conditioner + hair dryer + microwave`, r(ac.a.typical + hair.a.typical + micro.a.typical), 'Trips the breaker'],
+            [`Air conditioner + hair dryer + microwave`, r(ac.a.typical + hair.a.typical + micro.a.typical), 'Over 3,600 W; expect the breaker to trip'],
           ] } },
-          { p: 'The rule of thumb on 30 amps: the air conditioner plus one high-wattage appliance at a time. Switch the AC off for a few minutes while the kettle or hair dryer runs if anything else is on.' },
+          { p: 'The breaker responds to current, so these totals are a guide; a compressor starting up adds a brief spike on top. The rule of thumb on 30 amps: the air conditioner plus one high-wattage appliance at a time. Switch the AC off for a few minutes while the kettle or hair dryer runs if anything else is on.' },
         ],
       },
       {
@@ -273,7 +276,7 @@ export const POSTS: Post[] = [
     faq: [
       { q: 'How many watts is a 30 amp RV hookup?', a: '3,600 W: one 120 V leg at 30 A. Keep loads that run for hours to about 2,880 W, or 80%.' },
       { q: 'How many watts is a 50 amp RV hookup?', a: '12,000 W, because it has two 120 V legs at 50 A each.' },
-      { q: 'Can I run my RV air conditioner and microwave at the same time on 30 amps?', a: `Usually yes. About ${r(ac.a.typical)} W plus ${r(micro.a.typical)} W is ${r(ac.a.typical + micro.a.typical)} W, under 3,600 W. Adding a coffee maker or hair dryer on top will trip the breaker.` },
+      { q: 'Can I run my RV air conditioner and microwave at the same time on 30 amps?', a: `Usually yes. About ${r(ac.a.typical)} W plus ${r(micro.a.typical)} W is ${r(ac.a.typical + micro.a.typical)} W, under 3,600 W. Adding a coffee maker on top leaves almost no headroom, and a hair dryer on top puts you over 3,600 W, which will trip the breaker.` },
     ],
   },
   {
