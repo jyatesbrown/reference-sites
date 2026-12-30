@@ -9,6 +9,10 @@ const OFFGRID_2026_12_28 = ['/', '/appliances/', '/about/', '/privacy/', '/guide
 export const UPDATED: Record<string, string> = {
   ...Object.fromEntries(OFFGRID_2026_12_28.map((p) => [`offgrid:${p}`, '2026-12-28'])),
   // Shared privacy page gained a line on how product suggestions are chosen.
+  // Starlink Mini guide added; the laptop and AC guide now links to it, and the guides index lists it.
+  'offgrid:/guides/': '2026-12-30',
+  'offgrid:/guides/starlink-mini-power-use-in-a-camper/': '2026-12-30',
+  'offgrid:/guides/power-laptop-and-air-conditioner-in-a-camper/': '2026-12-30',
   'keepersref:/privacy/': '2026-12-28',
   'backyard:/privacy/': '2026-12-28',
 };

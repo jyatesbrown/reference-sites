@@ -78,6 +78,19 @@ const withAc = baseLoads + ac.m.whDay;
 const banksForAc = ac.m.whDay / USABLE_100AH;
 const solarFor = (wh: number) => Math.ceil(wh / (4 * 0.95 * 0.97 * 0.8) / 10) * 10;
 
+// Starlink Mini: Starlink's spec sheets, read Dec 30, 2026. Original Mini (sold as the Mini X kit): 25–40 W average,
+// 12–48 V DC input. Mini 2: 19 W average, USB-C input (20 V / 3 A, 60 W minimum).
+const MINI = [25, 40];
+const MINI2 = 19;
+const runH = (w: number) => USABLE_100AH / w; // on DC, no inverter
+const runHac = (w: number) => (USABLE_100AH * INVERTER_EFF) / w; // AC power supply through an inverter
+const dayWh = (w: number) => w * 24;
+const h0 = (n: number) => Math.round(n).toString();
+const SRC_STARLINK = {
+  mini: { label: 'Starlink. Mini X kit specification sheet (original Starlink Mini).', url: 'https://starlink.com/public-files/specification_sheet_mini_x.pdf', note: 'Average power 25–40 W; input 12–48 V, 60 W max; IP67; -22 °F to 122 °F; 110° field of view.' },
+  mini2: { label: 'Starlink. Mini 2 specification sheet.', url: 'https://starlink.com/public-files/specification_sheet_mini2.pdf', note: 'Average power 19 W; dish input USB-C, 60 W, 20 V / 3 A minimum; IP67; 110° field of view.' },
+};
+
 export const POSTS: Post[] = [
   {
     slug: 'camper-living-cost-vs-rent',
@@ -200,6 +213,7 @@ export const POSTS: Post[] = [
             'Solar sized to refill that bank, often 200 to 400 W.',
             'A soft starter on the AC, so a site with weak power or a modest generator can still start it.',
             'A 30 amp hookup whenever it is hot. See [what 30 amp service can run](/guides/30-amp-vs-50-amp-rv-power/).',
+            'If you work over satellite internet, a Starlink Mini adds only 19 to 40 W. See [how much power a Starlink Mini uses](/guides/starlink-mini-power-use-in-a-camper/).',
           ] },
         ],
       },
@@ -347,6 +361,79 @@ export const POSTS: Post[] = [
     faq: [
       { q: 'How long can you camp on BLM land?', a: 'Generally 14 days within any 28-day period, then you move, often 25 to 30 miles away. Local field offices can set different limits.' },
       { q: 'How do I find monthly RV sites?', a: 'Call private parks near your work and ask for the monthly rate, which is often not listed online. Ask about metered electricity, minimum stays and rules on the age of the camper.' },
+    ],
+  },
+  {
+    slug: 'starlink-mini-power-use-in-a-camper',
+    h1: 'How much power does a Starlink Mini use in a camper?',
+    title: 'Starlink Mini Power Use in a Camper',
+    description: `Starlink lists the Mini at ${MINI[0]}–${MINI[1]} W and the Mini 2 at ${MINI2} W. Daily watt-hours, how long a 100 Ah battery runs each, solar to match, and mounting in a camper.`,
+    blurb: 'Watts, daily energy, battery run time and solar for a Starlink Mini.',
+    lede: `Starlink lists the original Mini at ${MINI[0]} to ${MINI[1]} W on average and the newer Mini 2 at about ${MINI2} W, so left on all day they use roughly ${Number((dayWh(MINI2) / 1000).toFixed(1))} to ${Number((dayWh(MINI[1]) / 1000).toFixed(1))} kWh. One 12V 100 Ah LiFePO4 battery runs the original Mini for about ${h0(runH(MINI[1]))} to ${h0(runH(MINI[0]))} hours on DC power, and the Mini 2 for about ${h0(runH(MINI2))}.`,
+    published: '2026-12-30',
+    updated: '2026-12-30',
+    sections: [
+      {
+        h: 'The numbers',
+        blocks: [
+          { table: { head: ['', 'Original Mini', 'Mini 2'], num: [1, 2], rows: [
+            ['Average draw (Starlink spec sheet)', `${MINI[0]}–${MINI[1]} W`, `${MINI2} W`],
+            ['Per 8-hour workday', `${r(MINI[0] * 8)}–${r(MINI[1] * 8)} Wh`, `${r(MINI2 * 8)} Wh`],
+            ['Left on 24 hours', `${r(dayWh(MINI[0]))}–${r(dayWh(MINI[1]))} Wh`, `${r(dayWh(MINI2))} Wh`],
+            ['100 Ah LiFePO4, on DC', `${h0(runH(MINI[1]))}–${h0(runH(MINI[0]))} h`, `${h0(runH(MINI2))} h`],
+            ['100 Ah LiFePO4, AC power supply through an inverter', `${h0(runHac(MINI[1]))}–${h0(runHac(MINI[0]))} h`, `${h0(runHac(MINI2))} h`],
+            ['Solar to cover 24 hours (4 sun hours)', `${r(solarFor(dayWh(MINI[0])))}–${r(solarFor(dayWh(MINI[1])))} W`, `${r(solarFor(dayWh(MINI2)))} W`],
+          ] } },
+          { p: `The battery figures use the same ${r(USABLE_100AH)} Wh of usable energy as the [run-time calculator](/run-time/) (80% of a 12.8 V, 100 Ah LiFePO4 battery). The inverter row counts the 10% loss of running the dish's wall power supply from an inverter. The solar row uses the [solar calculator's](/solar-sizing/) losses for an MPPT controller and lithium battery.` },
+        ],
+      },
+      {
+        h: 'Run it on DC, not the wall plug',
+        blocks: [
+          { p: 'Both dishes take low-voltage power directly, so you can skip the inverter and its loss. Starlink lists the original Mini’s input as 12 to 48 V, 60 W maximum, and the Mini 2’s as USB-C at 20 V and 3 A, 60 W minimum. In practice that means a 12V supply or a USB-C PD port rated for at least 60 W, on a power station, a 12V-to-USB-C adapter or a DC outlet. Check your exact model’s spec sheet and cable before you buy an adapter.' },
+          { p: 'On a 30 amp hookup none of this matters much. Even 40 W is about 1% of the 3,600 W a 30 amp pedestal supplies. See [30 amp vs 50 amp hookups](/guides/30-amp-vs-50-amp-rv-power/).' },
+        ],
+      },
+      {
+        h: 'My setup',
+        blocks: [
+          { p: 'I live full time in a 16-foot travel trailer with one rooftop air conditioner, and most nights I am on a 30 amp hookup, so the dish runs off shore power and its draw disappears into the noise. The numbers above are for the nights without hookups.' },
+          { ul: [
+            '**Kickstand first.** On a site with open sky, the stand that comes with the dish is enough.',
+            '**No drilling.** The dish stays portable rather than mounted on the roof. It travels in a hard case I fitted out myself instead of a purpose-made one.',
+            '**A removable pole.** The trailer has no rear ladder to clamp to, so the plan is a short pole on the trailer tongue or the spare-tire mount, to get the dish above the roofline on tree-shaded sites.',
+          ] },
+        ],
+      },
+      {
+        h: 'Mounting options',
+        blocks: [
+          { table: { head: ['Mount', 'Good for', 'Watch for'], rows: [
+            ['Kickstand on the ground or a table', 'Open sites, short stays', 'Tether it in wind; anything taller than the dish nearby can block the view.'],
+            ['Portable ground pole', 'Wooded or secluded sites, tent trips', 'Guy it in wind and take it down before storms.'],
+            ['Ladder or spare-tire clamp', 'Getting above the roofline without drilling', 'The dish is stuck wherever you parked.'],
+            ['Permanent roof mount', 'Always-on use while traveling', 'A hole in the roof, and a cable to route and seal.'],
+          ] } },
+          { p: 'Both dishes are rated IP67 and for -22 °F to 122 °F, and both look at the sky through a 110° field of view, so a clear patch overhead matters more than height for its own sake. Whatever the mount, take the dish down before you tow.' },
+        ],
+      },
+    ],
+    tools: ['run-time', 'battery-sizing', 'solar-sizing'],
+    appliances: ['satellite-internet-dish', 'laptop', 'phone-charging', '12v-compressor-fridge'],
+    gear: [
+      GEAR.runtime[1],
+      GEAR.charging[0],
+      { name: 'Hard case with foam for the dish', why: 'Protects the dish and its cable on the road. Measure the dish against the case’s inside dimensions before you buy.', query: 'starlink mini hard case' },
+      { name: 'Portable pole or clamp mount', why: 'Gets the dish clear of the trailer and nearby trees without drilling. Match the top of the pole to your dish’s mount.', query: 'starlink mini pole mount' },
+      GEAR.battery[1],
+    ],
+    gearTitle: 'Gear for running a Starlink Mini off grid',
+    sources: [SRC_STARLINK.mini, SRC_STARLINK.mini2, SRC.pvwatts],
+    faq: [
+      { q: 'How many watts does a Starlink Mini use?', a: `Starlink lists the original Mini at ${MINI[0]} to ${MINI[1]} W on average and the Mini 2 at ${MINI2} W. Left on all day, that is about ${r(dayWh(MINI2))} to ${r(dayWh(MINI[1]))} Wh.` },
+      { q: 'How long will a 100Ah battery run a Starlink Mini?', a: `On DC power, about ${h0(runH(MINI[1]))} to ${h0(runH(MINI[0]))} hours for the original Mini and about ${h0(runH(MINI2))} hours for the Mini 2, using 80% of a 12V 100 Ah LiFePO4 battery. Through an inverter and the wall power supply, about 10% less.` },
+      { q: 'Can I run a Starlink Mini off 12V?', a: 'Yes. Starlink lists the original Mini’s input as 12 to 48 V, and the Mini 2 takes USB-C power at 20 V and 3 A, so a 12V supply runs the original and a USB-C PD port or adapter rated 60 W or more runs the Mini 2, both without an inverter.' },
+      { q: 'How much solar do I need for a Starlink Mini?', a: `About ${r(solarFor(dayWh(MINI[0])))} to ${r(solarFor(dayWh(MINI[1])))} W of panels to cover the original Mini running 24 hours, or ${r(solarFor(dayWh(MINI2)))} W for the Mini 2, on a day with 4 peak sun hours. Running it only during the workday cuts that to about a third.` },
     ],
   },
 ];
