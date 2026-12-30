@@ -9,6 +9,7 @@ import Updated from '../../components/Updated.astro';
 import { img } from '../../config/site';
 import { gearFor, minEnclosure, PHOTOS, SPECIES, ZONES, ZONE_UVI, type Species, stdSentence } from './data/species';
 import { faqFor, sourcesFor } from './data/copy';
+import { POSTS } from './data/posts';
 import type { Route } from '../../lib/types';
 
 interface Props { route: Route; sp: Species }
@@ -19,6 +20,7 @@ const photo = PHOTOS[sp.slug];
 const adult = sp.feeding[sp.feeding.length - 1];
 const related = SPECIES.filter((s) => s.group === sp.group && s.slug !== sp.slug).slice(0, 5);
 const uvi = sp.fergusonZone ? ZONE_UVI[sp.fergusonZone] : null;
+const guides = POSTS.filter((p) => p.species.includes(sp.slug));
 ---
 <div class="wrap">
   <header class="sp-head">
@@ -103,6 +105,10 @@ const uvi = sp.fergusonZone ? ZONE_UVI[sp.fergusonZone] : null;
           <li><a href="/reptile-electricity-calculator/">Electricity cost</a></li>
         </ul>
       </div>
+      {guides.length > 0 && <div class="aside-box">
+        <h2>Guides</h2>
+        <ul>{guides.map((g) => <li><a href={`/guides/${g.slug}/`}>{g.h1}</a></li>)}</ul>
+      </div>}
       <div class="aside-box">
         <h2>Related care sheets</h2>
         <ul>{related.map((r) => <li><a href={`/species/${r.slug}/`}>{r.common}</a></li>)}</ul>
