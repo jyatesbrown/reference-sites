@@ -9,6 +9,9 @@ import ElectricCalc from './ElectricCalc.astro';
 import SpeciesIndex from './SpeciesIndex.astro';
 import SpeciesPage from './SpeciesPage.astro';
 import About from './About.astro';
+import Post from './Post.astro';
+import GuidesHub from './GuidesHub.astro';
+import { POSTS } from './data/posts';
 import Privacy from '../../components/Privacy.astro';
 
 const JS = (name: string) => [`/sites/keepersref/js/${name}.js`];
@@ -57,4 +60,23 @@ const pages: Route[] = [
 
 for (const t of tools) t.schema = [tool(`/${t.slug}/`, t.h1, t.description)];
 
-export const ROUTES: Route[] = [...tools, ...hubs, ...species, ...pages];
+const B = "Keeper's Reference";
+const GUIDES = { name: 'Guides', path: '/guides/' };
+const toolLinks = tools.map((t) => ({ slug: t.slug, crumb: t.crumb, blurb: t.blurb }));
+const posts: Route[] = POSTS.map((p) => ({
+  slug: `guides/${p.slug}`,
+  h1: p.h1,
+  crumb: p.h1.length > 40 ? p.h1.replace(/:.*$/, '') : p.h1,
+  parents: [GUIDES],
+  title: p.title.length + B.length + 3 <= 60 ? `${p.title} | ${B}` : p.title,
+  description: p.description,
+  blurb: p.blurb,
+  kind: 'post',
+  component: Post,
+  props: { post: p, tools: toolLinks },
+  schema: [article(`/guides/${p.slug}/`, p.h1, p.description, p.updated, p.published), ...(p.faq ? [faqPage(p.faq)] : [])],
+} satisfies Route));
+
+hubs.push({ slug: 'guides', h1: 'Reptile buying and setup guides', crumb: 'Guides', title: `Reptile Buying and Setup Guides | ${B}`, description: 'What reptiles cost to set up and keep, and what size enclosure they need at each age, with every figure linked to its source.', blurb: 'Costs and enclosure sizes for people choosing or setting up a reptile.', kind: 'hub', component: GuidesHub, schema: [itemList('Guides', POSTS.map((p) => ({ name: p.h1, path: `/guides/${p.slug}/` })))] });
+
+export const ROUTES: Route[] = [...tools, ...hubs, ...species, ...posts, ...pages];

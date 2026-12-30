@@ -1,0 +1,23 @@
+---
+import Crumbs from '../../components/Crumbs.astro';
+import { POSTS } from './data/posts';
+import type { Route } from '../../lib/types';
+interface Props { route: Route }
+const { route } = Astro.props;
+---
+<div class="wrap page-head">
+  <Crumbs crumb={route.crumb} />
+  <p class="eyebrow">Guides</p>
+  <h1>{route.h1}</h1>
+  <p class="lede">Plain answers for people choosing or setting up a reptile: what it costs, what size enclosure it needs and when. Each guide links to the care sheet and calculators, and every figure to its source.</p>
+</div>
+<div class="wrap section pt0">
+  <div class="grid">
+    {POSTS.map((p) => (
+      <a class="card" href={`/guides/${p.slug}/`}>
+        <h2 class="h3">{p.h1}</h2>
+        <p>{p.blurb}</p>
+      </a>
+    ))}
+  </div>
+</div>

@@ -17,6 +17,7 @@ export const UPDATED: Record<string, string> = {
 const UPDATED_PREFIX: [string, string][] = [
   ['offgrid:/appliances/', '2026-12-28'],
   ['offgrid:/guides/', '2026-12-28'],
+  ['keepersref:/guides/', '2026-12-30'],
 ];
 
 export const lastUpdated = (siteKey: string, path: string) =>
