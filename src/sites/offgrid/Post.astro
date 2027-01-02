@@ -1,6 +1,7 @@
 ---
 import Crumbs from '../../components/Crumbs.astro';
 import GearPicks from '../../components/GearPicks.astro';
+import Printable from '../../components/Printable.astro';
 import AdSlot from '../../components/AdSlot.astro';
 import Faq from '../../components/Faq.astro';
 import Sources from '../../components/Sources.astro';
@@ -8,6 +9,7 @@ import Updated from '../../components/Updated.astro';
 import { md } from '../../lib/md';
 import { APPLIANCES } from './data/appliances';
 import { POSTS, type Post } from './data/posts';
+import { GUIDE_PRINTABLES, KIT } from './data/printables';
 import type { Route } from '../../lib/types';
 interface Props { route: Route; post: Post; tools: { slug: string; crumb: string; blurb: string }[] }
 const { route, post, tools } = Astro.props;
@@ -15,6 +17,7 @@ const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US'
 const linkedTools = post.tools.map((s) => tools.find((t) => t.slug === s)!).filter(Boolean);
 const apps = post.appliances.map((s) => APPLIANCES.find((a) => a.slug === s)!).filter(Boolean);
 const more = POSTS.filter((p) => p.slug !== post.slug);
+const printable = GUIDE_PRINTABLES[post.slug];
 ---
 <div class="wrap">
   <header class="page-head">
@@ -45,12 +48,14 @@ const more = POSTS.filter((p) => p.slug !== post.slug);
         <h2 id="calc-h">Run your own numbers</h2>
         <ul class="link-list">{linkedTools.map((t) => <li><a href={`/${t.slug}/`}>{t.crumb} calculator</a>: {t.blurb}</li>)}</ul>
       </section>
+      {printable && <Printable title={printable.title} text={printable.text} href={printable.href} />}
+      <Printable title={KIT.title} text={KIT.text} href={KIT.href} />
       <GearPicks title={post.gearTitle} items={post.gear} />
       {post.faq && <Faq items={post.faq} />}
       <Sources sources={post.sources} />
       <Updated date={post.updated} label={fmt(post.updated)} />
     </article>
-    <aside>
+    <aside aria-label="Related pages">
       <div class="aside-box">
         <h2>Appliances in this guide</h2>
         <ul>{apps.map((a) => <li><a href={`/appliances/${a.slug}/`}>{a.name}</a></li>)}</ul>
