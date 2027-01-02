@@ -132,7 +132,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .aside-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius, 10px); padding: 1.2rem; margin-bottom: 1.2rem; }
 .aside-box h2 { font-size: 1.05rem; font-family: var(--font-ui, var(--font-body)); }
 .aside-box ul { margin: 0; padding-left: 1.1rem; }
-@media (min-width: 62rem) { .record aside { position: sticky; top: 1rem; align-self: start; } }
+@media (min-width: 62rem) { .record > aside { position: sticky; top: 1rem; align-self: start; } }
 .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.7rem; margin: 1.5rem 0 2rem; }
 .link-list { padding-left: 1.1rem; }
 
