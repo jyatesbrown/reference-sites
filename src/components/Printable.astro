@@ -5,7 +5,7 @@ const { title, text, href } = Astro.props;
 const url = href || SITE.shopUrl;
 ---
 {url && (
-  <aside class="printable">
+  <aside class="printable" aria-label={title}>
     <div>
       <strong>{title}</strong>
       <p>{text}</p>
